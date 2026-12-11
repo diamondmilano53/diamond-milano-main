@@ -69,7 +69,8 @@ The backend tests use isolated PGlite databases. Browser tests start a separate 
 
 `render.yaml` defines the free API service and automatic deployments from `main`.
 Connect its `DATABASE_URL` secret to the dedicated Neon PostgreSQL database.
-Use the pooled Neon connection URL with TLS enabled. Configure `ALLOWED_ORIGINS`
+Use Neon's direct connection URL with TLS enabled so startup advisory locks keep
+the same PostgreSQL session. Configure `ALLOWED_ORIGINS`
 with the exact public Cloudflare origin, including HTTPS and excluding a trailing slash.
 
 Create the Standard R2 bucket `diamond-milano-images`. Give the Render service
