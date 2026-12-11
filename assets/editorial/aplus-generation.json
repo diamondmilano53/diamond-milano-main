@@ -1,0 +1,25 @@
+{
+  "tool": "Built-in ImageGen",
+  "assets": [
+    {
+      "key": "dial-character",
+      "ref": "juste.webp",
+      "scene": "Extreme macro of the supplied midnight-blue dial, fluted silver bezel and date magnifier. Camera three-quarter angle, lower two thirds filled with the dial; top third fades cleanly into black. Fine brushed textures and accurate steel reflections, deep midnight blue."
+    },
+    {
+      "key": "sculptural-form",
+      "ref": "forma.webp",
+      "scene": "The supplied asymmetrical gold watch floating in a black studio, graceful diagonal composition. Preserve the distinctive asymmetric curved case, stretched white Roman numerals, black dial and textured gold bracelet. Watch occupies lower two thirds with clean black negative space above."
+    },
+    {
+      "key": "bracelet-finish",
+      "ref": "juste.webp",
+      "scene": "An extreme macro of the supplied watch's five-row silver-tone linked bracelet, sweeping diagonally through the lower two thirds. Alternating polished and brushed steel surfaces in sharp detail, tiny part of the original blue watch case visible lower right, black negative space in upper third."
+    },
+    {
+      "key": "personal-expression",
+      "ref": "fleur.webp",
+      "scene": "The supplied clover-shaped blush-pink dial watch with gold-tone stone-set edge and pink strap in a black photographic studio, three-quarter angle. The watch in lower two thirds, upper third empty near-black, soft rose-pink reflected accents."
+    }
+  ]
+}

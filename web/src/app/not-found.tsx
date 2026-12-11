@@ -1,0 +1,1 @@
+import Link from 'next/link';export default function NotFound(){return <section className="container empty-state"><p className="eyebrow">DIAMOND MILANO</p><h1>A different path.</h1><p>This page or watch is not currently available. Explore the collection to find your next signature.</p><Link className="button" href="/collection">Explore the collection →</Link></section>}

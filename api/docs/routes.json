@@ -1,0 +1,839 @@
+[
+  {
+    "group": "Public",
+    "method": "GET",
+    "path": "/api/health",
+    "auth": "Public / optional customer JWT",
+    "request": "None",
+    "response": "{ok, service, database}",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Public",
+    "method": "GET",
+    "path": "/api/products",
+    "auth": "Public / optional customer JWT",
+    "request": "limit(1–60), offset, cursor, search, category slug, brand slug, min_price, max_price, sort, stock_status, offers=true",
+    "response": "{products,next_cursor}",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Public",
+    "method": "GET",
+    "path": "/api/products/:slug",
+    "auth": "Public / optional customer JWT",
+    "request": "None",
+    "response": "{product}, including bilingual content_sections, images and enabled variants",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Public",
+    "method": "GET",
+    "path": "/api/categories",
+    "auth": "Public / optional customer JWT",
+    "request": "None",
+    "response": "Category array",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Public",
+    "method": "GET",
+    "path": "/api/brands",
+    "auth": "Public / optional customer JWT",
+    "request": "None",
+    "response": "Active brands with visible-product counts",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Public",
+    "method": "GET",
+    "path": "/api/search",
+    "auth": "Public / optional customer JWT",
+    "request": "q or search, same filters as products",
+    "response": "{products,next_cursor}",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Public",
+    "method": "GET",
+    "path": "/api/settings",
+    "auth": "Public / optional customer JWT",
+    "request": "None",
+    "response": "Public non-secret settings",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Public",
+    "method": "GET",
+    "path": "/api/recommendations",
+    "auth": "Public / optional customer JWT",
+    "request": "ids=1,2",
+    "response": "{products}, up to 8",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Customer",
+    "method": "POST",
+    "path": "/api/auth/register",
+    "auth": "Public, rate limited",
+    "request": "name, email, password (12+ characters; max 72 UTF-8 bytes)",
+    "response": "201 {customer,token}; HttpOnly cookie",
+    "errors": "400 validation; 404 missing; 409 conflict; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Customer",
+    "method": "POST",
+    "path": "/api/auth/login",
+    "auth": "Public, rate limited",
+    "request": "email,password",
+    "response": "{customer,token}; HttpOnly cookie",
+    "errors": "400 validation; 404 missing; 409 conflict; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Customer",
+    "method": "POST",
+    "path": "/api/auth/logout",
+    "auth": "Customer Bearer JWT or HttpOnly cookie",
+    "request": "None",
+    "response": "{success}; revokes all existing customer sessions",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Customer",
+    "method": "GET",
+    "path": "/api/account/me",
+    "auth": "Customer Bearer JWT or HttpOnly cookie",
+    "request": "None",
+    "response": "{customer}",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Customer",
+    "method": "PATCH",
+    "path": "/api/account/me",
+    "auth": "Customer Bearer JWT or HttpOnly cookie",
+    "request": "name, phone in international +country format",
+    "response": "{customer}",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Customer",
+    "method": "GET",
+    "path": "/api/account/addresses",
+    "auth": "Customer Bearer JWT or HttpOnly cookie",
+    "request": "None",
+    "response": "Address array",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Customer",
+    "method": "POST",
+    "path": "/api/account/addresses",
+    "auth": "Customer Bearer JWT or HttpOnly cookie",
+    "request": "country,region,area,street,building; optional governorate,block,floor,apartment,notes,postal_code,label,is_default",
+    "response": "Address",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Customer",
+    "method": "PATCH",
+    "path": "/api/account/addresses/:id",
+    "auth": "Customer Bearer JWT or HttpOnly cookie",
+    "request": "Complete address, same fields as create",
+    "response": "Address",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Customer",
+    "method": "DELETE",
+    "path": "/api/account/addresses/:id",
+    "auth": "Customer Bearer JWT or HttpOnly cookie",
+    "request": "None",
+    "response": "{success}",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Customer",
+    "method": "GET",
+    "path": "/api/account/orders",
+    "auth": "Customer Bearer JWT or HttpOnly cookie",
+    "request": "limit,offset",
+    "response": "Order summary array",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Customer",
+    "method": "GET",
+    "path": "/api/account/orders/:number",
+    "auth": "Customer Bearer JWT or HttpOnly cookie",
+    "request": "None",
+    "response": "{order,items,history,payments}",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Commerce",
+    "method": "POST",
+    "path": "/api/cart/quote",
+    "auth": "Public / optional customer JWT",
+    "request": "items:[{productId,qty,variantId?}], area?, discount_code?, phone?",
+    "response": "Pricing quote: items,subtotal,discounts,discount_amount,delivery_fee,tax_amount,total,currency,delivery_available,remaining_for_free_delivery",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Commerce",
+    "method": "POST",
+    "path": "/api/checkout",
+    "auth": "Public / optional customer JWT",
+    "request": "idempotencyKey (20–100 alphanumeric/hyphen), items, customer:{name,phone,email?,address}, payment_method:COD|ONLINE, discount_code?, save_address?",
+    "response": "201 {success,order,tracking_token,payment}; replay may be 200 or 201",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Commerce",
+    "method": "GET",
+    "path": "/api/orders/:number",
+    "auth": "Owner customer JWT or X-Order-Token",
+    "request": "None",
+    "response": "{order,items,history,payments}",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Commerce",
+    "method": "POST",
+    "path": "/api/orders/:number/return",
+    "auth": "Owner customer JWT or X-Order-Token",
+    "request": "reason (5–2000 chars), reason_code?, items:[{product_id,quantity}]?, photos:[dataURI]? (max 3)",
+    "response": "201 {success,id,ticket}",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Commerce",
+    "method": "GET",
+    "path": "/api/orders/:number/returns/:id",
+    "auth": "Owner customer JWT or X-Order-Token",
+    "request": "None",
+    "response": "{return,evidence,history}",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Commerce",
+    "method": "GET",
+    "path": "/api/orders/:number/returns/:id/evidence/:image",
+    "auth": "Owner customer JWT or X-Order-Token",
+    "request": "None",
+    "response": "Private WebP binary",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Payment",
+    "method": "POST",
+    "path": "/api/payments/verify",
+    "auth": "Owner customer JWT or X-Order-Token",
+    "request": "order_number + owner credentials",
+    "response": "{success,status}; status reloaded server-side",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Payment",
+    "method": "POST",
+    "path": "/api/payments/webhooks/:provider",
+    "auth": "Verified provider signature",
+    "request": "Provider JSON + signature header",
+    "response": "{success,status} or {success}",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Payment",
+    "method": "GET",
+    "path": "/api/payments/mock/:invoice",
+    "auth": "Public / optional customer JWT",
+    "request": "None",
+    "response": "Development instructions only; cannot mark paid",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "POST",
+    "path": "/api/admin/auth/login",
+    "auth": "Public, rate limited",
+    "request": "email,password",
+    "response": "{token,admin}",
+    "errors": "400 validation; 404 missing; 409 conflict; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "GET",
+    "path": "/api/admin/auth/me",
+    "auth": "Admin Bearer JWT",
+    "request": "None",
+    "response": "{admin}",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "POST",
+    "path": "/api/admin/auth/logout",
+    "auth": "Admin Bearer JWT",
+    "request": "None",
+    "response": "{success}; revokes prior admin tokens",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "GET",
+    "path": "/api/admin/dashboard",
+    "auth": "Admin Bearer JWT",
+    "request": "None",
+    "response": "DB metrics: orders_today/orders_this_month, online collections, cash/refund totals, customer/product counts, recent orders",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "GET",
+    "path": "/api/admin/reports",
+    "auth": "Admin Bearer JWT",
+    "request": "None",
+    "response": "{orders_by_status,sales_by_date,top_products}",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "GET",
+    "path": "/api/admin/products",
+    "auth": "Admin Bearer JWT",
+    "request": "Public filters + status (UNLISTED aliases INACTIVE), inventory:low|tracked|untracked",
+    "response": "{products,total,next_cursor}",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "GET",
+    "path": "/api/admin/products/:id",
+    "auth": "Admin Bearer JWT",
+    "request": "None",
+    "response": "{product}",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "POST",
+    "path": "/api/admin/products",
+    "auth": "Admin Bearer JWT",
+    "request": "name_en and/or name_ar, slug, selling_price, regular_price?, category_id?, brand_id?, sku?, barcode?, status:ACTIVE|INACTIVE|UNLISTED|ARCHIVED, stock_status, inventory_quantity? (null=untracked), images:[{url,alt_en,alt_ar}] (1–8), priority?, routine_step?, short_description_en/ar?, details_en/ar?, how_to_use_en/ar?, seo_title_en/ar?, seo_description_en/ar?, additional_category_ids?, custom_fields?",
+    "response": "{success,id,slug}",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "PUT",
+    "path": "/api/admin/products/:id",
+    "auth": "Admin Bearer JWT",
+    "request": "Full product replacement: name_en and/or name_ar, slug, selling_price, regular_price?, category_id?, brand_id?, sku?, barcode?, status:ACTIVE|INACTIVE|UNLISTED|ARCHIVED, stock_status, inventory_quantity? (null=untracked), images:[{url,alt_en,alt_ar}] (1–8), priority?, routine_step?, short_description_en/ar?, details_en/ar?, how_to_use_en/ar?, seo_title_en/ar?, seo_description_en/ar?, additional_category_ids?, custom_fields?",
+    "response": "{success,id,slug}",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "POST",
+    "path": "/api/admin/products/:id/live",
+    "auth": "Admin Bearer JWT",
+    "request": "None",
+    "response": "{id,status,stock_status}",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "POST",
+    "path": "/api/admin/products/:id/unlist",
+    "auth": "Admin Bearer JWT",
+    "request": "None",
+    "response": "{id,status,stock_status}",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "POST",
+    "path": "/api/admin/products/:id/out-of-stock",
+    "auth": "Admin Bearer JWT",
+    "request": "None",
+    "response": "{id,status,stock_status}",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "POST",
+    "path": "/api/admin/products/:id/in-stock",
+    "auth": "Admin Bearer JWT",
+    "request": "None",
+    "response": "{id,status,stock_status}",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "POST",
+    "path": "/api/admin/products/:id/archive",
+    "auth": "Admin Bearer JWT",
+    "request": "None",
+    "response": "{id,status,stock_status}",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "POST",
+    "path": "/api/admin/products/:id/restore",
+    "auth": "Admin Bearer JWT",
+    "request": "None",
+    "response": "{id,status,stock_status}",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "POST",
+    "path": "/api/admin/products/bulk",
+    "auth": "Admin Bearer JWT",
+    "request": "ids (1–100), action:publish|unpublish|archive|delete|in_stock|out_of_stock|category|brand|inventory|add_category|remove_category, value when needed",
+    "response": "{updated}; delete is soft deletion only",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "GET",
+    "path": "/api/admin/product-views",
+    "auth": "Admin Bearer JWT",
+    "request": "None",
+    "response": "Own saved filters",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "POST",
+    "path": "/api/admin/product-views",
+    "auth": "Admin Bearer JWT",
+    "request": "name,filters",
+    "response": "Saved view",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "DELETE",
+    "path": "/api/admin/product-views/:id",
+    "auth": "Admin Bearer JWT",
+    "request": "None",
+    "response": "{success}",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "GET",
+    "path": "/api/admin/categories",
+    "auth": "Admin Bearer JWT",
+    "request": "limit,offset",
+    "response": "Taxonomy array",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "POST",
+    "path": "/api/admin/categories",
+    "auth": "Admin Bearer JWT",
+    "request": "name_en/name_ar (brands also accepts name), slug?, image_url?, image_alt_en/ar?, priority?, status:ACTIVE|INACTIVE; category badge_en/ar?",
+    "response": "Taxonomy record",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "PUT",
+    "path": "/api/admin/categories/:id",
+    "auth": "Admin Bearer JWT",
+    "request": "Full replacement, same fields as create (slug retained)",
+    "response": "Taxonomy record",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "POST",
+    "path": "/api/admin/categories/:id/archive",
+    "auth": "Admin Bearer JWT",
+    "request": "None",
+    "response": "Record, status INACTIVE",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "GET",
+    "path": "/api/admin/brands",
+    "auth": "Admin Bearer JWT",
+    "request": "limit,offset",
+    "response": "Taxonomy array",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "POST",
+    "path": "/api/admin/brands",
+    "auth": "Admin Bearer JWT",
+    "request": "name_en/name_ar (brands also accepts name), slug?, image_url?, image_alt_en/ar?, priority?, status:ACTIVE|INACTIVE; category badge_en/ar?",
+    "response": "Taxonomy record",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "PUT",
+    "path": "/api/admin/brands/:id",
+    "auth": "Admin Bearer JWT",
+    "request": "Full replacement, same fields as create (slug retained)",
+    "response": "Taxonomy record",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "POST",
+    "path": "/api/admin/brands/:id/archive",
+    "auth": "Admin Bearer JWT",
+    "request": "None",
+    "response": "Record, status INACTIVE",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "GET",
+    "path": "/api/admin/products/:id/variants",
+    "auth": "Admin Bearer JWT",
+    "request": "None",
+    "response": "{enabled,variants}",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "PUT",
+    "path": "/api/admin/products/:id/variants",
+    "auth": "Admin Bearer JWT",
+    "request": "enabled:boolean",
+    "response": "{success}; active variant required to enable",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "POST",
+    "path": "/api/admin/products/:id/variants",
+    "auth": "Admin Bearer JWT",
+    "request": "name_en and/or name_ar, optional color_hex (#RRGGBB or null),sku?,image_url?,stock_status,status:DRAFT|ACTIVE|ARCHIVED,inventory_quantity?,priority?",
+    "response": "Variant record",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "PUT",
+    "path": "/api/admin/products/:id/variants/:variant",
+    "auth": "Admin Bearer JWT",
+    "request": "name_en and/or name_ar, optional color_hex (#RRGGBB or null),sku?,image_url?,stock_status,status:DRAFT|ACTIVE|ARCHIVED,inventory_quantity?,priority?",
+    "response": "Variant record",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "GET",
+    "path": "/api/admin/product-fields",
+    "auth": "Admin Bearer JWT",
+    "request": "None",
+    "response": "Custom-field definitions",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "PUT",
+    "path": "/api/admin/settings/product-fields",
+    "auth": "Admin Bearer JWT",
+    "request": "definitions:[{key,type:text|number|boolean,label_en,label_ar?,visible}] max30",
+    "response": "{success}",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "GET",
+    "path": "/api/admin/customers",
+    "auth": "Admin Bearer JWT",
+    "request": "search,limit,offset",
+    "response": "Safe customer list with order_count,total_order_value",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "GET",
+    "path": "/api/admin/customers/:id",
+    "auth": "Admin Bearer JWT",
+    "request": "None",
+    "response": "{customer,addresses,orders,summary}; no password hash",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "GET",
+    "path": "/api/admin/orders",
+    "auth": "Admin Bearer JWT",
+    "request": "status?,limit,offset",
+    "response": "Order summaries",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "GET",
+    "path": "/api/admin/orders/:id",
+    "auth": "Admin Bearer JWT",
+    "request": "None",
+    "response": "{order,items,history,payments}",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "PATCH",
+    "path": "/api/admin/orders/:id/status",
+    "auth": "Admin Bearer JWT",
+    "request": "status,reason? (max1000)",
+    "response": "{success,status}",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "GET",
+    "path": "/api/admin/offers",
+    "auth": "Admin Bearer JWT",
+    "request": "None",
+    "response": "Percentage offer array",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "POST",
+    "path": "/api/admin/offers",
+    "auth": "Admin Bearer JWT",
+    "request": "title_en or name, title_ar?, discount_percent (0–100], exactly one product_id/category_id, starts_at?, ends_at?, priority?, active?",
+    "response": "Offer record; PATCH expects complete definition",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "PATCH",
+    "path": "/api/admin/offers/:id",
+    "auth": "Admin Bearer JWT",
+    "request": "title_en or name, title_ar?, discount_percent (0–100], exactly one product_id/category_id, starts_at?, ends_at?, priority?, active?",
+    "response": "Offer record; PATCH expects complete definition",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "POST",
+    "path": "/api/admin/offers/:id/activate",
+    "auth": "Admin Bearer JWT",
+    "request": "None",
+    "response": "Offer record",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "POST",
+    "path": "/api/admin/offers/:id/deactivate",
+    "auth": "Admin Bearer JWT",
+    "request": "None",
+    "response": "Offer record",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "GET",
+    "path": "/api/admin/discounts",
+    "auth": "Admin Bearer JWT",
+    "request": "None",
+    "response": "Discount array with uses/state",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "POST",
+    "path": "/api/admin/discounts",
+    "auth": "Admin Bearer JWT",
+    "request": "title,type:PRODUCT|ORDER|BXGY|SHIPPING,method:CODE|AUTOMATIC,code? (required for CODE),value_type:PERCENT|FIXED,value,target:ALL|PRODUCTS|CATEGORIES|BRANDS,target_ids?,get_target?,get_ids?,minimum_amount?,buy_quantity?,get_quantity?,usage_limit?,once_per_customer?,combines?,active?,starts_at?,ends_at?",
+    "response": "{id}",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "PUT",
+    "path": "/api/admin/discounts/:id",
+    "auth": "Admin Bearer JWT",
+    "request": "title,type:PRODUCT|ORDER|BXGY|SHIPPING,method:CODE|AUTOMATIC,code? (required for CODE),value_type:PERCENT|FIXED,value,target:ALL|PRODUCTS|CATEGORIES|BRANDS,target_ids?,get_target?,get_ids?,minimum_amount?,buy_quantity?,get_quantity?,usage_limit?,once_per_customer?,combines?,active?,starts_at?,ends_at?",
+    "response": "{id}",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "PATCH",
+    "path": "/api/admin/discounts/:id",
+    "auth": "Admin Bearer JWT",
+    "request": "active:boolean",
+    "response": "{success}",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "DELETE",
+    "path": "/api/admin/discounts/:id",
+    "auth": "Admin Bearer JWT",
+    "request": "None",
+    "response": "{success}; used discounts must be disabled",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "GET",
+    "path": "/api/admin/settings",
+    "auth": "Admin Bearer JWT",
+    "request": "None",
+    "response": "Non-secret grouped settings",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "PATCH",
+    "path": "/api/admin/settings",
+    "auth": "Admin Bearer JWT",
+    "request": "{general?,delivery?,tax?,contact?,social?,payments?,checkout?,accounts?}; allowlisted fields only",
+    "response": "{success}",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "POST",
+    "path": "/api/admin/images",
+    "auth": "Admin Bearer JWT",
+    "request": "data:JPEG/PNG/WebP base64 data URI <=4MB,purpose:product|category|brand|content",
+    "response": "{id,url,width,height,bytes}",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "GET",
+    "path": "/api/admin/media",
+    "auth": "Admin Bearer JWT",
+    "request": "limit,offset",
+    "response": "Managed media array",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "DELETE",
+    "path": "/api/admin/media/:id",
+    "auth": "Admin Bearer JWT",
+    "request": "None",
+    "response": "{success}; referenced media returns 409",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "GET",
+    "path": "/api/admin/payments",
+    "auth": "Admin Bearer JWT",
+    "request": "limit,offset",
+    "response": "Payment ledger summaries",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "GET",
+    "path": "/api/admin/payments/config",
+    "auth": "Admin Bearer JWT",
+    "request": "None",
+    "response": "Provider/mode/readiness without secrets; no remote probe",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "POST",
+    "path": "/api/admin/payments/mock/:invoice",
+    "auth": "Admin Bearer JWT",
+    "request": "status:SUCCESS|FAILED",
+    "response": "{success,status}; development/test only",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "POST",
+    "path": "/api/admin/payments/:id/reconcile",
+    "auth": "Admin Bearer JWT",
+    "request": "None",
+    "response": "{success,status}; queries configured provider",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "GET",
+    "path": "/api/admin/refunds",
+    "auth": "Admin Bearer JWT",
+    "request": "limit,offset",
+    "response": "Refund ledger",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "POST",
+    "path": "/api/admin/orders/:number/refunds",
+    "auth": "Admin Bearer JWT",
+    "request": "amount,reason,idempotency_key",
+    "response": "Refund record; UNKNOWN reserves balance and must not be retried remotely",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "GET",
+    "path": "/api/admin/returns",
+    "auth": "Admin Bearer JWT",
+    "request": "None",
+    "response": "Up to100 return requests",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "GET",
+    "path": "/api/admin/returns/:id",
+    "auth": "Admin Bearer JWT",
+    "request": "None",
+    "response": "{return,evidence,history}",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "GET",
+    "path": "/api/admin/returns/:id/evidence/:image",
+    "auth": "Admin Bearer JWT",
+    "request": "None",
+    "response": "Private WebP binary",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "PATCH",
+    "path": "/api/admin/returns/:id",
+    "auth": "Admin Bearer JWT",
+    "request": "status:APPROVED|REJECTED|RECEIVED|CLOSED, admin_note?",
+    "response": "{success}; transition validated",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "GET",
+    "path": "/api/admin/orders/:number/cash",
+    "auth": "Admin Bearer JWT",
+    "request": "None",
+    "response": "Cash ledger array",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  },
+  {
+    "group": "Admin",
+    "method": "POST",
+    "path": "/api/admin/orders/:number/cash",
+    "auth": "Admin Bearer JWT",
+    "request": "kind:COLLECTION|REFUND,amount,note,idempotency_key",
+    "response": "{success,id}; full cash collection once after dispatch",
+    "errors": "400 validation; 404 missing; 409 conflict; 401 authentication; 403 permissions/origin; 429 rate limit; 500 generic internal error"
+  }
+]

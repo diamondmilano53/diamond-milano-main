@@ -1,0 +1,4 @@
+import {chromium} from 'playwright';
+import {fileURLToPath} from 'node:url';
+const browser=await chromium.launch({executablePath:process.env.BROWSER_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
+try{const page=await browser.newPage({viewport:{width:1920,height:1180},reducedMotion:'reduce'});await page.goto('http://127.0.0.1:4193/');await page.waitForFunction(()=>document.querySelector('#juste-stage')?.dataset.ready==='true');await page.addStyleTag({content:'.head,.feature-copy,.pager,.juste-hint,.juste-zoom{visibility:hidden!important}'});await page.locator('#hero').screenshot({path:fileURLToPath(new URL('../web/public/hero.jpg',import.meta.url)),type:'jpeg',quality:94});console.log('Preserved the original opening watch presentation as web/public/hero.jpg');}finally{await browser.close()}

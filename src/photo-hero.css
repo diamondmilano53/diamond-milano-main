@@ -1,0 +1,86 @@
+@property --hero-tone {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #102e43;
+}
+:root { transition: --hero-tone .65s ease; }
+.head { background: var(--hero-tone); border-color: #ffffff29; }
+#hero { background: var(--hero-tone); }
+#hero .wing { display: none; }
+.dial-backdrops {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--hero-tone);
+}
+.dial-backdrops::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,var(--hero-tone) 3%,color-mix(in srgb,var(--hero-tone) 92%,transparent) 31%,color-mix(in srgb,var(--hero-tone) 12%,transparent) 70%);
+}
+.dial-backdrop {
+  position: absolute;
+  top: -21%;
+  right: -27%;
+  width: 84%;
+  height: 160%;
+  object-fit: contain;
+  object-position: center;
+  opacity: 0;
+  transition: opacity .65s ease;
+  mix-blend-mode: soft-light;
+  filter: grayscale(1) contrast(1.18) brightness(1.4);
+  mask-image: radial-gradient(ellipse closest-side at 50% 50%, #000 35%, #000b 62%, transparent 100%);
+}
+.dial-backdrop.visible { opacity: .95; }
+.feature-art, .feature-art.is-juste { background: transparent; }
+.juste-art { filter: drop-shadow(7px 16px 15px #0009); }
+.juste-options { margin-top: 20px; }
+.juste-note { min-height: 1.3em; }
+.bezeled .juste-stage { cursor: grab; }
+.juste-swatches { gap: 5px; }
+[dir="rtl"] .dial-backdrops::after { transform: scaleX(-1); }
+[dir="rtl"] .dial-backdrop { right: auto; left: -27%; }
+@media(min-width:741px) {
+  #hero .hero-frame { min-height: clamp(560px, 50vw, 720px); }
+  #hero .feature-copy { width: 29%; }
+  #hero .feature-copy h1 { font-size: clamp(56px, 6.1vw, 105px); }
+  #hero .hero-finish { font-size: clamp(30px, 3vw, 48px); }
+  #hero .feature-art, #hero .feature-art.is-juste {
+    left: 30%;
+    right: auto;
+    width: 29%;
+  }
+  html[dir="rtl"] #hero .feature-art, html[dir="rtl"] #hero .feature-art.is-juste {
+    left: auto;
+    right: 30%;
+  }
+  #hero .juste-wrap { inset: clamp(35px, 5vw, 65px) 0 60px; }
+}
+@media(max-width:740px) {
+  #hero { background: var(--hero-tone); }
+  .feature-art, .feature-art.is-juste,
+  html[dir="rtl"] .feature-art, html[dir="rtl"] .feature-art.is-juste { background: transparent; }
+  .dial-backdrops::after {
+    background: linear-gradient(180deg,transparent 8%,
+      color-mix(in srgb,var(--hero-tone) 55%,transparent) 46%,var(--hero-tone) 80%);
+  }
+  .dial-backdrop, [dir="rtl"] .dial-backdrop {
+    top: -12px;
+    left: auto;
+    right: -62%;
+    width: 144%;
+    height: clamp(380px, 57svh, 520px);
+    object-position: center;
+  }
+  .dial-backdrop.visible { opacity: .95; }
+  #hero .juste-wrap { inset: 10px 12% 35px 0; }
+  #hero .hero-frame { padding-top: 13px; }
+  .juste-swatches button { min-height: 44px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  :root, .dial-backdrop { transition: none; }
+}

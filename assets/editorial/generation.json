@@ -1,0 +1,18 @@
+{
+  "tool": "Built-in ImageGen",
+  "purpose": "AI-generated editorial campaign imagery; original product photographs retained on product pages",
+  "assets": [
+    {
+      "file": "city-hours.webp",
+      "prompt": "Use case: photorealistic-natural. Asset type: premium watch storefront editorial campaign photograph, landscape 3:2. Create a polished fashion magazine photograph for Diamond Milano. Reference image 1 supplies the watch design only: keep its midnight blue dial, fluted silver bezel, silver metal bracelet and date window. An adult male fashion model with olive complexion, dark hair, wearing a tailored deep navy jacket over a white open-collar shirt, walking beside pale limestone modern Mediterranean architecture. Medium framing waist to head, relaxed hand near jacket button so the referenced watch is visible on his left wrist. Candid, assured, natural human proportions. Late afternoon directional light, subtle analog grain, warm ivory stone and navy palette, sophisticated editorial luxury, believable skin and fabric, clean art direction. Watch is a small realistic accessory, not an enlarged floating object. Compose for a website campaign card with subject and wrist away from extreme edges. No overlay text, no graphic frames, no third party brand names, no watermarks. Single photograph."
+    },
+    {
+      "file": "quiet-moments.webp",
+      "prompt": "Use case: photorealistic-natural. Asset type: premium watch storefront editorial campaign photograph, landscape 3:2. Create an elegant fashion magazine photograph for Diamond Milano. Reference image 1 is the watch design only: a silver-tone rectangular watch with ivory dial, elongated black Roman numerals and silver linked bracelet, preserve that visible shape. Adult female fashion model with dark brown hair in a loose low bun wearing a fluid ivory blouse, seated by a tall window in a minimalist warm stone interior, one elbow resting comfortably on the edge of a dark walnut table, wrist with the referenced watch naturally visible. Medium portrait including head, arms and waist, eyes looking outside the window, calm expression. Soft late-afternoon side light, dark espresso shadows, muted cream and beige palette, tactile fabric, realistic skin, luxury editorial photography, restrained analog grain. Correct anatomy, watch proportionate to wrist. No overlay text, graphic frames, third party brand names or watermarks. Single photograph."
+    },
+    {
+      "file": "everyday-detail.webp",
+      "prompt": "Use case: photorealistic-natural. Asset type: luxury watch magazine detail photograph, landscape 3:2. Reference image 1 is the exact watch design: blue dial, fluted silver bezel, silver five-link bracelet, magnified date at three. Create a beautifully lit close editorial photograph of the referenced watch worn on an adult man's relaxed left wrist emerging from a light blue cotton shirt cuff, resting naturally on a travertine cafe table beside the softly out-of-focus edge of an espresso cup. The hand is partly visible with anatomically correct fingers; watch is realistically sized and in focus. Frame forearm diagonally with generous stone surface and directional afternoon sunlight, rich navy face, soft shadows, realistic polished steel reflections, warm Mediterranean mood, premium magazine still-life photography. No unnecessary jewelry, no boxes, no overlay text, no watermarks, no third party logos. Single coherent photograph, not a collage."
+    }
+  ]
+}

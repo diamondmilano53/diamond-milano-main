@@ -1,0 +1,26 @@
+dist/
+exports/
+node_modules/
+output/
+.playwright-cli/
+graphify-out/
+__pycache__/
+*.pyc
+*.log
+*.sqlite*
+var/
+.coverage*
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+
+web/.next-test/
+web/src/data/products.json.bak
+
+# Legacy static hosting is not the current Next.js/API deployment.
+/.openai/
+/netlify.toml
+# Local catalogue backup and browser build caches
+*.tsbuildinfo

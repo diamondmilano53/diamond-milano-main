@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-page="%%PAGE%%" data-product="%%PRODUCT%%">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102e43"><title>Diamond Milano</title>
+<style>%%CSS%%</style>
+<script>
+(function(){
+ const root=document.documentElement;
+ const navigation=performance.getEntriesByType('navigation')[0];
+ const page=root.dataset.page;
+ const watchPage=page==='home'||page==='watch'||page==='auto';
+ const play=watchPage||navigation?.type==='reload';
+ root.dataset.opening='inactive';
+ if(play&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&typeof Element.prototype.animate==='function'){
+  root.classList.add('dm-intro');
+  window.dmIntroGuard=setTimeout(()=>{root.classList.remove('dm-intro');root.dataset.opening='complete'},4000);
+ }
+})();
+</script></head>
+<body>
+<a class="skip" href="#main" data-t="skip">Skip to content</a>
+<svg id="dm-opening" class="dm-opening" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs>
+<mask id="dm-logo-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%" style="mask-type:luminance">
+<rect id="dm-mask-cover" width="100%" height="100%" fill="white"/><g id="dm-aperture" style="color:black"><g transform="translate(-74.5 -68)">%%DM_LOGO_ART%%</g></g>
+</mask></defs><rect width="100%" height="100%" fill="#080a08" mask="url(#dm-logo-mask)"/></svg>
+<header class="head"><div class="frame head-row">
+<a class="word" data-link="home" href="/" aria-label="Diamond Milano" lang="en" dir="ltr">%%DM_LOGO%%</a>
+<nav aria-label="Main navigation"><a class="category-nav" data-edit="men" href="/collection?edit=men" data-t="men">Men</a><a class="category-nav" data-edit="women" href="/collection?edit=women" data-t="women">Women</a><a data-link="collection" href="/collection" data-t="collection">Collection</a><a class="category-nav" data-edit="gifts" href="/collection?edit=gifts" data-t="gifts">Gift Ideas</a><a class="category-nav" data-link="straps" href="/straps" data-t="straps">Straps</a><a class="category-nav" data-link="about" href="/about" data-t="brand">Brand</a><a class="category-nav" data-link="contact" href="/contact" data-t="service">Customer Service</a><a class="header-cart" data-link="cart" href="/cart" data-t="cart">Cart</a></nav>
+<details id="site-menu" class="site-menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg><span class="menu-label" data-t="menu">Menu</span></summary><nav aria-label="Store navigation"><a data-edit="men" href="/collection?edit=men" data-t="men">Men</a><a data-edit="women" href="/collection?edit=women" data-t="women">Women</a><a data-edit="gifts" href="/collection?edit=gifts" data-t="gifts">Gift Ideas</a><a data-link="straps" href="/straps" data-t="straps">Straps</a><a data-link="magazine" href="/magazine" data-t="magazine">Our magazine</a><a data-link="collection" href="/collection" data-t="collection">Collection</a><a data-link="about" href="/about" data-t="about">About</a><a data-link="contact" href="/contact" data-t="contact">Contact</a><a data-link="faq" href="/faq" data-t="faq">FAQs</a><a data-link="delivery" href="/delivery" data-t="delivery">Delivery &amp; payment</a><a data-link="returns" href="/returns" data-t="returns">Returns &amp; exchanges</a><a data-link="watch-care" href="/watch-care" data-t="watchCare">Watch care</a><a data-link="privacy" href="/privacy" data-t="privacy">Privacy</a><a data-link="cart" href="/cart" data-t="cart">Cart</a></nav></details>
+<button id="lang" class="bare" lang="ar">العربية</button>
+</div></header>
+<main id="main">
+<section id="hero" aria-labelledby="hero-name" hidden>
+<div class="dial-backdrops" aria-hidden="true"><img class="dial-backdrop" alt=""><img class="dial-backdrop" alt=""></div>
+<div class="feature-art"><img id="hero-img" alt="">
+<div id="juste-stage" class="juste-stage" tabindex="0" role="group" hidden>
+<div class="juste-wrap"><div id="juste-art" class="juste-art"><canvas id="juste-current" role="img"></canvas><canvas id="juste-band" aria-hidden="true"></canvas><canvas id="juste-incoming" aria-hidden="true"></canvas></div></div>
+</div></div>
+<div class="frame hero-frame"><div class="feature-copy">
+<div id="hero-type"><h1 id="hero-name" tabindex="-1" lang="en" dir="ltr"></h1><p id="hero-finish" class="hero-finish"></p></div>
+<div id="juste-options" class="juste-options" role="group" hidden><div id="juste-swatches" class="juste-swatches"></div><span id="juste-note" class="juste-note"></span></div>
+<div class="hero-actions"><button id="add-cart" class="button light" data-act="add" data-t="add">Add to cart</button><a id="view-cart" class="button cart-action" data-link="cart" href="/cart"><span data-t="viewCart">View cart</span><span class="cart-count" aria-hidden="true"></span></a></div>
+</div></div></section>
+<section id="home-collection" class="frame home-collection" aria-labelledby="home-collection-title" hidden>
+<div class="home-collection-heading"><div><p class="editorial-kicker" data-t="collectionEyebrow">A matter of character</p><h2 id="home-collection-title" data-t="collectionHeading">Find your own rhythm.</h2><p data-t="collectionIntro">Five distinctive designs. One that feels entirely yours.</p></div><a class="info-link" data-link="collection" href="/collection" data-t="viewCollection">View the collection</a></div>
+<div id="home-watches" class="collection-watches"></div>
+</section>
+<div id="home-editorial" hidden>
+<section class="frame collection-facts" aria-labelledby="facts-title">
+<h2 id="facts-title" class="sr" data-t="collectionFacts">The collection at a glance</h2>
+<div class="facts-grid">
+<div class="fact-card"><span id="fact-model-count" class="fact-number" lang="en" dir="ltr">28</span><h3 data-t="fiveModels">Distinctive designs</h3><p data-t="fiveModelsCopy">From a classic circle to an unexpected curve.</p></div>
+<div class="fact-card"><span id="fact-finish-count" class="fact-number" lang="en" dir="ltr">06</span><h3 data-t="fourBezels">GMT bezel colours</h3><p data-t="fourBezelsCopy">Photographed finishes. A different perspective.</p></div>
+<div class="fact-card"><span class="fact-number" lang="en" dir="ltr">02</span><h3 data-t="twoLanguages">Languages, one collection</h3><p data-t="twoLanguagesCopy">Discover every detail in English or Arabic.</p></div>
+<div class="fact-card"><span class="fact-number" lang="en" dir="ltr">1:1</span><h3 data-t="personalCare">Personal guidance</h3><p data-t="personalCareCopy">A conversation to help you find your watch.</p></div>
+</div></section>
+<section class="frame campaign-section" aria-labelledby="campaign-title">
+<h2 id="campaign-title" class="editorial-kicker" data-t="campaignLabel">The Diamond Milano edit</h2>
+<div class="campaign-grid">
+<a class="campaign-card" data-watch-link="juste" href="/watches/justdate"><img data-editorial="city-hours" data-alt="cityAlt" alt="A model in a navy jacket wearing a silver watch." loading="lazy" width="1536" height="1024"><div><p class="editorial-kicker" data-t="cityKicker">A signature for every day</p><h3 data-t="cityHeading">Make the moment yours.</h3><span class="editorial-text-link" data-t="discoverJustdate">Discover JustDate</span></div></a>
+<a class="campaign-card" data-watch-link="rettangolo" href="/watches/tank-francaise"><img data-editorial="quiet-moments" data-alt="quietAlt" alt="A model wearing a rectangular silver watch by a window." loading="lazy" width="1536" height="1024"><div><p class="editorial-kicker" data-t="quietKicker">An expression of you</p><h3 data-t="quietHeading">Elegance, in your own time.</h3><span class="editorial-text-link" data-t="discoverTank">Discover Tank Française</span></div></a>
+</div></section>
+<section class="frame aplus-section" aria-labelledby="home-aplus-title"><p class="editorial-kicker" data-t="aplusEyebrow">A closer look</p><h2 id="home-aplus-title" data-t="aplusHeading">The details make the difference.</h2><div id="home-aplus" class="aplus-grid"></div><p class="campaign-disclosure" data-t="aplusDisclosure"></p></section>
+<section class="magazine-section" aria-labelledby="magazine-title"><div class="frame">
+<div class="magazine-heading"><div><p class="editorial-kicker" data-t="journalEyebrow">The Diamond Milano journal</p><h2 id="magazine-title" data-t="magazine">Our magazine</h2><p data-t="magazineIntro">Stories of style. Details that make a difference.</p></div><a class="editorial-button" data-link="magazine" href="/magazine" data-t="allStories">Explore the stories</a></div>
+<div id="home-stories" class="magazine-grid"></div>
+<p class="campaign-disclosure" data-t="imageNote">Campaign photography created with AI. Explore the product pages for watch photographs and finishes.</p>
+</div></section>
+</div>
+<section id="collection-page" class="frame collection-page" aria-labelledby="collection-title" hidden>
+<p class="editorial-kicker" lang="en">DIAMOND MILANO</p><h1 id="collection-title" data-t="collection">Collection</h1><p class="collection-intro" data-t="collectionIntro"></p>
+<div class="catalogue-toolbar"><label class="catalogue-search"><span data-t="searchWatches">Search the collection</span><input id="catalogue-search" type="search" autocomplete="off" maxlength="100"></label><label class="catalogue-filter"><span data-t="explore">Explore</span><select id="catalogue-edit"><option value="all" data-t="allDesigns">All designs</option><option value="men" data-t="men">Men</option><option value="women" data-t="women">Women</option><option value="gifts" data-t="gifts">Gift Ideas</option></select></label><label class="catalogue-filter"><span data-t="collectionView">View</span><select id="catalogue-view"><option value="wrist" data-t="onTheWrist">On the wrist</option><option value="product" data-t="productPhotos">Product photos</option></select></label><p id="collection-result" role="status"></p></div>
+<p id="catalogue-view-note" class="catalogue-view-note" data-t="onWristNote"></p><p id="collection-empty" class="empty-cart" data-t="noMatches" hidden></p><div id="collection-watches" class="collection-watches"></div>
+</section>
+<section id="shop-detail" class="frame shop-detail" aria-labelledby="shop-title" hidden>
+<a class="editorial-back" data-link="collection" href="/collection" data-t="viewCollection">Discover the collection</a>
+<div class="shop-product-grid"><div class="shop-gallery"><img id="shop-photo" alt="" width="1000" height="1300"><div id="shop-thumbnails" class="shop-thumbnails"></div></div>
+<div class="shop-information"><p id="shop-reference" class="editorial-kicker"></p><h1 id="shop-title" class="shop-title" lang="en" dir="ltr"></h1><p id="shop-description"></p><p class="shop-price-note" data-t="priceOnRequest"></p>
+<p class="shop-option-label" data-t="selectedFinish">Selected finish</p><p id="shop-finish"></p><div id="shop-options" class="shop-options" role="group" aria-label="Photographed finishes"></div>
+<div class="shop-quantity-row"><label for="shop-quantity" data-t="quantity">Quantity</label><input id="shop-quantity" type="number" min="1" max="99" step="1" value="1" inputmode="numeric"></div>
+<div class="shop-actions"><button type="button" class="button dark" data-act="add-photographed" data-t="add">Add to cart</button><button type="button" class="button ghost" data-act="order-photographed" data-t="orderNow">Order this watch</button></div><p id="shop-added" class="shop-added" role="status"></p><p class="small" data-t="previewTerms"></p><dl id="shop-product-notes" class="spec"></dl></div></div>
+<div id="model-presentation"></div><section class="aplus-section" aria-labelledby="product-aplus-title"><p class="editorial-kicker" data-t="aplusEyebrow">A closer look</p><h2 id="product-aplus-title" data-t="aplusHeading">The details make the difference.</h2><div id="product-aplus" class="aplus-grid"></div><p class="campaign-disclosure" data-t="aplusDisclosure"></p></section>
+</section>
+<section id="detail" class="frame detail" aria-labelledby="details-title" hidden>
+<div class="product-grid"><div class="product-gallery" id="product-gallery" hidden>
+<div class="product-picture" id="product-picture"><img id="product-img" alt=""><div id="interactive"></div></div>
+<div id="gallery-options" class="gallery-options"></div></div>
+<div class="product-info"><h2 id="details-title" class="watch-detail-heading" data-t="watchDetails">Watch details</h2><p id="product-desc" class="description"></p><dl id="spec" class="spec"></dl>
+<button class="button ghost" data-act="enquire" data-t="enquire">WhatsApp enquiry</button><p class="small" data-t="previewTerms"></p></div></div>
+<div class="other"><h2 data-t="also">More from the collection</h2><div id="related" class="related"></div></div></section>
+<section id="cart-page" class="frame cart-page" aria-labelledby="cart-title" hidden>
+<h1 id="cart-title" data-t="yourCart">Your cart</h1><div id="cart-items"></div>
+<div id="cart-actions" class="cart-actions" hidden><p class="small" data-t="previewTerms"></p><button class="button dark" data-act="checkout" data-t="checkout">Preview checkout</button></div>
+<a class="continue-shopping" data-link="collection" href="/collection" data-t="continueShopping">Continue shopping</a>
+</section>
+<article id="info-page" class="frame info-page" aria-labelledby="info-title" hidden></article>
+</main>
+<footer class="site-footer reference-footer">
+<div class="frame footer-invitation"><div><p class="editorial-kicker" data-t="footerEyebrow">At your service</p><h2 data-t="footerHeading">Your next chapter starts here.</h2><p data-t="footerIntro">A question, a favourite, a little advice. Let’s talk watches.</p></div><a class="editorial-button" data-link="contact" href="/contact" data-t="speakToUs">Speak with us</a></div>
+<div class="frame footer-grid">
+<nav aria-label="Brand"><h2 data-t="footerBrand">Brand</h2><a data-link="about" href="/about" data-t="about">About</a><a data-edit="men" href="/collection?edit=men" data-t="men">Men</a><a data-edit="women" href="/collection?edit=women" data-t="women">Women</a><a data-link="collection" href="/collection" data-t="collection">Collection</a><a data-edit="gifts" href="/collection?edit=gifts" data-t="gifts">Gift Ideas</a><a data-link="magazine" href="/magazine" data-t="magazine">Our magazine</a></nav>
+<nav aria-label="Services"><h2 data-t="footerServices">Services</h2><a data-link="contact" href="/contact" data-t="service">Customer Service</a><a data-link="straps" href="/straps" data-t="straps">Straps</a><a data-link="watch-care" href="/watch-care" data-t="watchCare">Watch care</a><a data-link="faq" href="/faq" data-t="faq">FAQs</a></nav>
+<nav aria-label="Legal"><h2 data-t="footerLegal">Legal</h2><a data-link="terms" href="/terms" data-t="salesTerms">Conditions of sale</a><a data-link="privacy" href="/privacy" data-t="privacy">Privacy</a><a data-link="delivery" href="/delivery" data-t="delivery">Delivery &amp; payment</a><a data-link="returns" href="/returns" data-t="returns">Returns &amp; exchanges</a></nav>
+<nav aria-label="Help and contacts"><h2 data-t="footerHelp">Help and contacts</h2><a data-link="contact" href="/contact" data-t="contact">Contact</a><a data-store-phone href="tel:+96595536453" dir="ltr">+965 9553 6453</a><a data-store-whatsapp="primary" href="https://wa.me/96595536453" target="_blank" rel="noopener noreferrer" dir="ltr">WhatsApp +965 9553 6453</a><a data-store-whatsapp="secondary" href="https://wa.me/918719075552" target="_blank" rel="noopener noreferrer" dir="ltr">WhatsApp +91 87190 75552</a><a data-link="returns" href="/returns" data-t="returns">Returns &amp; exchanges</a></nav>
+<nav class="footer-commitments" aria-label="Our commitments"><h2 data-t="commitments">Our commitments</h2><a data-link="contact" href="/contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 12H2v7h4v-7H4Zm16 0h2v7h-4v-7h2Zm0 7c0 3-4 3-6 3"/></svg><span data-t="personalHelp">Personal assistance</span></a><a data-link="collection" href="/collection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="m3 16 5-6 6 7 3-4 4 5"/><circle cx="16" cy="9" r="1.5"/></svg><span data-t="confirmFinishes">Photographed finishes</span></a><a data-link="delivery" href="/delivery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 4h16v13H9l-5 4V4Z"/><path d="M8 9h8M8 13h5"/></svg><span data-t="whatsAppPayment">Payment on WhatsApp</span></a><a data-link="watch-care" href="/watch-care"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="m8 5 1-4h6l1 4M8 19l1 4h6l1-4M12 8v4l3 2"/></svg><span data-t="careGuidance">Watch care guidance</span></a></nav>
+</div>
+<div class="frame footer-signature"><a class="word" data-link="home" href="/" lang="en" dir="ltr" aria-label="Diamond Milano">%%DM_LOGO%%</a><p data-t="footerTagline">For the moments that become your story.</p></div>
+<div class="frame footer-bottom"><span data-t="footerCountry">Kuwait · English / العربية</span><span data-t="footerCopyright">© Diamond Milano. All rights reserved.</span><p class="footer-preview" data-t="footerPreview"></p></div></footer>
+<dialog id="drawer" aria-labelledby="drawer-title"><div class="drawer-box"><div class="drawer-head"><h2 id="drawer-title"></h2><button class="round close" id="close" aria-label="Close">×</button></div><div id="drawer-content" class="drawer-content"></div></div></dialog>
+<div id="announce" class="sr" role="status"></div>
+%%DATA_SCRIPT%%
+<template id="credits">%%LICENSE%%</template>
+%%SCRIPTS%%
+</body></html>

@@ -1,0 +1,26 @@
+* text=auto
+*.js text eol=lf
+*.mjs text eol=lf
+*.py text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.glb binary
+*.hdr binary
+*.webp binary
+*.ttf binary
+*.woff2 binary
+*.png binary
+*.sql text eol=lf
+*.cjs text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.toml text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+api/.env.example text eol=lf
+# Preserve bundled license text verbatim.
+assets/fonts/*-OFL.txt whitespace=-blank-at-eol
+web/public/fonts/*-OFL.txt whitespace=-blank-at-eol

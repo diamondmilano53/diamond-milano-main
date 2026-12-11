@@ -1,0 +1,1 @@
+'use client';export default function ErrorPage({reset}:{reset:()=>void}){return <section className="container empty-state"><p className="eyebrow">DIAMOND MILANO</p><h1>A moment, please.</h1><p>The collection could not load. Please try again or contact the store.</p><button className="button" onClick={reset}>Try again</button></section>}
