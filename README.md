@@ -73,10 +73,11 @@ Use Neon's direct connection URL with TLS enabled so startup advisory locks keep
 the same PostgreSQL session. Configure `ALLOWED_ORIGINS`
 with the exact public Cloudflare origin, including HTTPS and excluding a trailing slash.
 
-Create the Standard R2 bucket `diamond-milano-images`. Give the Render service
-bucket-scoped R2 Object Read & Write credentials using `R2_ACCOUNT_ID`,
-`R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY`. Startup synchronizes the 450 public
-store images and uploads only changed objects. Dashboard uploads also go to R2.
+Create the Standard R2 bucket `diamond-milano-images`. Set the same random
+`R2_GATEWAY_SECRET` in Render's environment and as a Cloudflare Worker secret.
+Render writes images through the Worker's authenticated `/__media/` service
+and its private R2 binding. Startup synchronizes the 450 public store images
+and uploads only changed objects. Dashboard uploads also go to R2.
 Return evidence and customer details stay in PostgreSQL.
 
 Connect Cloudflare Workers Builds to this GitHub repository and the `main` branch.
@@ -97,7 +98,7 @@ Render generates the two first-login secrets `INITIAL_EVOLIX_PASSWORD` and
 `INITIAL_MILANO_PASSWORD`. Retrieve them privately in Render's environment settings,
 sign in at `/account` as `evolix` or `diamondmilano`, and change the passwords
 in My account. Startup leaves existing administrator passwords in place.
-Keep database credentials, R2 keys, session secrets and first-login passwords
+Keep database credentials, the R2 service secret, session secrets and first-login passwords
 in the hosting dashboards' secret fields.
 
 Run `npm run test:cloudflare` to check image and API routing, and

@@ -28,6 +28,8 @@ services:
         value: "true"
       - key: ALLOWED_ORIGINS
         value: https://diamond-milano.diamondmilano53.workers.dev
+      - key: FRONTEND_URL
+        value: https://diamond-milano.diamondmilano53.workers.dev
       - key: PAYMENT_PROVIDER
         value: whatsapp
       - key: ORDER_PREFIX
@@ -38,13 +40,7 @@ services:
         value: "3"
       - key: MEDIA_PROVIDER
         value: r2
-      - key: R2_BUCKET
-        value: diamond-milano-images
-      - key: R2_ACCOUNT_ID
-        value: c414f5259750820ea72f87bc06226024
-      - key: R2_ACCESS_KEY_ID
-        sync: false
-      - key: R2_SECRET_ACCESS_KEY
+      - key: R2_GATEWAY_SECRET
         sync: false
       - key: ADMIN_JWT_SECRET
         generateValue: true

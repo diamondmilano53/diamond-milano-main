@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createContext, SourceTextModule, SyntheticModule} from 'node:vm';
+import {timingSafeEqual} from 'node:crypto';
 
 const forwarded = [];
 const context = createContext({
-  Request, Response, Headers, URL,
+  Request, Response, Headers, URL, TextEncoder,
   fetch: async (request, options) => {
     forwarded.push({request, options});
     return new Response('backend', {headers:{'Set-Cookie':'session=test; Secure; HttpOnly'}});
@@ -14,13 +15,18 @@ const next = {fetch: async () => new Response('storefront')};
 const aliases = {'/media/watch-one':'catalogue/watch-one.webp'};
 const source = await readFile(new URL('../web/worker.mjs', import.meta.url), 'utf8');
 const module = new SourceTextModule(source, {context});
-await module.link(specifier => new SyntheticModule(['default'], function() {
+await module.link(specifier => specifier === 'node:crypto' ? new SyntheticModule(['timingSafeEqual'],function() {
+  this.setExport('timingSafeEqual',timingSafeEqual);
+},{context}) : new SyntheticModule(['default'], function() {
   this.setExport('default', specifier.endsWith('worker.js') ? next : aliases);
 }, {context}));
 await module.evaluate();
 const worker = module.namespace.default;
 const requests = [];
 const bucket = {
+  async list() {return {objects:[{key:'store/image.webp',httpEtag:'"image"'}],truncated:false};},
+  async put(key,bytes,options) {requests.push({method:'PUT',key,bytes,options});},
+  async delete(key) {requests.push({method:'DELETE',key});},
   async head(key) {requests.push({method:'HEAD',key});return object(false);},
   async get(key) {requests.push({method:'GET',key});return key.endsWith('missing.webp') ? null : object(true);},
 };
@@ -28,7 +34,7 @@ function object(body) {
   return {size:3,httpEtag:'"abc"',body:body?'img':undefined,
     writeHttpMetadata(headers) {headers.set('Content-Type','image/webp');}};
 }
-const env = {WATCH_IMAGES:bucket,RETAIL_API_ORIGIN:'https://backend.example.invalid'};
+const env = {WATCH_IMAGES:bucket,RETAIL_API_ORIGIN:'https://backend.example.invalid',R2_GATEWAY_SECRET:'private-test-secret'};
 const fetch = (path, init, bindings=env) => worker.fetch(new Request('https://store.example.invalid'+path,init),bindings,{});
 
 assert.equal(await (await fetch('/')).text(),'storefront');
@@ -59,4 +65,20 @@ assert.equal(response.headers.get('Set-Cookie'),'session=test; Secure; HttpOnly'
 assert.equal((await fetch('/api/health',undefined,{WATCH_IMAGES:bucket})).status,503);
 await fetch('/admin');
 assert.equal(forwarded.at(-1).request.url,'https://backend.example.invalid/admin');
+const media = '/__media/object/media/uploads/'+'b'.repeat(64)+'.webp';
+assert.equal((await fetch(media,{method:'PUT',body:'image'})).status,403);
+assert.equal((await fetch('/__media/list')).status,403);
+const auth = {Authorization:'Bearer private-test-secret'};
+const list = await fetch('/__media/list',{headers:auth});
+assert.equal(list.headers.get('Cache-Control'),'private,no-store');
+assert.equal((await list.json()).objects[0].key,'store/image.webp');
+assert.equal((await fetch(media,{method:'PUT',headers:auth,body:'image'})).status,204);
+assert.equal(requests.at(-1).method,'PUT');
+assert.equal(requests.at(-1).options.httpMetadata.contentType,'image/webp');
+assert.equal((await fetch(media,{method:'DELETE',headers:auth})).status,204);
+assert.equal(requests.at(-1).method,'DELETE');
+assert.equal((await fetch('/__media/object/store/brand.svg',{method:'DELETE',headers:auth})).status,405);
+assert.equal((await fetch('/__media/object/private/customer.json',{method:'PUT',headers:auth,body:'data'})).status,404);
+assert.equal((await fetch(media,{method:'PUT',headers:auth,body:''})).status,413);
+assert.equal((await fetch(media,{method:'PUT',headers:{...auth,'Content-Length':String(9*1024*1024)},body:'image'})).status,413);
 console.log('Cloudflare image routing, conditional requests, checkout proxy and secure-cookie checks passed.');

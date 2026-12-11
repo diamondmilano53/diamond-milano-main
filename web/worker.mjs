@@ -1,5 +1,37 @@
 import next from './.open-next/worker.js';
 import aliases from './.open-next/media-aliases.json';
+import {timingSafeEqual} from 'node:crypto';
+
+async function mediaService(request, env) {
+  if (!env.R2_GATEWAY_SECRET) return new Response(null,{status:503});
+  const expected = new TextEncoder().encode('Bearer '+env.R2_GATEWAY_SECRET);
+  const supplied = new TextEncoder().encode(request.headers.get('Authorization') || '');
+  if (expected.length !== supplied.length || !timingSafeEqual(expected,supplied)) return new Response(null,{status:403});
+  const url = new URL(request.url);
+  const route = url.pathname.slice('/__media/'.length);
+  if (route === 'list' && request.method === 'GET') {
+    const page = await env.WATCH_IMAGES.list({prefix:'store/',cursor:url.searchParams.get('cursor') || undefined,limit:1000});
+    return Response.json({objects:page.objects.map(o=>({key:o.key,etag:o.httpEtag})),cursor:page.truncated?page.cursor:undefined},
+      {headers:{'Cache-Control':'private,no-store'}});
+  }
+  if (!route.startsWith('object/')) return new Response(null,{status:404});
+  const key = route.slice('object/'.length);
+  const upload = /^media\/uploads\/[a-f0-9]{64}\.webp$/.test(key);
+  const approved = /^store\/(?:catalogue|editorial)\/[a-zA-Z0-9_-]+\.webp$/.test(key) ||
+    ['store/brand.svg','store/hero.jpg','store/hero-studio-v2.webp'].includes(key);
+  if (!upload && !approved) return new Response(null,{status:404});
+  if (upload && request.method === 'DELETE') {
+    await env.WATCH_IMAGES.delete(key);
+    return new Response(null,{status:204});
+  }
+  if (request.method !== 'PUT') return new Response(null,{status:405});
+  if (Number(request.headers.get('Content-Length')) > 8*1024*1024) return new Response(null,{status:413});
+  const bytes = await request.arrayBuffer();
+  if (!bytes.byteLength || bytes.byteLength > 8*1024*1024) return new Response(null,{status:413});
+  const type = key.endsWith('.svg')?'image/svg+xml':key.endsWith('.jpg')?'image/jpeg':'image/webp';
+  await env.WATCH_IMAGES.put(key,bytes,{httpMetadata:{contentType:type}});
+  return new Response(null,{status:204});
+}
 
 function imageKey(pathname) {
   if (Object.hasOwn(aliases, pathname)) return 'store/' + aliases[pathname];
@@ -25,6 +57,7 @@ async function imageResponse(request, bucket, key) {
 const worker = {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith('/__media/')) return mediaService(request,env);
     const key = imageKey(url.pathname);
     if (key) return imageResponse(request, env.WATCH_IMAGES, key);
     if (/^\/(?:api|admin|media)(?:\/|$)/.test(url.pathname)) {
