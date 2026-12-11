@@ -11,7 +11,8 @@ function validate({databaseOnly=false}={}){
  if(!/^[A-Z]{3}$/.test(process.env.STORE_CURRENCY||'KWD'))throw Error('STORE_CURRENCY must be a three-letter code.');
  if(databaseOnly)return;
  const origins=String(process.env.ALLOWED_ORIGINS||process.env.FRONTEND_URL||'').split(',').filter(Boolean);for(const origin of origins){const u=new URL(origin.trim());if(!['http:','https:'].includes(u.protocol)||u.origin!==origin.trim()||u.username||u.password)throw Error('Use exact frontend origins without paths or wildcards.');}if(process.env.NODE_ENV==='production'&&!origins.length)throw Error('Production requires configured frontend origins.');
- if(!['cloudinary','mock','local'].includes(process.env.MEDIA_PROVIDER||'cloudinary'))throw Error('Media adapter is not installed.');if(process.env.NODE_ENV==='production'&&process.env.MEDIA_PROVIDER==='mock')throw Error('Mock media cannot run in production.');
+ if(!['cloudinary','mock','local','r2'].includes(process.env.MEDIA_PROVIDER||'cloudinary'))throw Error('Media adapter is not installed.');if(process.env.NODE_ENV==='production'&&process.env.MEDIA_PROVIDER==='mock')throw Error('Mock media cannot run in production.');
+ if(process.env.MEDIA_PROVIDER==='r2')require('../storage/providers/r2').connection();
  if(!/^[a-zA-Z0-9_-]{1,30}$/.test(process.env.ORDER_PREFIX||'ORD-'))throw Error('Invalid order prefix');if(!Number.isInteger(Number(process.env.ORDER_DIGITS||6))||Number(process.env.ORDER_DIGITS||6)<1||Number(process.env.ORDER_DIGITS||6)>12)throw Error('ORDER_DIGITS must be 1–12');
  for(const key of ['FREE_DELIVERY_THRESHOLD','DELIVERY_FEE'])if(!Number.isFinite(Number(process.env[key]||0))||Number(process.env[key]||0)<0)throw Error('Delivery configuration must be nonnegative.');
  if(process.env.COOKIE_SAME_SITE==='none'&&process.env.NODE_ENV!=='production')throw Error('SameSite none requires production HTTPS cookies.');

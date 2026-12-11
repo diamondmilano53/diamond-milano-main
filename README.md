@@ -65,9 +65,48 @@ The backend tests use isolated PGlite databases. Browser tests start a separate 
 
 ## Backups and hosting
 
+### Render, Cloudflare Workers and R2
+
+`render.yaml` defines the free API service and automatic deployments from `main`.
+Connect its `DATABASE_URL` secret to the dedicated Neon PostgreSQL database.
+Use the pooled Neon connection URL with TLS enabled. Configure `ALLOWED_ORIGINS`
+with the exact public Cloudflare origin, including HTTPS and excluding a trailing slash.
+
+Create the Standard R2 bucket `diamond-milano-images`. Give the Render service
+bucket-scoped R2 Object Read & Write credentials using `R2_ACCOUNT_ID`,
+`R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY`. Startup synchronizes the 450 public
+store images and uploads only changed objects. Dashboard uploads also go to R2.
+Return evidence and customer details stay in PostgreSQL.
+
+Connect Cloudflare Workers Builds to this GitHub repository and the `main` branch.
+Set its root directory to `web`, build command to `npm run build:cloudflare`,
+and deploy command to `npx wrangler deploy`. Set `RETAIL_API_ORIGIN` to the Render
+HTTPS origin in both the build variables and the Worker's runtime variables.
+The Worker serves watch images through its private R2 binding and proxies
+`/api`, `/admin` and other media requests to Render using the storefront origin.
+Cloudflare static assets exclude the 450 images held in R2.
+
+After the initial account connections, a normal `git push origin main` triggers
+both hosting builds. Database migrations and the first catalogue import run
+automatically. Existing database products, customer accounts, prices and orders
+survive redeploys. JSON catalogue edits need the explicit catalogue push described
+above after initial import.
+
+Render generates the two first-login secrets `INITIAL_EVOLIX_PASSWORD` and
+`INITIAL_MILANO_PASSWORD`. Retrieve them privately in Render's environment settings,
+sign in at `/account` as `evolix` or `diamondmilano`, and change the passwords
+in My account. Startup leaves existing administrator passwords in place.
+Keep database credentials, R2 keys, session secrets and first-login passwords
+in the hosting dashboards' secret fields.
+
+Run `npm run test:cloudflare` to check image and API routing, and
+`npm --prefix web run build:cloudflare` to create the Worker bundle.
+The provider account connections, bucket activation and live URLs are configured
+in their dashboards.
+
 Use PostgreSQL pg_dump and privately copy var/retail-media, assets, web/public/catalogue, web/src/data/products.json and api/.env. Verify backup restoration. Dashboard JSON exports contain customer details and must remain private.
 
-Production requires a Node.js host, persistent PostgreSQL and persistent image storage. Use HTTPS, NODE_ENV=production, exact frontend origins and fresh secrets. Proxy /api, /media and /admin through the frontend. Create the owner locally before exposure. Payment stays manual WhatsApp; this website does not charge cards.
+Production requires a Node.js host, persistent PostgreSQL and persistent image storage. Use HTTPS, NODE_ENV=production, exact frontend origins and fresh secrets. Proxy /api, /media and /admin through the frontend. Provision the owner accounts before the HTTP server starts. Payment stays manual WhatsApp.
 
 Legacy build.py, serve.py, backend.py, src, dist and exports describe the old static/Python version and are retained as reference. The old Netlify and Sites manifests stay local and are excluded from Git. They are not the new deployment target. Publishing the old static folder does not provide the new dashboard or persistent orders.
 

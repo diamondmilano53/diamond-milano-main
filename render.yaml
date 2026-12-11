@@ -1,0 +1,58 @@
+services:
+  - type: web
+    name: diamond-milano-api
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    autoDeployTrigger: commit
+    buildCommand: npm ci --prefix api --omit=dev
+    startCommand: node api/scripts/start-production.cjs
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.22.0
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: STOREFRONT_ENABLED
+        value: "true"
+      - key: ECOMMERCE_CONFIG_ACK
+        value: "true"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_SSL
+        value: "true"
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: PAYMENT_PROVIDER
+        value: whatsapp
+      - key: ORDER_PREFIX
+        value: DM-
+      - key: STORE_CURRENCY
+        value: KWD
+      - key: CURRENCY_DECIMALS
+        value: "3"
+      - key: MEDIA_PROVIDER
+        value: r2
+      - key: R2_BUCKET
+        value: diamond-milano-images
+      - key: R2_ACCOUNT_ID
+        sync: false
+      - key: R2_ACCESS_KEY_ID
+        sync: false
+      - key: R2_SECRET_ACCESS_KEY
+        sync: false
+      - key: ADMIN_JWT_SECRET
+        generateValue: true
+      - key: CUSTOMER_JWT_SECRET
+        generateValue: true
+      - key: ORDER_TRACKING_SECRET
+        generateValue: true
+      - key: INITIAL_EVOLIX_PASSWORD
+        generateValue: true
+      - key: INITIAL_MILANO_PASSWORD
+        generateValue: true
