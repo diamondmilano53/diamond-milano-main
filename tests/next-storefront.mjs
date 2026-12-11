@@ -31,7 +31,11 @@ try{
  assert.equal(await page.locator('.finish-options button').count(),entries.filter(row=>row.sku.startsWith('DM-002-')&&row.gender==='women').length);
  await visit('/collection?gender=women');
  await screenshot('women-corrected');
- await visit('/');await page.getByRole('button',{name:'Men',exact:true}).click();assert.equal(await page.locator('#mega-menu').count(),1);
+ await visit('/');
+ for (const selector of ['.site-header .brand','.primary-nav','.header-tools']) {
+  assert.equal(await page.locator(selector).evaluate(el=>getComputedStyle(el).backgroundColor),'rgba(0, 0, 0, 0)');
+ }
+ await page.getByRole('button',{name:'Men',exact:true}).click();assert.equal(await page.locator('#mega-menu').count(),1);
  await page.keyboard.press('Escape');assert.equal(await page.locator('#mega-menu').count(),0);
  await page.getByRole('button',{name:'Search watches',exact:true}).click();await page.locator('#watch-search').fill('Sweet Alhambra');
  await page.locator('.search-dialog').getByRole('link').filter({hasText:'Sweet Alhambra'}).first().click();await page.locator('.product-reference').waitFor();
