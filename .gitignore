@@ -22,5 +22,6 @@ web/src/data/products.json.bak
 # Legacy static hosting is not the current Next.js/API deployment.
 /.openai/
 /netlify.toml
+/wrangler.jsonc
 # Local catalogue backup and browser build caches
 *.tsbuildinfo

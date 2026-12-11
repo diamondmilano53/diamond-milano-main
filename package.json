@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "node scripts/run-store.mjs --dev",
     "start": "node scripts/run-store.mjs",
-    "build": "npm --prefix web run build",
+    "build": "node scripts/build-store.mjs",
     "lint": "npm --prefix web run lint",
     "test": "node tests/next-storefront.mjs",
     "test:mobile": "node tests/admin-mobile.mjs",
@@ -17,6 +17,7 @@
     "build:legacy": "python build.py"
   },
   "devDependencies": {
-    "playwright": "1.65.2"
+    "playwright": "1.65.2",
+    "wrangler": "4.173.1"
   }
 }

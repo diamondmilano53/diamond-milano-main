@@ -87,9 +87,11 @@ and uploads only changed objects. Dashboard uploads also go to R2.
 Return evidence and customer details stay in PostgreSQL.
 
 Connect Cloudflare Workers Builds to this GitHub repository and the `main` branch.
-Set its root directory to `web`, build command to `npm run build:cloudflare`,
-and deploy command to `npx wrangler deploy`. Set `RETAIL_API_ORIGIN` to the Render
-HTTPS origin in both the build variables and the Worker's runtime variables.
+Use the repository root, build command `npm run build`, and deploy command
+`npx wrangler deploy`. The root build installs the frontend dependencies, builds
+OpenNext, and generates a root deployment manifest from `web/wrangler.jsonc`.
+That canonical configuration contains the public Render origin used by both
+the build and the Worker's runtime.
 The Worker serves watch images through its private R2 binding and proxies
 `/api`, `/admin` and other media requests to Render using the storefront origin.
 Cloudflare static assets exclude the 450 images held in R2.
