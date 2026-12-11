@@ -67,7 +67,13 @@ The backend tests use isolated PGlite databases. Browser tests start a separate 
 
 ### Render, Cloudflare Workers and R2
 
+The deployed storefront is https://diamond-milano.diamondmilano53.workers.dev.
+Customers and administrators sign in at `/account`. The API health endpoint is
+https://diamond-milano-api.onrender.com/api/health.
+
 `render.yaml` defines the free API service and automatic deployments from `main`.
+Connect the Render account's GitHub deployment credentials to this repository
+once so pushes can start builds.
 Connect its `DATABASE_URL` secret to the dedicated Neon PostgreSQL database.
 Use Neon's direct connection URL with TLS enabled so startup advisory locks keep
 the same PostgreSQL session. Configure `ALLOWED_ORIGINS`
