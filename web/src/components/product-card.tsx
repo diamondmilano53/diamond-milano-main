@@ -23,10 +23,10 @@ export function ProductCard({watch,onWrist=false,variantIndex,choices}:{watch:Wa
   return <article className="product-card" data-sku={variant.sku}>
     <div className="product-card-image">
       <Link href={link} prefetch={false} aria-label={t('View ','اعرض ')+name}>
-        <Image className={wrist&&onWrist?'card-editorial-photo':'card-product-photo'} src={wrist&&onWrist?wrist:photo} alt={name+(wrist&&onWrist?t(' · styling illustration',' · صورة توضيحية للتنسيق'):primary.startsWith('aplus-')?t(' · approved studio artwork',' · صورة استوديو معتمدة'):'')} fill sizes={sizes} unoptimized/>
+        <Image className={wrist&&onWrist?'card-editorial-photo':'card-product-photo'} src={wrist&&onWrist?wrist:photo} alt={name+(wrist&&onWrist?t('',''):primary.startsWith('aplus-')?t(' · approved studio artwork',' · صورة استوديو معتمدة'):'')} fill sizes={sizes} unoptimized/>
         {wrist&&<Image className={'card-original-photo '+(onWrist?'':'secondary-wrist')} src={onWrist?photo:wrist} alt="" fill sizes={sizes} unoptimized/>}
-        {wrist&&onWrist&&<small className="card-caption">{t('On the wrist · styling illustration','على المعصم · صورة توضيحية للتنسيق')}</small>}
-        {wrist&&<small className="card-caption secondary-caption">{onWrist?t('Product view','صورة المنتج'):t('On the wrist · styling illustration','على المعصم · صورة توضيحية للتنسيق')}</small>}
+        {wrist&&onWrist&&<small className="card-caption">{t('On the wrist','على المعصم')}</small>}
+        {wrist&&<small className="card-caption secondary-caption">{onWrist?t('Product view','صورة المنتج'):t('On the wrist','على المعصم')}</small>}
       </Link>
       <button className={'icon-button card-wish '+(saved?'is-active':'')} aria-label={(saved?t('Remove from wishlist: ','أزل من المفضّلة: '):t('Save to wishlist: ','أضف للمفضّلة: '))+name} aria-pressed={saved} onClick={()=>toggleWishlist(key)}><Icon name="heart" size={18}/></button>
     </div>

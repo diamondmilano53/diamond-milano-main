@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { emptyFilters, filteredFinishes, type Filters } from './filters';
 import { finishHref, type Watch } from './catalogue';
 
-export const siteOrigin = new URL(process.env.STOREFRONT_PUBLIC_ORIGIN || 'https://diamond-milano.diamondmilano53.workers.dev');
+export const siteOrigin = new URL(process.env.STOREFRONT_PUBLIC_ORIGIN || 'https://diamondmilano.com');
 export const absoluteUrl = (path: string) => new URL(path, siteOrigin).href;
 export const privatePageRobots = { index: false, follow: true };
 
