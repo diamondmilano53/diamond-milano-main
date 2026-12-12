@@ -1,0 +1,1930 @@
+{
+  "method": "Exact-SKU original dial/packaging inspection; client six-SKU DM-001 confirmation; generated styling never establishes brand.",
+  "rows": [
+    {
+      "sku": "DM-001-01",
+      "brand": "time-me",
+      "status": "CONFIRMED",
+      "basis": "Client explicitly verified Time Me on all six original DM-001 dials; original dial and Time Me card also visually checked.",
+      "sourceId": "1ZVvk_LEIAAR4U_e4VRTRqybYOQkOM6A8",
+      "filename": "IMG-20261105-WA0033.jpg",
+      "organizedSourceIds": [
+        "1IeGFVQG1UC1Jpe0GisLQ5CVw9oLE8esc"
+      ]
+    },
+    {
+      "sku": "DM-001-02",
+      "brand": "time-me",
+      "status": "CONFIRMED",
+      "basis": "Client explicitly verified Time Me on all six original DM-001 dials; original dial and Time Me card also visually checked.",
+      "sourceId": "1N59qX8X7m8aOxFILKCDvVrxmXZ6PoT_B",
+      "filename": "IMG-20261105-WA0030.jpg",
+      "organizedSourceIds": [
+        "1-Urw8l-cg6qfEETlq3VeSuWsxf8X7W7c"
+      ]
+    },
+    {
+      "sku": "DM-001-03",
+      "brand": "time-me",
+      "status": "CONFIRMED",
+      "basis": "Client explicitly verified Time Me on all six original DM-001 dials; original dial and Time Me card also visually checked.",
+      "sourceId": "1c4VcTBCg-2Tye37glFiJcVTxZtAhXMvU",
+      "filename": "IMG-20261105-WA0032.jpg",
+      "organizedSourceIds": [
+        "1nhpcMI3zlUHkBmOgwwXmoAVUHpcmtwbg"
+      ]
+    },
+    {
+      "sku": "DM-001-04",
+      "brand": "time-me",
+      "status": "CONFIRMED",
+      "basis": "Client explicitly verified Time Me on all six original DM-001 dials; original dial and Time Me card also visually checked.",
+      "sourceId": "1tEaHUV8fSrnXkN6Z6K2lyf1GX7pt_5pK",
+      "filename": "IMG-20261105-WA0028.jpg",
+      "organizedSourceIds": [
+        "1lJ8sk_EYfFPcmrF8VtWCYFY4E2VrL2hs"
+      ]
+    },
+    {
+      "sku": "DM-001-05",
+      "brand": "time-me",
+      "status": "CONFIRMED",
+      "basis": "Client explicitly verified Time Me on all six original DM-001 dials; original dial and Time Me card also visually checked.",
+      "sourceId": "169jucIj4ep60ZmJY5QT_iIbc_j2kHJ2d",
+      "filename": "IMG-20261105-WA0029.jpg",
+      "organizedSourceIds": [
+        "1sNMA77ezSPkGE8_PK0HjCGf9pmbG_AK0"
+      ]
+    },
+    {
+      "sku": "DM-001-06",
+      "brand": "time-me",
+      "status": "CONFIRMED",
+      "basis": "Client explicitly verified Time Me on all six original DM-001 dials; original dial and Time Me card also visually checked.",
+      "sourceId": "1HlbfjGPUnV3A7wqIEb1weaYxyM7lpAz4",
+      "filename": "IMG-20261105-WA0031.jpg",
+      "organizedSourceIds": [
+        "1LlDXD8FuDH7bZ_DEPltfDMxktJ5NDjhx"
+      ]
+    },
+    {
+      "sku": "DM-002-01",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1S-uqxZ0DtHqBevN3MkxXR7KIshfHSMtD",
+      "filename": "IMG-20261105-WA0058.jpg",
+      "organizedSourceIds": [
+        "1273X0WTuo2vPGtK-Dya1eJiaiGUcMDfW"
+      ]
+    },
+    {
+      "sku": "DM-002-02",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "1Dt-LQgkGUA9A2CkYYmwyLCldI5VnRelr",
+      "filename": "IMG-20261207-WA0011.jpg",
+      "organizedSourceIds": []
+    },
+    {
+      "sku": "DM-002-03",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1sbWX4SciTeFF6X3I916C_f4Y-z4FP2oG",
+      "filename": "IMG-20261105-WA0061.jpg",
+      "organizedSourceIds": [
+        "12sLiWe-XTRD24SY6BPZm8JXFQ8t5ZPCW"
+      ]
+    },
+    {
+      "sku": "DM-002-04",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1Y9C6T0XV4OU1Qj1EI558vxjxkR27uXJf",
+      "filename": "IMG-20261105-WA0034.jpg",
+      "organizedSourceIds": [
+        "1xnfmxCwJncRcAjeaDIFZa9ylxHepHUU9"
+      ]
+    },
+    {
+      "sku": "DM-002-05",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1WzdgwoIGaFxt3wprb5eMKkFqyXwcnj-u",
+      "filename": "IMG-20261105-WA0035.jpg",
+      "organizedSourceIds": [
+        "19cL-gT1qBO_vi9O4fkpGfTlQaurfRXYB"
+      ]
+    },
+    {
+      "sku": "DM-002-06",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1WsiARFqHzwigalGrCcbbwhQ2eGpWA5xO",
+      "filename": "IMG-20261105-WA0038.jpg",
+      "organizedSourceIds": [
+        "1MW02jmCxXVb_BmXrbhM1I3_1c_E-C9ur"
+      ]
+    },
+    {
+      "sku": "DM-002-07",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1BycPmMFpF9Iw8FL80N2j-sqU1GLj8Uja",
+      "filename": "IMG-20261105-WA0039.jpg",
+      "organizedSourceIds": [
+        "1l8k2lgY1fIXvxGDwjrD3IcduIYgqXXpU"
+      ]
+    },
+    {
+      "sku": "DM-002-08",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1XS86QPECc2LJzDkH84UD9CtqSiwK9OTJ",
+      "filename": "IMG-20261105-WA0040.jpg",
+      "organizedSourceIds": [
+        "1bLSSnoyoamQTg6FONUX7o9xM_lOV5nNT"
+      ]
+    },
+    {
+      "sku": "DM-002-09",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1lXlsXbuseITl3r2mlFzoptVqGu-qiISb",
+      "filename": "IMG-20261105-WA0041.jpg",
+      "organizedSourceIds": [
+        "1mHj9s2KPZZD6baHBtuWlgOfLCzEmsRtE"
+      ]
+    },
+    {
+      "sku": "DM-002-10",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1GY2edw6xOBp0PsWFpZCiM_hG7DRW0o00",
+      "filename": "IMG-20261105-WA0042.jpg",
+      "organizedSourceIds": [
+        "1DDALsyW60S3qybqC7LwSTeuU-myj5ZQ_"
+      ]
+    },
+    {
+      "sku": "DM-002-11",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1a8hUxvWF_PXi12cAk-96YPMQLAFEmLia",
+      "filename": "IMG-20261105-WA0043.jpg",
+      "organizedSourceIds": [
+        "1QBErPXLLBiIp7MjuI5ZAfzcLD5WrclIR"
+      ]
+    },
+    {
+      "sku": "DM-002-12",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1C_ifXlmDH4FQIRFPxTV6lf44tKiK5Pha",
+      "filename": "IMG-20261105-WA0044.jpg",
+      "organizedSourceIds": [
+        "1jK-b4x3f91ETIRC1cJBSjfX_qN0TOUJk"
+      ]
+    },
+    {
+      "sku": "DM-002-13",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1O0N3of7meDJbpiKBh6nmIqLe9akka-3J",
+      "filename": "IMG-20261105-WA0045.jpg",
+      "organizedSourceIds": [
+        "1j-9aUSXr-Hwa-jTlKthWxoeSXSrHrR-V"
+      ]
+    },
+    {
+      "sku": "DM-002-14",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1CtZ2GUuZOeunohVDXlyNOp0HNg0kofdU",
+      "filename": "IMG-20261105-WA0055.jpg",
+      "organizedSourceIds": [
+        "1HJYw5pQB8BXWJBG5eRZUfxlYtjcXCXph"
+      ]
+    },
+    {
+      "sku": "DM-002-15",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1nSmqCoFBqNZKXObEayn0tGU5xjP0FY1V",
+      "filename": "IMG-20261105-WA0056.jpg",
+      "organizedSourceIds": [
+        "1-oeob2VyGGT-g2kkdcK_sbM83HOk-AYE"
+      ]
+    },
+    {
+      "sku": "DM-002-16",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1AyhkuVnZCEn1oJYs8DcXdGLGZSY1fXb4",
+      "filename": "IMG-20261105-WA0059.jpg",
+      "organizedSourceIds": [
+        "1sDdrGYYI7XikjAHTrWmZmP-uTvUz64XK"
+      ]
+    },
+    {
+      "sku": "DM-002-17",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1ORSFy9d_iBx1Ioog0gL3paqCEMrACVbF",
+      "filename": "IMG-20261105-WA0060.jpg",
+      "organizedSourceIds": [
+        "1cw6yGblDKNILO-ZyyRbq7yoG7cqTwmE7"
+      ]
+    },
+    {
+      "sku": "DM-002-04-B",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1LrBkytNvwf7g7iTVy6nO6x_6gEFwEhpt",
+      "filename": "IMG-20261105-WA0036.jpg",
+      "organizedSourceIds": [
+        "1RJlHly_p9aRxggr44TAbNaihb2vg7KY2"
+      ]
+    },
+    {
+      "sku": "DM-002-05-B",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "16pfTSm6Suck6Uox5Ig6X5GOVASwxz0ke",
+      "filename": "IMG-20261105-WA0037.jpg",
+      "organizedSourceIds": [
+        "1NC_Uz8Z1ANbuQBgEJYOGV3xhbYjR_MjG"
+      ]
+    },
+    {
+      "sku": "DM-002-14-B",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1zu94gcZcbarh9Ta1MZuLTpmeElt4TkZm",
+      "filename": "IMG-20261105-WA0057.jpg",
+      "organizedSourceIds": [
+        "1zMJqHXI3J2XaR0hmqxEYJMugeWxLlpwG"
+      ]
+    },
+    {
+      "sku": "DM-003-01",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1tg0MIbiv2OrGKOYTLOPq97Z--WKJPUDy",
+      "filename": "IMG-20261109-WA0059.jpg",
+      "organizedSourceIds": [
+        "1Gf_eFEHJ4ZhwqtsGo4ibdGsIyVWFMUCj"
+      ]
+    },
+    {
+      "sku": "DM-003-02",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1AIn4btYP36zfyLpdvyMftUMiKSWRwIg1",
+      "filename": "IMG-20261109-WA0060.jpg",
+      "organizedSourceIds": [
+        "1aiPeXfHzltrQ0t8Cfv2tYhUYLv0Qqoop"
+      ]
+    },
+    {
+      "sku": "DM-003-03",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1WggWVM5AL_XZLI-S7K1h6oDHvsPxTIax",
+      "filename": "IMG-20261109-WA0061.jpg",
+      "organizedSourceIds": [
+        "1HF0G30LdNyeu6fDSwJKGYi62hmO6UFvC"
+      ]
+    },
+    {
+      "sku": "DM-004-01",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1abmjA9FJQxECO25k4bO75Chc3IQ2gST0",
+      "filename": "IMG-20261119-WA0014.jpg",
+      "organizedSourceIds": [
+        "1OwsMNZ0rxlgpE4fOFQfShNL0i8O70zmC",
+        "1wUz9igh5gsM2lTaSMDXTQNOjPZe0by3F"
+      ]
+    },
+    {
+      "sku": "DM-004-02",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1MLpZim_s2D0M887bW0vVwgEnI1qAzQuh",
+      "filename": "IMG-20261119-WA0018.jpg",
+      "organizedSourceIds": [
+        "1JGvwv5zR3JQUwjf7kX_43x_ENEeF_R0p",
+        "1XT2WTmdVPVMVNG8SInI_FEeI5-NKQO_r"
+      ]
+    },
+    {
+      "sku": "DM-004-03",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1W4WFFOWJO6bJlmPDDc7gl1gaKHIiHzpe",
+      "filename": "IMG-20261119-WA0025.jpg",
+      "organizedSourceIds": [
+        "1JI4BuR3Wo5mOCFBc-viLzrqmrcXXZI9C"
+      ]
+    },
+    {
+      "sku": "DM-004-04",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1NcHZEfkQjrx-ZiOvVWeFPKMyRZQ8Odui",
+      "filename": "IMG-20261119-WA0031.jpg",
+      "organizedSourceIds": [
+        "1Et5JNI6343AVcSP9j4rV86A3LEz35Nz0"
+      ]
+    },
+    {
+      "sku": "DM-005-01",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "13BxABO70k5nyB3mp6GTqUdwPQ_znC5AE",
+      "filename": "1794984425746.png",
+      "organizedSourceIds": [
+        "1J5JOyX3pMm7WDyMQVIj3ML50HiUYqa0G"
+      ]
+    },
+    {
+      "sku": "DM-005-02",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "1tu4hZncu0P4oUd3tImQ1R7pySFdcPxU6",
+      "filename": "1794984750737.png",
+      "organizedSourceIds": [
+        "1JA9xYpbHIZTCmjaV7zOIJRQ4QJO1njKj",
+        "1b05k-0hpwasKb60F8790EbLlTlqGUofZ"
+      ]
+    },
+    {
+      "sku": "DM-005-03",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "14_1Ted_ekOWiHRtWD11OCClj84WWrLYR",
+      "filename": "1794985023706.png",
+      "organizedSourceIds": [
+        "1LPCn2laVug6ClV7nO720xKhi5R0DLQOE"
+      ]
+    },
+    {
+      "sku": "DM-005-04",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "11rkdEO1OXhJtpfaUtm9A1kkUNFEokVN9",
+      "filename": "1794985082505.png",
+      "organizedSourceIds": [
+        "1KY0w4O3sXFbJSMM8hd8rPkpG-w5JsYzQ"
+      ]
+    },
+    {
+      "sku": "DM-005-05",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "1w-KvBRJ5KUmZkjxwZMxvZzUx2Vb4N5nj",
+      "filename": "1794985160040.png",
+      "organizedSourceIds": [
+        "1QitkcXyXe2rrJ0mWqsXgbBV2rd01CJih"
+      ]
+    },
+    {
+      "sku": "DM-005-06",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "1f-mtLgEzprjqUinYvGQR3M7W1KJ0uyrr",
+      "filename": "1794985216653.png",
+      "organizedSourceIds": [
+        "1itduMp1GVtDC5M92WkVU0Nbr3uYEssBz"
+      ]
+    },
+    {
+      "sku": "DM-005-07",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "1qDzR-WQNl5_eD3wlNafTFjbtWTz3oxhj",
+      "filename": "1794985281224.png",
+      "organizedSourceIds": [
+        "1CACwGhVx1G-vfRv84QyY1oAZvrUaKgVA"
+      ]
+    },
+    {
+      "sku": "DM-005-08",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "1Yf4wllNx5RYr-AUapktObq2YEuQKKRQQ",
+      "filename": "1794985333087.png",
+      "organizedSourceIds": [
+        "1PKS0aDMt23oHQIk5h-w6fCPXlCiKxuXx"
+      ]
+    },
+    {
+      "sku": "DM-006-01",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "1AifOHYSHYrGQaR1aHPnbAIjswZng2U2p",
+      "filename": "1794557515557.jpg",
+      "organizedSourceIds": [
+        "1ZCCz74G8h8kRocXqwKGnrN3vBML9Pj8P"
+      ]
+    },
+    {
+      "sku": "DM-006-02",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "1hV1sIbgoZHdQ94jDHjnElXGQfsgfyXpW",
+      "filename": "1794557924193.jpg",
+      "organizedSourceIds": [
+        "1zo7IdZ_FE62V0pg6UyFo9M7eoIlPqnri"
+      ]
+    },
+    {
+      "sku": "DM-006-03",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "1iQV28LeIjBS9m6lhv1jIGnsuQDDVgraG",
+      "filename": "1794558259744.jpg",
+      "organizedSourceIds": [
+        "1m3-YuSogTeLFIgnKiqeIA_qqMQButcII"
+      ]
+    },
+    {
+      "sku": "DM-006-04",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "17IYLqa0X9waZEoN0nwSdeUZ_V6iHXIrW",
+      "filename": "1794558694768.jpg",
+      "organizedSourceIds": [
+        "1ksBMKfPv3uN4gfPDykmfyulAQTER87kx"
+      ]
+    },
+    {
+      "sku": "DM-006-05",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "1gDnZ-oo40fb49CwIpV9cysmwjvt-zPt7",
+      "filename": "1794558989009.jpg",
+      "organizedSourceIds": [
+        "1rjvX_P4bE8n8Jn1dnv7z_iFK-8TBE9Lf"
+      ]
+    },
+    {
+      "sku": "DM-006-06",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "1vM7RemBWGVIfSKQQQx6mE3m5p46AS7Up",
+      "filename": "1794559113021.jpg",
+      "organizedSourceIds": [
+        "1yshs5mwnV5kK8CnQdruJPazyn2qCu4a8"
+      ]
+    },
+    {
+      "sku": "DM-006-07",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "1XSWu8qJtCk0TE7nYSXroglrbxN5luJEt",
+      "filename": "1794559372397.jpg",
+      "organizedSourceIds": [
+        "1Sup9OmRgonS-R4o3Nor8g-issmiE9o70"
+      ]
+    },
+    {
+      "sku": "DM-007-01",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1RUFnWHJ6nky8HA81_C1cv85nJbZHVXNQ",
+      "filename": "IMG-20261115-WA0013.jpg",
+      "organizedSourceIds": [
+        "1o_nl-fc4RT9gncBb6vmRHSqasb84Y4JW"
+      ]
+    },
+    {
+      "sku": "DM-007-02",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1vNfsgOFFfyEQCtMjC3cG7d-Y4iE7Dc-H",
+      "filename": "IMG-20261115-WA0014.jpg",
+      "organizedSourceIds": [
+        "1Wob_8NQ-WNtaJvkwoIN0zasX3kBHrGPS"
+      ]
+    },
+    {
+      "sku": "DM-007-03",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1JBzAd9fIYbSrHBJ7XJGUUIYeFlB2AAn9",
+      "filename": "IMG-20261115-WA0015.jpg",
+      "organizedSourceIds": [
+        "1VT_QgVXdPg_CYei-Vt0MM107UQywztZi"
+      ]
+    },
+    {
+      "sku": "DM-007-04",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "14yEpTa3bWCGnVPb6WWa9M54komZHA_uw",
+      "filename": "IMG-20261115-WA0016.jpg",
+      "organizedSourceIds": [
+        "1UKbfeVvOQXbI3FpUD_FgSugDMhmpC9Sf"
+      ]
+    },
+    {
+      "sku": "DM-007-05",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1aHVOpZ34PLaNVThBxZnQSzYSMfMJnWuZ",
+      "filename": "IMG-20261115-WA0019.jpg",
+      "organizedSourceIds": [
+        "1hlZ0caNZr5Jy60-_ihlbRTv4dUjWEhGI"
+      ]
+    },
+    {
+      "sku": "DM-007-06",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "11ctRqz0kedi8JWfhwhOXzG3uUfs1E-Pg",
+      "filename": "IMG-20261115-WA0020.jpg",
+      "organizedSourceIds": [
+        "1gN39UpGgB6IrvnLzRdnotbyF7qmSx8HY"
+      ]
+    },
+    {
+      "sku": "DM-007-07",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "19BDq43zYv-p_MWe5bljg5rvp1drshiv0",
+      "filename": "IMG-20261115-WA0021.jpg",
+      "organizedSourceIds": [
+        "1GvyeI7c0rH0YX5Sa0nAe8GeqXMMfPvLz"
+      ]
+    },
+    {
+      "sku": "DM-007-08",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1XA17XDuMig5kMbaiZbIp7LXT4yAto03D",
+      "filename": "IMG-20261115-WA0022.jpg",
+      "organizedSourceIds": [
+        "1cVfBbVPEM30_igOF5wk907St9zTWL2TD"
+      ]
+    },
+    {
+      "sku": "DM-008-01",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "1NHucsmgwZ_a4VOXbODbBlMgFJNbpdVza",
+      "filename": "1795073781577.jpg",
+      "organizedSourceIds": [
+        "1KMQ4MHbEf4W3CvTAAfnNMAtPIs7AcTgU"
+      ]
+    },
+    {
+      "sku": "DM-008-02",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "1z8DpUuAdwbCUlph1AY7IL3_4A_kz-KUo",
+      "filename": "1795074027040.jpg",
+      "organizedSourceIds": [
+        "1rhvKUJuIXI_pHuq9bUmY8eGHw7W9t5Dc"
+      ]
+    },
+    {
+      "sku": "DM-008-03",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "1D7RdXQ_8aDi6CUjC4MfgPnES0vS_1Ir9",
+      "filename": "1795074106359.jpg",
+      "organizedSourceIds": [
+        "1KaOY4AiKEEY82RnMIrLTJthBnrz1MIVu"
+      ]
+    },
+    {
+      "sku": "DM-008-04",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "1lerxvwatFPDAZm5GEju2jB8sww4rzrpc",
+      "filename": "1795074217829.jpg",
+      "organizedSourceIds": [
+        "1Sw7QuMjXt_aatZUnbsY_ywXk6SUBwDCm"
+      ]
+    },
+    {
+      "sku": "DM-008-05",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "1jVZGSZ3ctlO0iMA_OmhRsMW4bbIwn7WQ",
+      "filename": "1795074272399.jpg",
+      "organizedSourceIds": [
+        "1tUcw7mUhTy6VdtHU1Ae63GU_BE2fwjlP"
+      ]
+    },
+    {
+      "sku": "DM-008-06",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "1j1J4RajqTpJRKxssUzbQS7U8oB7Vb-wa",
+      "filename": "1795074388689.jpg",
+      "organizedSourceIds": [
+        "1k8iGZxmzFutMkhrygaJsgrAbWC8_sPRW"
+      ]
+    },
+    {
+      "sku": "DM-009-01",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "1ZK2hlikbbdDhMIV9u70Q0L-rdaDW91r2",
+      "filename": "1795505131919.jpg",
+      "organizedSourceIds": [
+        "1Vku7TOIGLv7XZfRZ6xoG1jHJVi5DPXkp"
+      ]
+    },
+    {
+      "sku": "DM-009-02",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "1Q5Mlu8rCrGIkysyaPFSkSOzxNzwy21Y2",
+      "filename": "1795505175439.jpg",
+      "organizedSourceIds": [
+        "1_huwiiHLTihzyVSRW-PostFNoAUDR0Jt"
+      ]
+    },
+    {
+      "sku": "DM-009-03",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "1DDoBEAE4j_oSMUXBQGMyObAmfdNrheKp",
+      "filename": "1795505224181.jpg",
+      "organizedSourceIds": [
+        "1Qz3JX8sRiTkQHobpdis8gl4qhB0E4WuT"
+      ]
+    },
+    {
+      "sku": "DM-009-04",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "1j2pJf5S9bGnlRdFm_KPcm7AfxEvR5yMD",
+      "filename": "1795505266586.jpg",
+      "organizedSourceIds": [
+        "14xPBVfFKGVWPrf_j6DTK954WdN6m_5Ak"
+      ]
+    },
+    {
+      "sku": "DM-009-05",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "1c9iMHXnTWaGyz_HdK1vHmMmdoVwonlRI",
+      "filename": "1795704995181.jpg",
+      "organizedSourceIds": [
+        "1ru-ffSB-a6kq-DQgX0xq-xEv-xqRUFYs"
+      ]
+    },
+    {
+      "sku": "DM-009-06",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "1X9YJROFIu8rqeUXuTAvFShkWpTL1SKx4",
+      "filename": "1795705163959.jpg",
+      "organizedSourceIds": [
+        "1VwfUYSxoRdlEEbjI_vL95v5DL-_BsaRO"
+      ]
+    },
+    {
+      "sku": "DM-009-07",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "1fdkLPUCQREcY4VJVCj09nB601Lo8u1fl",
+      "filename": "1795716493300.jpg",
+      "organizedSourceIds": [
+        "1D_yeK9cxeYeOmubaGl9HH_R1XyhOkXQ3"
+      ]
+    },
+    {
+      "sku": "DM-009-08",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "1Co0N0Es1nxBhI_2-ymLF8bCZUQDcT8aI",
+      "filename": "1795716589191.jpg",
+      "organizedSourceIds": [
+        "1gXTdrZZyjL2vkQKl35lG2F_L78zQzsxP"
+      ]
+    },
+    {
+      "sku": "DM-009-09",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "16SvrHJx9TAJ7wVmfCOXZe6_WHAimnldY",
+      "filename": "1795716800273.jpg",
+      "organizedSourceIds": [
+        "1oElKWLtiVlNg0XMTybUhyDhtoXv-ogMq"
+      ]
+    },
+    {
+      "sku": "DM-009-10",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "Original open-work-dial photograph: no readable watch brand on the dial, and the photographed box insert has no verifiable product branding.",
+      "sourceId": "1bQs-jgx8I3FtHytWILbikNLsm3nlONUe",
+      "filename": "IMG-20261207-WA0015.jpg",
+      "organizedSourceIds": [
+        "1XnzJXo4C1yQz5MEiv_P6HvXWuKZ7432U"
+      ]
+    },
+    {
+      "sku": "DM-009-11",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "Original open-work-dial photograph: no readable watch brand on the dial, and the photographed box insert has no verifiable product branding.",
+      "sourceId": "1UTlbSw5fVEuum1CBs1kaAHGnxQP8WZ7z",
+      "filename": "IMG-20261207-WA0022.jpg",
+      "organizedSourceIds": [
+        "1ar7iB556Q7Zk2scefzmltjMwyf_NrES7"
+      ]
+    },
+    {
+      "sku": "DM-009-12",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "Original open-work-dial photograph: no readable watch brand on the dial, and the photographed box insert has no verifiable product branding.",
+      "sourceId": "15mMHXVNWm8knIjwwD-fQBSnHKUvxwq3d",
+      "filename": "IMG-20261207-WA0029.jpg",
+      "organizedSourceIds": [
+        "1eAG1BKBUvzKmZScdek-ihi9pIisKTxZu"
+      ]
+    },
+    {
+      "sku": "DM-009-13",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "Original open-work-dial photograph: no readable watch brand on the dial, and the photographed box insert has no verifiable product branding.",
+      "sourceId": "1tIgBw3hUBLCptk5FDWeMTaOD6UXMojda",
+      "filename": "IMG-20261207-WA0046.jpg",
+      "organizedSourceIds": [
+        "1TBHFeI5pRQdFNnhSQdjApNPAlqQHsny6"
+      ]
+    },
+    {
+      "sku": "DM-009-14",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "Original open-work-dial photograph: no readable watch brand on the dial, and the photographed box insert has no verifiable product branding.",
+      "sourceId": "1o_JZv6Ug-q7qXnteoFhZzjTT2wKp18JU",
+      "filename": "IMG-20261207-WA0048.jpg",
+      "organizedSourceIds": [
+        "1wX8Vg7fJiljRsLWTu362e4YpmjJD1QNA"
+      ]
+    },
+    {
+      "sku": "DM-009-15",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "Original open-work-dial photograph: no readable watch brand on the dial, and the photographed box insert has no verifiable product branding.",
+      "sourceId": "17FI55XlATNPm1fj3OX2_6yEFspS1qiwm",
+      "filename": "IMG-20261207-WA0064.jpg",
+      "organizedSourceIds": [
+        "1aphQXUN4eKQF3vYZ77PFQtleWNgGnBJf"
+      ]
+    },
+    {
+      "sku": "DM-009-16",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1lv3x95BSr3GJllePiqf79tcioCBPUfNN",
+      "filename": "IMG-20261207-WA0065.jpg",
+      "organizedSourceIds": [
+        "1oN1eY_0L_F3LvJUJhQvVOpno16eBLyfs"
+      ]
+    },
+    {
+      "sku": "DM-009-05-B",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "1BmiIy6FpryficA7DN8Tdcg8tTkKzjJsB",
+      "filename": "1795705082905.jpg",
+      "organizedSourceIds": [
+        "1Dzbv5zLngrtOAhYcgxHcY5N-mbZhlVzq"
+      ]
+    },
+    {
+      "sku": "DM-009-07-B",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "1_xSYuwVScKGblx6Yycg_OPfN8bvvranQ",
+      "filename": "1795716759622.jpg",
+      "organizedSourceIds": [
+        "1IXX3cr3lNfLC8uIF2TUpiBdLKh3GYNpV"
+      ]
+    },
+    {
+      "sku": "DM-009-12-B",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "Original open-work-dial photograph: no readable watch brand on the dial, and the photographed box insert has no verifiable product branding.",
+      "sourceId": "169u1R13cxCfh4HQqsMG5irDJgpQLRyYu",
+      "filename": "IMG-20261207-WA0037.jpg",
+      "organizedSourceIds": [
+        "1AarjTgPwseoB3QuR_3yAoCEiLIDZ2zM-"
+      ]
+    },
+    {
+      "sku": "DM-010-01",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1pKsZhzM5unqTq15wFMlQX6tC5_u16KSG",
+      "filename": "IMG-20261123-WA0031(1).jpg",
+      "organizedSourceIds": [
+        "1gBaNXew5v6-effWJFbZvQ3CrQZem_Og6"
+      ]
+    },
+    {
+      "sku": "DM-010-02",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1OCBv_4Oz1EifomeGXYqEGAPRH9SRCcmN",
+      "filename": "IMG-20261123-WA0033(1).jpg",
+      "organizedSourceIds": [
+        "18Xod3JV7COPzMFsrx5aQYQY-5FC1pOss"
+      ]
+    },
+    {
+      "sku": "DM-010-03",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "115-mmR_O9Ay9Y0QlmErMj_ty1UzcdeOR",
+      "filename": "IMG-20261207-WA0023.jpg",
+      "organizedSourceIds": [
+        "1l9Yx6nwSM1sWNDUmJKAmXW8kw9witLNg",
+        "1HSAZ-m6zP0nred45ZXxrH7XudTH3DGkn"
+      ]
+    },
+    {
+      "sku": "DM-010-04",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "14a7Qi6d4qYMUVCl9fIBT5OOYFVghUdLs",
+      "filename": "IMG-20261123-WA0037.jpg",
+      "organizedSourceIds": [
+        "1_HywxGjlm8yEnorExvapkZZKbEvMSgu2"
+      ]
+    },
+    {
+      "sku": "DM-010-05",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "18mPEMdawVH4CvZFWLMFvyncggBfrrG0A",
+      "filename": "IMG-20261123-WA0038.jpg",
+      "organizedSourceIds": [
+        "1oRZ-MHl4LhBwVKE0Pcf7fOv5Fbm9pe5c"
+      ]
+    },
+    {
+      "sku": "DM-010-06",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1hksIY7flWdVK-eplyJc64gSlGkJkAkjT",
+      "filename": "IMG-20261207-WA0041.jpg",
+      "organizedSourceIds": [
+        "12FXSe-XKACuH43fBCT-dz8MAYRJpS0b-",
+        "1Vr6GhfD6qeiWduYtM8WpUnPpQQeqCvvK"
+      ]
+    },
+    {
+      "sku": "DM-010-07",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1w9mCc3vy1plszYCLKif4aicn7-IxFs0i",
+      "filename": "IMG-20261123-WA0035(1).jpg",
+      "organizedSourceIds": [
+        "1BjCx9OXss4CmXQ50NdvFNl-a-p1I_S7H"
+      ]
+    },
+    {
+      "sku": "DM-010-08",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1HuCOFYVvF2oTUsPuvR_JdjniGXlacczb",
+      "filename": "IMG-20261123-WA0036(1).jpg",
+      "organizedSourceIds": [
+        "13uqnsQ5swlQAlzjZpONyuDea_5nfsx1J"
+      ]
+    },
+    {
+      "sku": "DM-010-09",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "13MsEKbN7U2MInGT6plhTp05i_3yGJr7b",
+      "filename": "IMG-20261207-WA0043.jpg",
+      "organizedSourceIds": [
+        "1JzGuaw23eGvVEwcRShYqMvmYWRtBdubk"
+      ]
+    },
+    {
+      "sku": "DM-010-10",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1xiLqByVg3hdxoqgmpsunZIJSu2vh1WQ_",
+      "filename": "IMG-20261207-WA0050.jpg",
+      "organizedSourceIds": [
+        "1TvOUpE5d8Wla9ojrpjYQdP7j1bx0mhht"
+      ]
+    },
+    {
+      "sku": "DM-010-11",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1Dx0fVwrG5YtiBleW15N0FNzrLwpqU4BY",
+      "filename": "IMG-20261207-WA0062.jpg",
+      "organizedSourceIds": [
+        "1D9AdZtZRS6fyMtsP2HEp3t_Zlz4BB9wP"
+      ]
+    },
+    {
+      "sku": "DM-011-01",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "1ZCs6zAmwlZa9keU2xhYv3plvc94V08qf",
+      "filename": "1795942088487.jpg",
+      "organizedSourceIds": [
+        "1PYIbUlwkx_f9mUimJAipOpyadHzfpBsR"
+      ]
+    },
+    {
+      "sku": "DM-011-02",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "198uMW-xrgkGpPa2WRvPPQIPACzqE9RNJ",
+      "filename": "1795942137648.jpg",
+      "organizedSourceIds": [
+        "17O_DakIofvlX7eW6knzWiTIr-ckz3sQ6"
+      ]
+    },
+    {
+      "sku": "DM-012-01",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "1Se3GG2_uTxP4TfhGLVJ-VYcXryp1Lu3b",
+      "filename": "1795965939072.jpg",
+      "organizedSourceIds": [
+        "1he4CpI_3QkytxABHvRcd8lSfpb9YqzJJ",
+        "1ejxRg1v5QlZEa3aIiADYjbEM_PyVXgJj"
+      ]
+    },
+    {
+      "sku": "DM-012-02",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "1zYXuu-s4zt16PS8EC-RlXQaPI4QQ5FDP",
+      "filename": "1795966014573.jpg",
+      "organizedSourceIds": [
+        "1P5uy8thgnqvgqzwsrIBeDhZfZv95tq4t"
+      ]
+    },
+    {
+      "sku": "DM-012-03",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "14WB0XdhEkwdCNGTUbjxvj88nAF39n6kS",
+      "filename": "IMG-20261207-WA0045.jpg",
+      "organizedSourceIds": [
+        "1buWrLaW4iy4xo1zGcFCqxABgnLED7hAA"
+      ]
+    },
+    {
+      "sku": "DM-012-04",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "1HpDuFwmXJKTaNK00cdwlIrKVUsT_k_Fz",
+      "filename": "1795966233871.jpg",
+      "organizedSourceIds": [
+        "12QWcfiQjvcA92eYKom6YnQVXY027lBLB",
+        "1iP-XGIBwQL9rS958HOcydQoQAAtY0NDQ"
+      ]
+    },
+    {
+      "sku": "DM-012-05",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1-pWGEuDgS0L_gMq-RSsRk6TziBAqnkav",
+      "filename": "IMG-20261207-WA0010.jpg",
+      "organizedSourceIds": [
+        "15FxwtbcyUbER7C0jeTZ50a-wWIrArTFX",
+        "16yE0oFy74yDnzXazKebTYEAu2Q2AzxUj"
+      ]
+    },
+    {
+      "sku": "DM-012-06",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1g3vVvr1vL_ryz-SpT0gC0CDuxjwDxNyP",
+      "filename": "IMG-20261207-WA0028.jpg",
+      "organizedSourceIds": [
+        "14KgmspieQbW16WXwZRVAOUeADoLbjoEL",
+        "1HkxHo-9AFp06WxjfF1YIEuw7wJHD13z-",
+        "1td1NQbpu4qtNcew5ojK1Dt5eJoPDYZsE"
+      ]
+    },
+    {
+      "sku": "DM-012-07",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1h9bJhRS0dJ1O49dT8NjdxTyL6mqvCLOi",
+      "filename": "IMG-20261207-WA0049.jpg",
+      "organizedSourceIds": [
+        "1ro5TWQ-C5htpNGTUpliTKkaUFCBj6VE2"
+      ]
+    },
+    {
+      "sku": "DM-012-08",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1S-XhOxcDUZB5E8yQiYvU2ieBG5wq4Rmz",
+      "filename": "IMG-20261207-WA0067.jpg",
+      "organizedSourceIds": [
+        "1deV1u3i_HmJxauvgzLI7uc9qt733WDWT"
+      ]
+    },
+    {
+      "sku": "DM-013-01",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1QIUSwM03AcqossULwVvZoYRonpM1uGjj",
+      "filename": "IMG-20261105-WA0046.jpg",
+      "organizedSourceIds": [
+        "1Hey-ZOpJfE29tWgX_Nwry7PAgxyO1wDJ"
+      ]
+    },
+    {
+      "sku": "DM-013-02",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1-iWorWqSHWcBZ1p3uvsIqTn2koWc-I42",
+      "filename": "IMG-20261105-WA0047.jpg",
+      "organizedSourceIds": [
+        "1EbCsUbghpw9jXs3X7088slHN7JRK7J2h"
+      ]
+    },
+    {
+      "sku": "DM-013-03",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1YTL9lPPGQJazwrZb1tU4XjE8Eo5uwHwG",
+      "filename": "IMG-20261105-WA0048.jpg",
+      "organizedSourceIds": [
+        "1oqvLDdcErvqj7ZZFklbEmDSA5EySuzmk"
+      ]
+    },
+    {
+      "sku": "DM-013-04",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1caj7XM5JJquYEA67w59iGLyY94P9qup_",
+      "filename": "IMG-20261207-WA0052.jpg",
+      "organizedSourceIds": [
+        "1HN62GqLAMv3Pt9JjFhwsb-qB95CNaQPE",
+        "14a7bxUfto01eSyWyGDnCAokqJ2Zad0iz"
+      ]
+    },
+    {
+      "sku": "DM-013-05",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1DSw0w4zQnMpT8NydLsC3ngO_-jzU4vI_",
+      "filename": "IMG-20261105-WA0050.jpg",
+      "organizedSourceIds": [
+        "1LLI-s1oWfErZQJ7Yn_gb8x_-vYOalQg8"
+      ]
+    },
+    {
+      "sku": "DM-013-06",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1ogUQUkegmPTaNK_Z8ZEcKVjQGMrkzWJE",
+      "filename": "IMG-20261105-WA0051.jpg",
+      "organizedSourceIds": [
+        "10HVpl-eHSp-nNzXPQfHNnScu_4F9vANY"
+      ]
+    },
+    {
+      "sku": "DM-013-07",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1H6rJoemhMZ2RT05mKIoYHpKcXqKmfSOp",
+      "filename": "IMG-20261105-WA0052.jpg",
+      "organizedSourceIds": [
+        "1kvgDDkNdSMTvtRLpPhKfFkYLHGXpNYYw"
+      ]
+    },
+    {
+      "sku": "DM-013-01-B",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1M8R_hEw0LMRu-qaniJBj1Dhhb_6eprFk",
+      "filename": "IMG-20261207-WA0019.jpg",
+      "organizedSourceIds": [
+        "1I6MN7PTxJHL65019B0aVJhfYeycFdFON"
+      ]
+    },
+    {
+      "sku": "DM-013-02-B",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1rg3mWmcgymZ3PxdjNpF-bA6wYTfDkD6n",
+      "filename": "IMG-20261105-WA0053.jpg",
+      "organizedSourceIds": [
+        "1UZqQnVsgIB-m_4APQip0u78gaUTVuDfo"
+      ]
+    },
+    {
+      "sku": "DM-013-03-B",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1RbrUgG8HTioqOjyusvwdw-mB8P8JtQRv",
+      "filename": "IMG-20261207-WA0061.jpg",
+      "organizedSourceIds": [
+        "1mGFMk2okRYYEX77R4uaUvgLGiCOgMlLy",
+        "1II_b-aa3UpgzS88x2FBUnRFi7Z9oTT2A"
+      ]
+    },
+    {
+      "sku": "DM-013-04-B",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1L0vWI0yUzwkaMQQAi7FxHsBXcaJUIiCZ",
+      "filename": "IMG-20261207-WA0059.jpg",
+      "organizedSourceIds": [
+        "11TWEFRK3eUsKRTETwzCeGvw1I2-bvXR0"
+      ]
+    },
+    {
+      "sku": "DM-014-01",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1LSd9TjDeaXKAcDyJ5zC5-OmJzf-Kl7dM",
+      "filename": "IMG-20261108-WA0071.jpg",
+      "organizedSourceIds": [
+        "1nnwzOTeKs5votyBgS0nuN0MwsBQA-1zw"
+      ]
+    },
+    {
+      "sku": "DM-014-02",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1_uuqSgvlBz3MsoKts3PPY5l593nV5y-i",
+      "filename": "IMG-20261108-WA0072.jpg",
+      "organizedSourceIds": [
+        "1alFg6KBgwDvchNTgAtY1iWuwnFPMvuMx"
+      ]
+    },
+    {
+      "sku": "DM-014-03",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1_T3LUZpcLQifOM6cTmoJtKSLyYVUQMys",
+      "filename": "IMG-20261108-WA0073.jpg",
+      "organizedSourceIds": [
+        "1w69xIJ19YBa_ZHKgN6Y_5b_9B7b5lrcn"
+      ]
+    },
+    {
+      "sku": "DM-014-04",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1q03nU55Ub651zHJOSLb2f57rubElI26Z",
+      "filename": "IMG-20261108-WA0074.jpg",
+      "organizedSourceIds": [
+        "1AIA4O9knVq8FQnodfBAVxbivHmmbA8JZ"
+      ]
+    },
+    {
+      "sku": "DM-014-05",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1Iuzty-Xp6Q4XJA2f3MQdDAexDKtDufkh",
+      "filename": "IMG-20261108-WA0075.jpg",
+      "organizedSourceIds": [
+        "1wmF7Wdo-xBdE61ga9YmXhuYnkeElfv-B"
+      ]
+    },
+    {
+      "sku": "DM-015-01",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1zKSPp2AW4HkBmtNBfnwUSG8J4m9I_Rhk",
+      "filename": "IMG-20261109-WA0038.jpg",
+      "organizedSourceIds": [
+        "1alKMaMP4012VvAdKBsc7FYCz3LSYTQyH"
+      ]
+    },
+    {
+      "sku": "DM-015-02",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1T62Di0Hi12twggXg0X1ouZg-eLG8GcSM",
+      "filename": "IMG-20261109-WA0039.jpg",
+      "organizedSourceIds": [
+        "1BmU_lBmPDIB-mb-5x_dej7Xdt0OPHJ6I"
+      ]
+    },
+    {
+      "sku": "DM-015-03",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1h-K0glcb9dzpz7tD4W-IsodKkrJchHXr",
+      "filename": "IMG-20261109-WA0041.jpg",
+      "organizedSourceIds": [
+        "1kizee3hFBDribTC5uAJEH8ugndb1Kbpe"
+      ]
+    },
+    {
+      "sku": "DM-015-04",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1s2nAXwk6m6kbL1Qc1imuua5ySQZ57AhI",
+      "filename": "IMG-20261109-WA0042.jpg",
+      "organizedSourceIds": [
+        "1uWAOaDo_kFYMkhWdvo3d59PvIH3Ipy2Z"
+      ]
+    },
+    {
+      "sku": "DM-015-05",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1LOAaqQXLjJb32kXFJ38K1_gUekok1vNM",
+      "filename": "IMG-20261109-WA0043.jpg",
+      "organizedSourceIds": [
+        "1WsYsDPPuNrhlvxRAIdFsfADkX_8roliO"
+      ]
+    },
+    {
+      "sku": "DM-015-06",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1-mZKmklGEfJsL9EHa5AqvLWW9aIrNF6k",
+      "filename": "IMG-20261109-WA0044.jpg",
+      "organizedSourceIds": [
+        "1t5azu4ooXNAhg2iqVnsYPgYpk7D6oX_Z"
+      ]
+    },
+    {
+      "sku": "DM-015-07",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1o4BIqnMdXAi5QkoZoGjR2QYNxP5dhjlN",
+      "filename": "IMG-20261109-WA0045.jpg",
+      "organizedSourceIds": [
+        "14vffV2zeY1EdPr-OpKscfgZV1fgG39qB"
+      ]
+    },
+    {
+      "sku": "DM-015-08",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "17ahMq-y8XRfE30vGbzrIXNSuGLcLEac_",
+      "filename": "IMG-20261109-WA0046.jpg",
+      "organizedSourceIds": [
+        "1cPItFdtZZANMpwOEKbVMlCYjYzOZVZ6h"
+      ]
+    },
+    {
+      "sku": "DM-016-01",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1NtFtqRJ2_o3YIZfTnxYaW_ENgl4ThNka",
+      "filename": "IMG-20261115-WA0031.jpg",
+      "organizedSourceIds": [
+        "1NL9VLulKR5-9M1p7v5Oa5GWNMmzqHWn8"
+      ]
+    },
+    {
+      "sku": "DM-016-02",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "13V1aS0Rzwp82WSlkQm6wZkHYh3f-UBp4",
+      "filename": "IMG-20261115-WA0035.jpg",
+      "organizedSourceIds": [
+        "1X7cA9Ofk429i6OFRLzZ8dfIG5x-Vo_w8"
+      ]
+    },
+    {
+      "sku": "DM-016-03",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "12PG6J6v2Q4fjIlQN1M-r-IUu0-wa0fOD",
+      "filename": "IMG-20261115-WA0036.jpg",
+      "organizedSourceIds": [
+        "1TN6oWAkJDa6j4dqRmjdm52fvBwu7omwk"
+      ]
+    },
+    {
+      "sku": "DM-016-04",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1L458YIyAAhpcMjuOnLcs7oqLaVQ3cV5x",
+      "filename": "IMG-20261115-WA0037.jpg",
+      "organizedSourceIds": [
+        "1tJRIDaY_qkPzcJAebtGprp9cXL3i3qci"
+      ]
+    },
+    {
+      "sku": "DM-016-05",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1H3NbjxK0gF6ScaaYld_nXB9OVhF-5Xzs",
+      "filename": "IMG-20261115-WA0038.jpg",
+      "organizedSourceIds": [
+        "1Szp5xFiJTgcer0GfBkChd7kIrHOf274L"
+      ]
+    },
+    {
+      "sku": "DM-016-06",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1nLJPY086wmRZ74bxhLp8odc5byNoayNP",
+      "filename": "IMG-20261115-WA0039.jpg",
+      "organizedSourceIds": [
+        "1FokoOpgRlIxEauvX70B66dzt1unb6Vp3"
+      ]
+    },
+    {
+      "sku": "DM-017-01",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1SIsrHBSwE7UWFp35JLuU9BXDELW8Heze",
+      "filename": "IMG-20261119-WA0009.jpg",
+      "organizedSourceIds": [
+        "1H-nMPXCplF18tRmNNM1DdI2q4Gz2Enw9",
+        "1f1lKfz7GdzVZE5RQie7KFM51BC_ilzvg"
+      ]
+    },
+    {
+      "sku": "DM-017-02",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1JcSBS6UqhFbZvS_wrrdWJZmPHFlT_V7_",
+      "filename": "IMG-20261119-WA0010.jpg",
+      "organizedSourceIds": [
+        "1PILwxMoM2Wi5bohiCRex2uQReJoiNqaB",
+        "1lqKIIjyL2RTWR9t602LVAi_WMtolTq8h"
+      ]
+    },
+    {
+      "sku": "DM-017-03",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1zR7xaQmRsYlMNeVJKcEYFYkF22CJPH9E",
+      "filename": "IMG-20261119-WA0013.jpg",
+      "organizedSourceIds": [
+        "1hJvS_M4Jabyxsb2QuOoBhy5jwxuTEidq"
+      ]
+    },
+    {
+      "sku": "DM-017-04",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1Iulntl1g-IxZPT5w__QMlKrOwDrvnnDD",
+      "filename": "IMG-20261119-WA0017.jpg",
+      "organizedSourceIds": [
+        "1hIcf6-poEi-JJdIlcLEKw_PhrHJJbA9b"
+      ]
+    },
+    {
+      "sku": "DM-018-01",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "16-hoxyHgL200CbkXvoj9B-jFPMLJ75Gf",
+      "filename": "1795591820947.jpg",
+      "organizedSourceIds": [
+        "1gWEJy6lViJCaspZHa_RIS56yasovqH1a"
+      ]
+    },
+    {
+      "sku": "DM-018-02",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "1-RS2yZjzOrb3VznA26wtt6Sv57kGggV2",
+      "filename": "1795592405920.jpg",
+      "organizedSourceIds": [
+        "1x6ikHhQk4d5KaECKdkq7ZvvIvlw8nupT"
+      ]
+    },
+    {
+      "sku": "DM-018-03",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "1xfGt1Rxdsz8VVSfen558BPRcOFl7J0tE",
+      "filename": "1795592695271.jpg",
+      "organizedSourceIds": [
+        "1Q0d48GzO8mJ1CiHnWhutExdRsEgC8HM7"
+      ]
+    },
+    {
+      "sku": "DM-019-01",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "1U2DviWugilNMvEjEmG0QWBU-AT2s_yKj",
+      "filename": "1796538577916.jpg",
+      "organizedSourceIds": [
+        "19pvJ6lxxEKcOkwx_GgqmoOHIsz4NzZrS"
+      ]
+    },
+    {
+      "sku": "DM-019-02",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "1_Tz18bR-QOPOEHumBtdDi51Vn5_O5g1j",
+      "filename": "1796538621051.jpg",
+      "organizedSourceIds": [
+        "1lDA6XADqHwH8si6osW0Wrw5HssDA4WZT"
+      ]
+    },
+    {
+      "sku": "DM-019-03",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "1lqK3cmI4eybzKt3CJuAhZpO5g-ZPxbN5",
+      "filename": "1796538671852.jpg",
+      "organizedSourceIds": [
+        "1bQ_Hpgkd3Php6p08KNefSRNIPrzZV-Td"
+      ]
+    },
+    {
+      "sku": "DM-020-01",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1Gmb-UfnXLEV-3tMqVEqegW-YW-bdk9Lx",
+      "filename": "IMG-20250913-WA0025.jpg",
+      "organizedSourceIds": [
+        "1ZPrzSj7nSNxm8x2_cw8_8CGdYsJZfnkQ"
+      ]
+    },
+    {
+      "sku": "DM-020-02",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1zrqSyJJKUDEeYHP40L-8c3safoGufzET",
+      "filename": "IMG-20250913-WA0028.jpg",
+      "organizedSourceIds": [
+        "1s3MES1okyMLcXGofuueWZDXLH62Qrvpk"
+      ]
+    },
+    {
+      "sku": "DM-020-03",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "Original glitter-dial photograph: no readable product wordmark can be verified on this exact dial, and branded packaging is not visible.",
+      "sourceId": "1s1LB1pzo_OftvCanxJUm2ukmpejO_9XU",
+      "filename": "IMG-20261207-WA0066.jpg",
+      "organizedSourceIds": [
+        "152QD9X3UTrXxpyMCZH0Tnyfxnwo8ikle"
+      ]
+    },
+    {
+      "sku": "DM-020-04",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "Original glitter-dial photograph: no readable product wordmark can be verified on this exact dial, and branded packaging is not visible.",
+      "sourceId": "1Psn16Je_TYFiPZoWABRWB43tFjnWWEvr",
+      "filename": "IMG-20261207-WA0071.jpg",
+      "organizedSourceIds": [
+        "1gMKk7RzyCl3XXKXJZ3MkI9x9PWRO2nsW"
+      ]
+    },
+    {
+      "sku": "DM-021-01",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "1VuqX8pA6Dt8IcmDHb-Vjm_QxKD6qOFrc",
+      "filename": "IMG-20261128-WA0001.jpg",
+      "organizedSourceIds": [
+        "16p9d6-Fm1ocbeQa-eH1BjXGXuux3ReC9"
+      ]
+    },
+    {
+      "sku": "DM-021-02",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "1AlTp5ecghEiA0u5cl9heJZEUMvk5AO1S",
+      "filename": "IMG-20261128-WA0002.jpg",
+      "organizedSourceIds": [
+        "1HoezQPfkel9aLh0nMMPms_6qCy6bcInT"
+      ]
+    },
+    {
+      "sku": "DM-021-03",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "11Rn7ffKyYt1CNN7oytLRFzbPa1w3BepF",
+      "filename": "IMG-20261128-WA0003.jpg",
+      "organizedSourceIds": [
+        "1OuVlzfEPzwIpAfNFqu2_XhGCtc01W99_"
+      ]
+    },
+    {
+      "sku": "DM-021-04",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "102TMJNyEAfrM5-AUyziLynsBF_MWyLCO",
+      "filename": "IMG-20261128-WA0004.jpg",
+      "organizedSourceIds": [
+        "1L0NJP8SVc20Mi50KVS3rxhA9Ivb1CAty"
+      ]
+    },
+    {
+      "sku": "DM-021-05",
+      "brand": null,
+      "status": "REVIEW",
+      "basis": "The available source is a styling/lifestyle or composite scene. Shop signage and render text cannot establish the brand of this exact SKU; a verified original dial or packaging record is missing.",
+      "sourceId": "18f6I5PkfhVpITs05E60raCxngILiotQd",
+      "filename": "IMG-20261207-WA0026.jpg",
+      "organizedSourceIds": []
+    },
+    {
+      "sku": "DM-021-06",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1N4HoqyJlG2DNBa75mJR41F7OY6YC4S31",
+      "filename": "IMG-20261207-WA0063.jpg",
+      "organizedSourceIds": [
+        "1ShB-m8fTtZczxgyIeAJ9Zg5VP9fYys-D"
+      ]
+    },
+    {
+      "sku": "DM-021-07",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1KnTLw5aB6BAdM2l379nYqU8eyH9zQIsJ",
+      "filename": "IMG-20261207-WA0069.jpg",
+      "organizedSourceIds": [
+        "1RTFwgJw5GBy9SQmyrLXZrz-hqeJb7uLu"
+      ]
+    },
+    {
+      "sku": "DM-022-01",
+      "brand": "time-me",
+      "status": "CONFIRMED",
+      "basis": "Readable Time Me dial / packaging in this exact original source photo.",
+      "sourceId": "1DE8lQGLA4L6QBF-rPrcAzS7cPQGDpPri",
+      "filename": "IMG-20261207-WA0012.jpg",
+      "organizedSourceIds": [
+        "1HqoIBUjiuUUo5SoNBAJqYbTxBgXMsDL1"
+      ]
+    },
+    {
+      "sku": "DM-022-02",
+      "brand": "time-me",
+      "status": "CONFIRMED",
+      "basis": "Readable Time Me dial / packaging in this exact original source photo.",
+      "sourceId": "1KNy4J1xRSuI9nQN8nX03eii2CikuMK4W",
+      "filename": "IMG-20261207-WA0016.jpg",
+      "organizedSourceIds": [
+        "1LQ12D6MtSkCAY4LL5QuWM_OvvSrue7uu"
+      ]
+    },
+    {
+      "sku": "DM-022-03",
+      "brand": "time-me",
+      "status": "CONFIRMED",
+      "basis": "Readable Time Me dial / packaging in this exact original source photo.",
+      "sourceId": "19fL4pCNAsZao9JUpDxvDaW9fpl46NT6M",
+      "filename": "IMG-20261207-WA0054.jpg",
+      "organizedSourceIds": [
+        "1P2N8dfD7fVpEvB493rkORacdRNY_jzSe",
+        "184aCsrokNCViCKga-y197buskhfKbIO8"
+      ]
+    },
+    {
+      "sku": "DM-022-04",
+      "brand": "time-me",
+      "status": "CONFIRMED",
+      "basis": "Readable Time Me dial / packaging in this exact original source photo.",
+      "sourceId": "1ZMyOV6vSNhXL2pbPcJZ4rBQHH_vPFExI",
+      "filename": "IMG-20261207-WA0055.jpg",
+      "organizedSourceIds": [
+        "1u51faq1zaVEGNjpmaxNNR2jkDifBxf4Q"
+      ]
+    },
+    {
+      "sku": "DM-022-05",
+      "brand": "time-me",
+      "status": "CONFIRMED",
+      "basis": "Readable Time Me dial / packaging in this exact original source photo.",
+      "sourceId": "1s59gVz3eroq8IPBTpUuI3aqD1vKIbftI",
+      "filename": "IMG-20261207-WA0056.jpg",
+      "organizedSourceIds": [
+        "1qVnIT7vF82OdSBHReErjmtU5YZoevjEA"
+      ]
+    },
+    {
+      "sku": "DM-023-01",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1-2Ub-DRaKXM1hxI44HCN7vVL53LZwwmN",
+      "filename": "IMG-20261207-WA0017.jpg",
+      "organizedSourceIds": [
+        "1n5PEEon4MXVii_ZXN7SnqwRIiXKUVorj"
+      ]
+    },
+    {
+      "sku": "DM-023-02",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1gCYRWJjadIuX-zsGwV9nJDWNQWyjRPu9",
+      "filename": "IMG-20261207-WA0030.jpg",
+      "organizedSourceIds": [
+        "1iywmVHk8SpxGztOYf__Hv-bbMjM7xdaM"
+      ]
+    },
+    {
+      "sku": "DM-023-03",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1c8quJNcoMoq-9EmKZ9kiWr3OK0xFFjS7",
+      "filename": "IMG-20261207-WA0042.jpg",
+      "organizedSourceIds": [
+        "1bFq-XuV74cNOS7X5E8GNByhcrxr5c93f"
+      ]
+    },
+    {
+      "sku": "DM-024-01",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1sJykqWfEt60lYDtQtHKpustRK1tjvYAq",
+      "filename": "IMG-20261207-WA0035.jpg",
+      "organizedSourceIds": [
+        "1RwdX-jzU_s_hwWErNAaqN6bXFFpd7xWr"
+      ]
+    },
+    {
+      "sku": "DM-025-01",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1GYjLeesy1hJEwcRh2uOB9Q_CwzMZOKEK",
+      "filename": "IMG-20261207-WA0036.jpg",
+      "organizedSourceIds": [
+        "1AtzKH735JV4FZy0zDqo1Qsm5F0j8woSS"
+      ]
+    },
+    {
+      "sku": "DM-026-01",
+      "brand": "time-me",
+      "status": "CONFIRMED",
+      "basis": "Readable Time Me dial / packaging in this exact original source photo.",
+      "sourceId": "1i6PaVfXbzpu0eakb05XKJwQuooO5iDCp",
+      "filename": "IMG-20261207-WA0038.jpg",
+      "organizedSourceIds": [
+        "13lwpA1CXWJUetpO3Ez2zBA9U-9ckAw7L"
+      ]
+    },
+    {
+      "sku": "DM-026-02",
+      "brand": "time-me",
+      "status": "CONFIRMED",
+      "basis": "Readable Time Me dial / packaging in this exact original source photo.",
+      "sourceId": "10-wwQic2PXpsuNWgOx9BJ-8U6LANCQRw",
+      "filename": "IMG-20261207-WA0039.jpg",
+      "organizedSourceIds": [
+        "1EKFcKyDY4Rz3wIv0BVvQBv-quinEt2IF"
+      ]
+    },
+    {
+      "sku": "DM-026-03",
+      "brand": "time-me",
+      "status": "CONFIRMED",
+      "basis": "Readable Time Me dial / packaging in this exact original source photo.",
+      "sourceId": "1PSXLGcfMjD4IsBhB_Oay23Z7RowpOA4b",
+      "filename": "IMG-20261207-WA0040.jpg",
+      "organizedSourceIds": [
+        "16uDW4HVDPT2bS19JJb_WQPGicGxI-3Jm"
+      ]
+    },
+    {
+      "sku": "DM-026-04",
+      "brand": "time-me",
+      "status": "CONFIRMED",
+      "basis": "Readable Time Me dial / packaging in this exact original source photo.",
+      "sourceId": "1nB-AAmF4Rv0u7by-Z6zcMqdbO0CN0rhT",
+      "filename": "IMG-20261207-WA0057.jpg",
+      "organizedSourceIds": [
+        "1MX52dkYD-K4m1V99F2i99xNZ_jHEtI6C"
+      ]
+    },
+    {
+      "sku": "DM-026-03-B",
+      "brand": "time-me",
+      "status": "CONFIRMED",
+      "basis": "Readable Time Me dial / packaging in this exact original source photo.",
+      "sourceId": "1WC7SPi3Uvwws2QLzCkC3HyP99gDh8Nnf",
+      "filename": "IMG-20261207-WA0044.jpg",
+      "organizedSourceIds": [
+        "11OZNsJwTx4x2wNqWZRWWi-6IKSAxgB-6"
+      ]
+    },
+    {
+      "sku": "DM-027-01",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "125uKwaTPsrXTSmqe3iaF6AQF06erDasu",
+      "filename": "IMG-20261207-WA0053.jpg",
+      "organizedSourceIds": [
+        "18gCbTCC96TrnZhpstXpwEFR5je6nJU7X"
+      ]
+    },
+    {
+      "sku": "DM-028-01",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1g-OfVjdTsSuc2dIB4lBzhOsSXT1pThyL",
+      "filename": "IMG-20261207-WA0058.jpg",
+      "organizedSourceIds": [
+        "19iLleklwcgdMwPGUWJK_FiUJXyL-GCQH"
+      ]
+    },
+    {
+      "sku": "DM-028-02",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1L8rQ3TirxqM1dxOOBwcdTJIQAFqejlzL",
+      "filename": "IMG-20261207-WA0060.jpg",
+      "organizedSourceIds": [
+        "1GtUYZUVb91_gHICyLDrZYHhla7TAoLJA"
+      ]
+    },
+    {
+      "sku": "DM-028-03",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1kaILl3xgOFwzOrEwLljXMqUfFLkJsjnt",
+      "filename": "IMG-20261207-WA0068.jpg",
+      "organizedSourceIds": [
+        "1uewruMT1hcZXhEM13VTWvBZjHAGa_NpN"
+      ]
+    },
+    {
+      "sku": "DM-028-04",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "168TlHEjkpwKij-56-yr2smSlmJzkkluV",
+      "filename": "IMG-20261207-WA0070.jpg",
+      "organizedSourceIds": [
+        "1ch-TAxzw5x7qq1gT5cTFDKaAuf9TCl7F"
+      ]
+    },
+    {
+      "sku": "DM-028-05",
+      "brand": "diamond-milano",
+      "status": "CONFIRMED",
+      "basis": "Readable Diamond Milano dial and/or branded packaging in this exact original source photo.",
+      "sourceId": "1tE6a3aMiNXqH2wj4tVPDTH_XQio7mlVu",
+      "filename": "IMG-20261207-WA0072.jpg",
+      "organizedSourceIds": [
+        "1JRH_SYW7xgksEiSjQ0In2HBP-PL5XvTA"
+      ]
+    }
+  ]
+}

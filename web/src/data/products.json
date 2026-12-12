@@ -2926,16 +2926,16 @@
     {
       "id": "timeme",
       "slug": "gmt-master-ii",
-      "name": "GMT-Master II",
+      "name": "Time Me Sport Watch",
       "sku": "DM-001",
-      "category": "men",
+      "category": "review",
       "description": [
         "A two-tone bezel gives this round silhouette a distinctive sporting character.",
-        "إطار بلونين يمنح هذا التصميم الدائري طابعاً رياضياً مميّزاً."
+        "يمنح الإطار ذو اللونين هذا التصميم الدائري طابعاً رياضياً مميزاً."
       ],
       "finish": [
-        "Coke · Black & red",
-        "كوك · أسود وأحمر"
+        "Black & red bezel",
+        "إطار أسود وأحمر"
       ],
       "variants": [
         {
@@ -2948,7 +2948,7 @@
             "aplus-r01-v04",
             "70"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "dialColour": "Black",
@@ -2964,7 +2964,10 @@
             "dialImage": "70",
             "braceletImage": "70"
           },
-          "wristImage": "model-timeme"
+          "wristImage": "model-timeme",
+          "gender": "men",
+          "brand": "time-me",
+          "specifications": {}
         },
         {
           "sku": "DM-001-02",
@@ -2976,7 +2979,7 @@
             "aplus-r01-v06",
             "67"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "dialColour": "Black",
@@ -2991,7 +2994,10 @@
             ],
             "dialImage": "67",
             "braceletImage": "67"
-          }
+          },
+          "gender": "men",
+          "brand": "time-me",
+          "specifications": {}
         },
         {
           "sku": "DM-001-03",
@@ -3005,7 +3011,7 @@
             "aplus-r01-banner",
             "aplus-r01-detail"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "dialColour": "Black",
@@ -3022,7 +3028,10 @@
             "detailImage": "aplus-r01-detail",
             "dialImage": "69",
             "braceletImage": "69"
-          }
+          },
+          "gender": "men",
+          "brand": "time-me",
+          "specifications": {}
         },
         {
           "sku": "DM-001-04",
@@ -3033,7 +3042,7 @@
           "images": [
             "65"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "dialColour": "Black",
@@ -3048,7 +3057,10 @@
             ],
             "dialImage": "65",
             "braceletImage": "65"
-          }
+          },
+          "gender": "men",
+          "brand": "time-me",
+          "specifications": {}
         },
         {
           "sku": "DM-001-05",
@@ -3060,7 +3072,7 @@
             "aplus-r01-v02",
             "66"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "dialColour": "Black",
@@ -3075,7 +3087,10 @@
             ],
             "dialImage": "66",
             "braceletImage": "66"
-          }
+          },
+          "gender": "men",
+          "brand": "time-me",
+          "specifications": {}
         },
         {
           "sku": "DM-001-06",
@@ -3087,7 +3102,7 @@
             "aplus-r01-v05",
             "68"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "dialColour": "Black",
@@ -3102,7 +3117,10 @@
             ],
             "dialImage": "68",
             "braceletImage": "68"
-          }
+          },
+          "gender": "men",
+          "brand": "time-me",
+          "specifications": {}
         }
       ],
       "collection": "Everyday Icons",
@@ -3119,17 +3137,18 @@
       "featured": true,
       "isNew": false,
       "published": true,
-      "modelImage": "model-timeme"
+      "modelImage": "model-timeme",
+      "brand": "time-me"
     },
     {
       "id": "juste",
       "slug": "justdate",
       "name": "JustDate",
       "sku": "DM-002",
-      "category": "men",
+      "category": "review",
       "description": [
-        "A fluted bezel, a date window and a spectrum of photographed dial finishes.",
-        "إطار محزّز ونافذة تاريخ ومجموعة من ألوان الميناء المصوّرة."
+        "A fluted bezel and date window, with a choice of dial finishes.",
+        "إطار محزّز ونافذة للتاريخ، مع خيارات متنوعة لألوان الميناء وتفاصيله."
       ],
       "finish": [
         "Midnight Blue",
@@ -3148,7 +3167,7 @@
             "aplus-r03-banner",
             "aplus-r03-detail"
           ],
-          "price": null,
+          "price": "10.000",
           "stock": null,
           "active": true,
           "dialColour": "Blue",
@@ -3171,7 +3190,9 @@
             "dialImage": "86",
             "braceletImage": "86"
           },
-          "wristImage": "model-juste"
+          "wristImage": "model-juste",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-002-02",
@@ -3184,7 +3205,10 @@
           ],
           "price": null,
           "stock": null,
-          "active": false
+          "active": false,
+          "gender": "review",
+          "brand": null,
+          "specifications": {}
         },
         {
           "sku": "DM-002-03",
@@ -3196,7 +3220,7 @@
             "aplus-r03-v01",
             "89"
           ],
-          "price": null,
+          "price": "10.000",
           "stock": null,
           "active": true,
           "dialColour": "Grey",
@@ -3216,7 +3240,9 @@
             ],
             "dialImage": "89",
             "braceletImage": "89"
-          }
+          },
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-002-04",
@@ -3228,7 +3254,7 @@
             "aplus-r02-v08a",
             "71"
           ],
-          "price": null,
+          "price": "12.000",
           "stock": null,
           "active": true,
           "dialColour": "Grey",
@@ -3248,7 +3274,9 @@
             ],
             "dialImage": "71",
             "braceletImage": "71"
-          }
+          },
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-002-05",
@@ -3260,7 +3288,7 @@
             "aplus-r02-v07a",
             "72"
           ],
-          "price": null,
+          "price": "12.000",
           "stock": null,
           "active": true,
           "dialColour": "Blue",
@@ -3280,7 +3308,9 @@
             ],
             "dialImage": "72",
             "braceletImage": "72"
-          }
+          },
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-002-06",
@@ -3292,7 +3322,7 @@
             "aplus-r02-v09",
             "75"
           ],
-          "price": null,
+          "price": "12.000",
           "stock": null,
           "active": true,
           "dialColour": "Ivory",
@@ -3312,7 +3342,9 @@
             ],
             "dialImage": "75",
             "braceletImage": "75"
-          }
+          },
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-002-07",
@@ -3324,7 +3356,7 @@
             "aplus-r02-v04",
             "76"
           ],
-          "price": null,
+          "price": "12.000",
           "stock": null,
           "active": true,
           "dialColour": "Champagne",
@@ -3344,7 +3376,9 @@
             ],
             "dialImage": "76",
             "braceletImage": "76"
-          }
+          },
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-002-08",
@@ -3355,7 +3389,7 @@
           "images": [
             "77"
           ],
-          "price": null,
+          "price": "12.000",
           "stock": null,
           "active": true,
           "dialColour": "Light",
@@ -3375,7 +3409,9 @@
             ],
             "dialImage": "77",
             "braceletImage": "77"
-          }
+          },
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-002-09",
@@ -3387,7 +3423,7 @@
             "aplus-r02-v06",
             "78"
           ],
-          "price": null,
+          "price": "12.000",
           "stock": null,
           "active": true,
           "dialColour": "Ivory",
@@ -3407,7 +3443,9 @@
             ],
             "dialImage": "78",
             "braceletImage": "78"
-          }
+          },
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-002-10",
@@ -3421,7 +3459,7 @@
             "aplus-r02-banner",
             "aplus-r02-detail"
           ],
-          "price": null,
+          "price": "12.000",
           "stock": null,
           "active": true,
           "dialColour": "Black",
@@ -3443,7 +3481,9 @@
             "detailImage": "aplus-r02-detail",
             "dialImage": "79",
             "braceletImage": "79"
-          }
+          },
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-002-11",
@@ -3455,7 +3495,7 @@
             "aplus-r02-v02",
             "80"
           ],
-          "price": null,
+          "price": "12.000",
           "stock": null,
           "active": true,
           "dialColour": "Yellow",
@@ -3475,7 +3515,9 @@
             ],
             "dialImage": "80",
             "braceletImage": "80"
-          }
+          },
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-002-12",
@@ -3487,7 +3529,7 @@
             "aplus-r02-v05",
             "81"
           ],
-          "price": null,
+          "price": "12.000",
           "stock": null,
           "active": true,
           "dialColour": "Grey",
@@ -3507,7 +3549,9 @@
             ],
             "dialImage": "81",
             "braceletImage": "81"
-          }
+          },
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-002-13",
@@ -3519,7 +3563,7 @@
             "aplus-r02-v03",
             "82"
           ],
-          "price": null,
+          "price": "12.000",
           "stock": null,
           "active": true,
           "dialColour": "Dark",
@@ -3539,7 +3583,9 @@
             ],
             "dialImage": "82",
             "braceletImage": "82"
-          }
+          },
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-002-14",
@@ -3551,7 +3597,7 @@
             "aplus-r03-v04a",
             "83"
           ],
-          "price": null,
+          "price": "10.000",
           "stock": null,
           "active": true,
           "dialColour": "Silver",
@@ -3571,7 +3617,9 @@
             ],
             "dialImage": "83",
             "braceletImage": "83"
-          }
+          },
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-002-15",
@@ -3583,7 +3631,7 @@
             "aplus-r03-v05",
             "84"
           ],
-          "price": null,
+          "price": "10.000",
           "stock": null,
           "active": true,
           "dialColour": "Blue",
@@ -3603,7 +3651,9 @@
             ],
             "dialImage": "84",
             "braceletImage": "84"
-          }
+          },
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-002-16",
@@ -3615,7 +3665,7 @@
             "aplus-r03-v03",
             "87"
           ],
-          "price": null,
+          "price": "10.000",
           "stock": null,
           "active": true,
           "dialColour": "Blue",
@@ -3635,7 +3685,9 @@
             ],
             "dialImage": "87",
             "braceletImage": "87"
-          }
+          },
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-002-17",
@@ -3647,7 +3699,7 @@
             "aplus-r03-v06",
             "88"
           ],
-          "price": null,
+          "price": "10.000",
           "stock": null,
           "active": true,
           "dialColour": "Turquoise",
@@ -3667,7 +3719,9 @@
             ],
             "dialImage": "88",
             "braceletImage": "88"
-          }
+          },
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-002-04-B",
@@ -3679,7 +3733,7 @@
             "aplus-r02-v08b",
             "73"
           ],
-          "price": null,
+          "price": "12.000",
           "stock": null,
           "active": true,
           "splitFromSku": "DM-002-04",
@@ -3700,7 +3754,9 @@
             ],
             "dialImage": "73",
             "braceletImage": "73"
-          }
+          },
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-002-05-B",
@@ -3712,7 +3768,7 @@
             "aplus-r02-v07b",
             "74"
           ],
-          "price": null,
+          "price": "12.000",
           "stock": null,
           "active": true,
           "splitFromSku": "DM-002-05",
@@ -3733,7 +3789,9 @@
             ],
             "dialImage": "74",
             "braceletImage": "74"
-          }
+          },
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-002-14-B",
@@ -3745,7 +3803,7 @@
             "aplus-r03-v04b",
             "85"
           ],
-          "price": null,
+          "price": "10.000",
           "stock": null,
           "active": true,
           "splitFromSku": "DM-002-14",
@@ -3766,7 +3824,9 @@
             ],
             "dialImage": "85",
             "braceletImage": "85"
-          }
+          },
+          "brand": "diamond-milano",
+          "specifications": {}
         }
       ],
       "collection": "Everyday Icons",
@@ -3783,17 +3843,18 @@
       "featured": true,
       "isNew": false,
       "published": true,
-      "modelImage": "model-juste"
+      "modelImage": "model-juste",
+      "brand": "diamond-milano"
     },
     {
       "id": "forma",
       "slug": "crash",
       "name": "Crash",
       "sku": "DM-003",
-      "category": "women",
+      "category": "review",
       "description": [
         "An asymmetric case and elongated Roman numerals create a sculptural silhouette.",
-        "علبة غير متماثلة وأرقام رومانية ممدودة تمنح الساعة شكلاً فنياً."
+        "تصنع العلبة غير المتناظرة والأرقام الرومانية المطوّلة تصميماً نحتياً مميزاً."
       ],
       "finish": [
         "Gold & onyx black",
@@ -3810,7 +3871,7 @@
             "aplus-r04-v02",
             "120"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "dialColour": "Black",
@@ -3826,7 +3887,10 @@
             "dialImage": "120",
             "braceletImage": "120"
           },
-          "wristImage": "model-forma"
+          "wristImage": "model-forma",
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-003-02",
@@ -3840,7 +3904,7 @@
             "aplus-r04-banner",
             "aplus-r04-detail"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "dialColour": "Green",
@@ -3857,7 +3921,10 @@
             "detailImage": "aplus-r04-detail",
             "dialImage": "121",
             "braceletImage": "121"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-003-03",
@@ -3869,7 +3936,7 @@
             "aplus-r04-v01",
             "122"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "dialColour": "Grey",
@@ -3884,7 +3951,10 @@
             ],
             "dialImage": "122",
             "braceletImage": "122"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         }
       ],
       "collection": "Sculptural Forms",
@@ -3901,17 +3971,18 @@
       "featured": true,
       "isNew": false,
       "published": true,
-      "modelImage": "model-forma"
+      "modelImage": "model-forma",
+      "brand": "diamond-milano"
     },
     {
       "id": "rettangolo",
       "slug": "tank-francaise",
       "name": "Tank Française",
       "sku": "DM-004",
-      "category": "women",
+      "category": "review",
       "description": [
-        "A rectangular silver-tone silhouette with graphic Roman numerals.",
-        "تصميم مستطيل فضّي اللون مع أرقام رومانية واضحة."
+        "A rectangular case, graphic Roman numerals and a linked bracelet.",
+        "علبة مستطيلة وأرقام رومانية واضحة وسوار بوصلات."
       ],
       "finish": [
         "Silver & ivory",
@@ -3930,7 +4001,7 @@
             "135",
             "137"
           ],
-          "price": null,
+          "price": "10.000",
           "stock": null,
           "active": true,
           "dialColour": "Grey",
@@ -3946,7 +4017,10 @@
             "dialImage": "135",
             "braceletImage": "135"
           },
-          "wristImage": "model-rettangolo"
+          "wristImage": "model-rettangolo",
+          "gender": "men",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-004-02",
@@ -3962,7 +4036,7 @@
             "aplus-r05-banner",
             "aplus-r05-detail"
           ],
-          "price": null,
+          "price": "10.000",
           "stock": null,
           "active": true,
           "dialColour": "Dark",
@@ -3979,7 +4053,10 @@
             "detailImage": "aplus-r05-detail",
             "dialImage": "136",
             "braceletImage": "136"
-          }
+          },
+          "gender": "men",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-004-03",
@@ -3991,7 +4068,7 @@
             "aplus-r05-v03",
             "138"
           ],
-          "price": null,
+          "price": "10.000",
           "stock": null,
           "active": true,
           "dialColour": "Silver",
@@ -4006,7 +4083,10 @@
             ],
             "dialImage": "138",
             "braceletImage": "138"
-          }
+          },
+          "gender": "men",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-004-04",
@@ -4018,7 +4098,7 @@
             "aplus-r05-v01",
             "139"
           ],
-          "price": null,
+          "price": "10.000",
           "stock": null,
           "active": true,
           "dialColour": "Blue",
@@ -4033,7 +4113,10 @@
             ],
             "dialImage": "139",
             "braceletImage": "139"
-          }
+          },
+          "gender": "men",
+          "brand": "diamond-milano",
+          "specifications": {}
         }
       ],
       "collection": "After Hours",
@@ -4049,17 +4132,18 @@
       "featured": true,
       "isNew": false,
       "published": true,
-      "modelImage": "model-rettangolo"
+      "modelImage": "model-rettangolo",
+      "brand": "diamond-milano"
     },
     {
       "id": "fleur",
       "slug": "sweet-alhambra",
       "name": "Sweet Alhambra",
       "sku": "DM-005",
-      "category": "women",
+      "category": "review",
       "description": [
         "A floral outline, a decorative edge and colourful straps.",
-        "تصميم زهري وحافة مزخرفة وأحزمة بألوان متنوّعة."
+        "إطار مستوحى من الزهور وحافة مزخرفة وأحزمة بألوان متنوعة."
       ],
       "finish": [
         "Blush & gold",
@@ -4075,7 +4159,7 @@
           "images": [
             "24"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "aplus": {
@@ -4090,7 +4174,10 @@
             "dialImage": "24",
             "braceletImage": "24"
           },
-          "wristImage": "model-fleur"
+          "wristImage": "model-fleur",
+          "gender": "women",
+          "brand": null,
+          "specifications": {}
         },
         {
           "sku": "DM-005-02",
@@ -4102,7 +4189,7 @@
             "25",
             "32"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "aplus": {
@@ -4116,7 +4203,10 @@
             ],
             "dialImage": "25",
             "braceletImage": "25"
-          }
+          },
+          "gender": "women",
+          "brand": null,
+          "specifications": {}
         },
         {
           "sku": "DM-005-03",
@@ -4127,7 +4217,7 @@
           "images": [
             "26"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "aplus": {
@@ -4141,7 +4231,10 @@
             ],
             "dialImage": "26",
             "braceletImage": "26"
-          }
+          },
+          "gender": "women",
+          "brand": null,
+          "specifications": {}
         },
         {
           "sku": "DM-005-04",
@@ -4152,7 +4245,7 @@
           "images": [
             "27"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "aplus": {
@@ -4166,7 +4259,10 @@
             ],
             "dialImage": "27",
             "braceletImage": "27"
-          }
+          },
+          "gender": "women",
+          "brand": null,
+          "specifications": {}
         },
         {
           "sku": "DM-005-05",
@@ -4177,7 +4273,7 @@
           "images": [
             "28"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "aplus": {
@@ -4191,7 +4287,10 @@
             ],
             "dialImage": "28",
             "braceletImage": "28"
-          }
+          },
+          "gender": "women",
+          "brand": null,
+          "specifications": {}
         },
         {
           "sku": "DM-005-06",
@@ -4202,7 +4301,7 @@
           "images": [
             "29"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "aplus": {
@@ -4216,7 +4315,10 @@
             ],
             "dialImage": "29",
             "braceletImage": "29"
-          }
+          },
+          "gender": "women",
+          "brand": null,
+          "specifications": {}
         },
         {
           "sku": "DM-005-07",
@@ -4227,7 +4329,7 @@
           "images": [
             "30"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "aplus": {
@@ -4241,7 +4343,10 @@
             ],
             "dialImage": "30",
             "braceletImage": "30"
-          }
+          },
+          "gender": "women",
+          "brand": null,
+          "specifications": {}
         },
         {
           "sku": "DM-005-08",
@@ -4252,7 +4357,7 @@
           "images": [
             "31"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "aplus": {
@@ -4266,7 +4371,10 @@
             ],
             "dialImage": "31",
             "braceletImage": "31"
-          }
+          },
+          "gender": "women",
+          "brand": null,
+          "specifications": {}
         }
       ],
       "collection": "Sculptural Forms",
@@ -4283,17 +4391,18 @@
       "featured": true,
       "isNew": false,
       "published": true,
-      "modelImage": "model-fleur"
+      "modelImage": "model-fleur",
+      "brand": null
     },
     {
       "id": "cushion-classic",
       "slug": "cushion-classic",
       "name": "Cushion Classic",
       "sku": "DM-006",
-      "category": "men",
+      "category": "review",
       "description": [
-        "A softened square dial and linked bracelet for a composed everyday look.",
-        "ميناء مربع بحواف ناعمة وسوار بوصلات لإطلالة يومية متوازنة."
+        "A softened square outline and a linked bracelet.",
+        "إطار مربّع بحواف ناعمة وسوار بوصلات."
       ],
       "finish": [
         "Two-tone · cream",
@@ -4309,7 +4418,7 @@
           "images": [
             "1"
           ],
-          "price": null,
+          "price": "10.000",
           "stock": null,
           "active": true,
           "aplus": {
@@ -4324,7 +4433,10 @@
             "dialImage": "1",
             "braceletImage": "1"
           },
-          "wristImage": "model-cushion-classic"
+          "wristImage": "model-cushion-classic",
+          "gender": "men",
+          "brand": null,
+          "specifications": {}
         },
         {
           "sku": "DM-006-02",
@@ -4335,7 +4447,7 @@
           "images": [
             "2"
           ],
-          "price": null,
+          "price": "10.000",
           "stock": null,
           "active": true,
           "aplus": {
@@ -4349,7 +4461,10 @@
             ],
             "dialImage": "2",
             "braceletImage": "2"
-          }
+          },
+          "gender": "men",
+          "brand": null,
+          "specifications": {}
         },
         {
           "sku": "DM-006-03",
@@ -4360,7 +4475,7 @@
           "images": [
             "3"
           ],
-          "price": null,
+          "price": "10.000",
           "stock": null,
           "active": true,
           "aplus": {
@@ -4374,7 +4489,10 @@
             ],
             "dialImage": "3",
             "braceletImage": "3"
-          }
+          },
+          "gender": "men",
+          "brand": null,
+          "specifications": {}
         },
         {
           "sku": "DM-006-04",
@@ -4385,7 +4503,7 @@
           "images": [
             "4"
           ],
-          "price": null,
+          "price": "10.000",
           "stock": null,
           "active": true,
           "aplus": {
@@ -4399,7 +4517,10 @@
             ],
             "dialImage": "4",
             "braceletImage": "4"
-          }
+          },
+          "gender": "men",
+          "brand": null,
+          "specifications": {}
         },
         {
           "sku": "DM-006-05",
@@ -4410,7 +4531,7 @@
           "images": [
             "5"
           ],
-          "price": null,
+          "price": "10.000",
           "stock": null,
           "active": true,
           "aplus": {
@@ -4424,7 +4545,10 @@
             ],
             "dialImage": "5",
             "braceletImage": "5"
-          }
+          },
+          "gender": "men",
+          "brand": null,
+          "specifications": {}
         },
         {
           "sku": "DM-006-06",
@@ -4435,7 +4559,7 @@
           "images": [
             "6"
           ],
-          "price": null,
+          "price": "10.000",
           "stock": null,
           "active": true,
           "aplus": {
@@ -4449,7 +4573,10 @@
             ],
             "dialImage": "6",
             "braceletImage": "6"
-          }
+          },
+          "gender": "men",
+          "brand": null,
+          "specifications": {}
         },
         {
           "sku": "DM-006-07",
@@ -4460,7 +4587,7 @@
           "images": [
             "7"
           ],
-          "price": null,
+          "price": "10.000",
           "stock": null,
           "active": true,
           "aplus": {
@@ -4474,7 +4601,10 @@
             ],
             "dialImage": "7",
             "braceletImage": "7"
-          }
+          },
+          "gender": "men",
+          "brand": null,
+          "specifications": {}
         }
       ],
       "collection": "Everyday Icons",
@@ -4491,17 +4621,18 @@
       "featured": false,
       "isNew": false,
       "published": true,
-      "modelImage": "model-cushion-classic"
+      "modelImage": "model-cushion-classic",
+      "brand": null
     },
     {
       "id": "sport-square",
       "slug": "sport-square",
       "name": "Sport Square",
       "sku": "DM-007",
-      "category": "men",
+      "category": "review",
       "description": [
-        "A structured case and integrated linked bracelet, presented in contrasting tones.",
-        "علبة هندسية وسوار بوصلات متّصل بها، بألوان متباينة."
+        "A structured case and linked bracelet, with contrasting dial and bracelet tones.",
+        "علبة بخطوط واضحة وسوار بوصلات، مع ألوان متباينة للميناء والسوار."
       ],
       "finish": [
         "Gold · black",
@@ -4518,7 +4649,7 @@
             "aplus-r08-v08",
             "12"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "dialColour": "Grey",
@@ -4534,7 +4665,10 @@
             "dialImage": "12",
             "braceletImage": "12"
           },
-          "wristImage": "model-sport-square"
+          "wristImage": "model-sport-square",
+          "gender": "men",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-007-02",
@@ -4546,7 +4680,7 @@
             "aplus-r08-v07",
             "13"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "dialColour": "Grey",
@@ -4561,7 +4695,10 @@
             ],
             "dialImage": "13",
             "braceletImage": "13"
-          }
+          },
+          "gender": "men",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-007-03",
@@ -4573,7 +4710,7 @@
             "aplus-r08-v06",
             "14"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "dialColour": "White",
@@ -4588,7 +4725,10 @@
             ],
             "dialImage": "14",
             "braceletImage": "14"
-          }
+          },
+          "gender": "men",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-007-04",
@@ -4600,7 +4740,7 @@
             "aplus-r08-v04",
             "15"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "dialColour": "Blue",
@@ -4615,7 +4755,10 @@
             ],
             "dialImage": "15",
             "braceletImage": "15"
-          }
+          },
+          "gender": "men",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-007-05",
@@ -4627,7 +4770,7 @@
             "aplus-r08-v01",
             "16"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "dialColour": "Blue",
@@ -4642,7 +4785,10 @@
             ],
             "dialImage": "16",
             "braceletImage": "16"
-          }
+          },
+          "gender": "men",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-007-06",
@@ -4654,7 +4800,7 @@
             "aplus-r08-v02",
             "17"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "dialColour": "Ivory",
@@ -4669,7 +4815,10 @@
             ],
             "dialImage": "17",
             "braceletImage": "17"
-          }
+          },
+          "gender": "men",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-007-07",
@@ -4681,7 +4830,7 @@
             "aplus-r08-v05",
             "18"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "dialColour": "Blue",
@@ -4696,7 +4845,10 @@
             ],
             "dialImage": "18",
             "braceletImage": "18"
-          }
+          },
+          "gender": "men",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-007-08",
@@ -4710,7 +4862,7 @@
             "aplus-r08-banner",
             "aplus-r08-detail"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "dialColour": "Grey",
@@ -4727,7 +4879,10 @@
             "detailImage": "aplus-r08-detail",
             "dialImage": "19",
             "braceletImage": "19"
-          }
+          },
+          "gender": "men",
+          "brand": "diamond-milano",
+          "specifications": {}
         }
       ],
       "collection": "Everyday Icons",
@@ -4744,17 +4899,18 @@
       "featured": false,
       "isNew": false,
       "published": true,
-      "modelImage": "model-sport-square"
+      "modelImage": "model-sport-square",
+      "brand": "diamond-milano"
     },
     {
       "id": "tonneau-classic",
       "slug": "tonneau-classic",
       "name": "Tonneau Classic",
       "sku": "DM-008",
-      "category": "women",
+      "category": "review",
       "description": [
-        "A softly curved case with Roman dial details and a linked bracelet.",
-        "علبة منحنية برفق وميناء بأرقام رومانية وسوار بوصلات."
+        "A curved case with Roman dial details and a linked bracelet.",
+        "علبة منحنية بتفاصيل رومانية على الميناء وسوار بوصلات."
       ],
       "finish": [
         "Silver · black",
@@ -4770,7 +4926,7 @@
           "images": [
             "33"
           ],
-          "price": null,
+          "price": "12.000",
           "stock": null,
           "active": true,
           "aplus": {
@@ -4785,7 +4941,10 @@
             "dialImage": "33",
             "braceletImage": "33"
           },
-          "wristImage": "model-tonneau-classic"
+          "wristImage": "model-tonneau-classic",
+          "gender": "women",
+          "brand": null,
+          "specifications": {}
         },
         {
           "sku": "DM-008-02",
@@ -4796,7 +4955,7 @@
           "images": [
             "34"
           ],
-          "price": null,
+          "price": "12.000",
           "stock": null,
           "active": true,
           "aplus": {
@@ -4810,7 +4969,10 @@
             ],
             "dialImage": "34",
             "braceletImage": "34"
-          }
+          },
+          "gender": "women",
+          "brand": null,
+          "specifications": {}
         },
         {
           "sku": "DM-008-03",
@@ -4821,7 +4983,7 @@
           "images": [
             "35"
           ],
-          "price": null,
+          "price": "12.000",
           "stock": null,
           "active": true,
           "aplus": {
@@ -4835,7 +4997,10 @@
             ],
             "dialImage": "35",
             "braceletImage": "35"
-          }
+          },
+          "gender": "women",
+          "brand": null,
+          "specifications": {}
         },
         {
           "sku": "DM-008-04",
@@ -4846,7 +5011,7 @@
           "images": [
             "36"
           ],
-          "price": null,
+          "price": "12.000",
           "stock": null,
           "active": true,
           "aplus": {
@@ -4860,7 +5025,10 @@
             ],
             "dialImage": "36",
             "braceletImage": "36"
-          }
+          },
+          "gender": "women",
+          "brand": null,
+          "specifications": {}
         },
         {
           "sku": "DM-008-05",
@@ -4871,7 +5039,7 @@
           "images": [
             "37"
           ],
-          "price": null,
+          "price": "12.000",
           "stock": null,
           "active": true,
           "aplus": {
@@ -4885,7 +5053,10 @@
             ],
             "dialImage": "37",
             "braceletImage": "37"
-          }
+          },
+          "gender": "women",
+          "brand": null,
+          "specifications": {}
         },
         {
           "sku": "DM-008-06",
@@ -4896,7 +5067,7 @@
           "images": [
             "38"
           ],
-          "price": null,
+          "price": "12.000",
           "stock": null,
           "active": true,
           "aplus": {
@@ -4910,7 +5081,10 @@
             ],
             "dialImage": "38",
             "braceletImage": "38"
-          }
+          },
+          "gender": "women",
+          "brand": null,
+          "specifications": {}
         }
       ],
       "collection": "After Hours",
@@ -4927,17 +5101,18 @@
       "featured": false,
       "isNew": false,
       "published": true,
-      "modelImage": "model-tonneau-classic"
+      "modelImage": "model-tonneau-classic",
+      "brand": null
     },
     {
       "id": "tonneau-sport",
       "slug": "tonneau-sport",
       "name": "Tonneau Sport",
       "sku": "DM-009",
-      "category": "women",
+      "category": "review",
       "description": [
-        "Expressive barrel-shaped designs with colourful straps and detailed dials.",
-        "تصاميم جريئة بعلب برميلية وأحزمة ملوّنة وموانئ غنية بالتفاصيل."
+        "Barrel-shaped designs with colourful straps and closed-dial or open-work looks.",
+        "تصاميم بعلب برميلية وأحزمة ملوّنة، بموانئ مغلقة أو بمظهر مفرّغ."
       ],
       "finish": [
         "Pink",
@@ -4953,7 +5128,7 @@
           "images": [
             "39"
           ],
-          "price": null,
+          "price": "12.000",
           "stock": null,
           "active": true,
           "edition": [
@@ -4966,13 +5141,16 @@
               "ميناء مغلق"
             ],
             "description": [
-              "The curved case frames a closed dial. The photograph shows the strap and case finish for this reference.",
-              "تحيط العلبة المنحنية بميناء مغلق. تعرض الصورة الحزام ولون العلبة لهذا المرجع."
+              "A curved case frames the closed dial, paired with a coloured strap.",
+              "تحيط علبة منحنية بالميناء المغلق، مع حزام ملوّن."
             ],
             "dialImage": "39",
             "braceletImage": "39"
           },
-          "wristImage": "model-tonneau-sport"
+          "wristImage": "model-tonneau-sport",
+          "gender": "women",
+          "brand": null,
+          "specifications": {}
         },
         {
           "sku": "DM-009-02",
@@ -4983,7 +5161,7 @@
           "images": [
             "40"
           ],
-          "price": null,
+          "price": "10.000",
           "stock": null,
           "active": true,
           "edition": [
@@ -4996,12 +5174,16 @@
               "ميناء مغلق"
             ],
             "description": [
-              "The curved case frames a closed dial. The photograph shows the strap and case finish for this reference.",
-              "تحيط العلبة المنحنية بميناء مغلق. تعرض الصورة الحزام ولون العلبة لهذا المرجع."
+              "A curved case frames the closed dial, paired with a coloured strap.",
+              "تحيط علبة منحنية بالميناء المغلق، مع حزام ملوّن."
             ],
             "dialImage": "40",
             "braceletImage": "40"
-          }
+          },
+          "gender": "men",
+          "brand": null,
+          "alsoUnisex": true,
+          "specifications": {}
         },
         {
           "sku": "DM-009-03",
@@ -5012,7 +5194,7 @@
           "images": [
             "41"
           ],
-          "price": null,
+          "price": "10.000",
           "stock": null,
           "active": true,
           "edition": [
@@ -5025,12 +5207,16 @@
               "ميناء مغلق"
             ],
             "description": [
-              "The curved case frames a closed dial. The photograph shows the strap and case finish for this reference.",
-              "تحيط العلبة المنحنية بميناء مغلق. تعرض الصورة الحزام ولون العلبة لهذا المرجع."
+              "A curved case frames the closed dial, paired with a coloured strap.",
+              "تحيط علبة منحنية بالميناء المغلق، مع حزام ملوّن."
             ],
             "dialImage": "41",
             "braceletImage": "41"
-          }
+          },
+          "gender": "men",
+          "brand": null,
+          "alsoUnisex": true,
+          "specifications": {}
         },
         {
           "sku": "DM-009-04",
@@ -5041,7 +5227,7 @@
           "images": [
             "42"
           ],
-          "price": null,
+          "price": "12.000",
           "stock": null,
           "active": true,
           "edition": [
@@ -5054,12 +5240,15 @@
               "ميناء مغلق"
             ],
             "description": [
-              "The curved case frames a closed dial. The photograph shows the strap and case finish for this reference.",
-              "تحيط العلبة المنحنية بميناء مغلق. تعرض الصورة الحزام ولون العلبة لهذا المرجع."
+              "A curved case frames the closed dial, paired with a coloured strap.",
+              "تحيط علبة منحنية بالميناء المغلق، مع حزام ملوّن."
             ],
             "dialImage": "42",
             "braceletImage": "42"
-          }
+          },
+          "gender": "women",
+          "brand": null,
+          "specifications": {}
         },
         {
           "sku": "DM-009-05",
@@ -5070,7 +5259,7 @@
           "images": [
             "43"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "dialColour": "Open-work",
@@ -5089,7 +5278,11 @@
             ],
             "dialImage": "43",
             "braceletImage": "43"
-          }
+          },
+          "gender": "men",
+          "brand": null,
+          "alsoUnisex": true,
+          "specifications": {}
         },
         {
           "sku": "DM-009-06",
@@ -5100,7 +5293,7 @@
           "images": [
             "45"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "edition": [
@@ -5119,7 +5312,11 @@
             ],
             "dialImage": "45",
             "braceletImage": "45"
-          }
+          },
+          "gender": "men",
+          "brand": null,
+          "alsoUnisex": true,
+          "specifications": {}
         },
         {
           "sku": "DM-009-07",
@@ -5130,7 +5327,7 @@
           "images": [
             "46"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "dialColour": "Open-work",
@@ -5149,7 +5346,11 @@
             ],
             "dialImage": "46",
             "braceletImage": "46"
-          }
+          },
+          "gender": "men",
+          "brand": null,
+          "alsoUnisex": true,
+          "specifications": {}
         },
         {
           "sku": "DM-009-08",
@@ -5160,7 +5361,7 @@
           "images": [
             "47"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "edition": [
@@ -5179,7 +5380,11 @@
             ],
             "dialImage": "47",
             "braceletImage": "47"
-          }
+          },
+          "gender": "men",
+          "brand": null,
+          "alsoUnisex": true,
+          "specifications": {}
         },
         {
           "sku": "DM-009-09",
@@ -5190,7 +5395,7 @@
           "images": [
             "49"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "edition": [
@@ -5209,7 +5414,11 @@
             ],
             "dialImage": "49",
             "braceletImage": "49"
-          }
+          },
+          "gender": "men",
+          "brand": null,
+          "alsoUnisex": true,
+          "specifications": {}
         },
         {
           "sku": "DM-009-10",
@@ -5220,7 +5429,7 @@
           "images": [
             "159"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "edition": [
@@ -5239,7 +5448,11 @@
             ],
             "dialImage": "159",
             "braceletImage": "159"
-          }
+          },
+          "gender": "men",
+          "brand": null,
+          "alsoUnisex": true,
+          "specifications": {}
         },
         {
           "sku": "DM-009-11",
@@ -5250,7 +5463,7 @@
           "images": [
             "164"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "edition": [
@@ -5269,7 +5482,11 @@
             ],
             "dialImage": "164",
             "braceletImage": "164"
-          }
+          },
+          "gender": "men",
+          "brand": null,
+          "alsoUnisex": true,
+          "specifications": {}
         },
         {
           "sku": "DM-009-12",
@@ -5281,7 +5498,7 @@
             "169",
             "aplus-r11-banner"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "dialColour": "Open-work",
@@ -5301,7 +5518,11 @@
             "bannerImage": "aplus-r11-banner",
             "dialImage": "169",
             "braceletImage": "169"
-          }
+          },
+          "gender": "men",
+          "brand": null,
+          "alsoUnisex": true,
+          "specifications": {}
         },
         {
           "sku": "DM-009-13",
@@ -5312,7 +5533,7 @@
           "images": [
             "183"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "edition": [
@@ -5331,7 +5552,11 @@
             ],
             "dialImage": "183",
             "braceletImage": "183"
-          }
+          },
+          "gender": "men",
+          "brand": null,
+          "alsoUnisex": true,
+          "specifications": {}
         },
         {
           "sku": "DM-009-14",
@@ -5342,7 +5567,7 @@
           "images": [
             "184"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "edition": [
@@ -5361,7 +5586,11 @@
             ],
             "dialImage": "184",
             "braceletImage": "184"
-          }
+          },
+          "gender": "men",
+          "brand": null,
+          "alsoUnisex": true,
+          "specifications": {}
         },
         {
           "sku": "DM-009-15",
@@ -5372,7 +5601,7 @@
           "images": [
             "200"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "edition": [
@@ -5391,7 +5620,11 @@
             ],
             "dialImage": "200",
             "braceletImage": "200"
-          }
+          },
+          "gender": "men",
+          "brand": null,
+          "alsoUnisex": true,
+          "specifications": {}
         },
         {
           "sku": "DM-009-16",
@@ -5404,7 +5637,7 @@
             "aplus-r10-banner",
             "aplus-r10-detail"
           ],
-          "price": null,
+          "price": "10.000",
           "stock": null,
           "active": true,
           "edition": [
@@ -5417,14 +5650,18 @@
               "ميناء مغلق"
             ],
             "description": [
-              "The curved case frames a closed dial. The photograph shows the strap and case finish for this reference.",
-              "تحيط العلبة المنحنية بميناء مغلق. تعرض الصورة الحزام ولون العلبة لهذا المرجع."
+              "A curved case frames the closed dial, paired with a coloured strap.",
+              "تحيط علبة منحنية بالميناء المغلق، مع حزام ملوّن."
             ],
             "bannerImage": "aplus-r10-banner",
             "detailImage": "aplus-r10-detail",
             "dialImage": "201",
             "braceletImage": "201"
-          }
+          },
+          "gender": "men",
+          "brand": "diamond-milano",
+          "alsoUnisex": true,
+          "specifications": {}
         },
         {
           "sku": "DM-009-05-B",
@@ -5435,7 +5672,7 @@
           "images": [
             "44"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "splitFromSku": "DM-009-05",
@@ -5455,7 +5692,11 @@
             ],
             "dialImage": "44",
             "braceletImage": "44"
-          }
+          },
+          "gender": "men",
+          "brand": null,
+          "alsoUnisex": true,
+          "specifications": {}
         },
         {
           "sku": "DM-009-07-B",
@@ -5466,7 +5707,7 @@
           "images": [
             "48"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "splitFromSku": "DM-009-07",
@@ -5486,7 +5727,11 @@
             ],
             "dialImage": "48",
             "braceletImage": "48"
-          }
+          },
+          "gender": "men",
+          "brand": null,
+          "alsoUnisex": true,
+          "specifications": {}
         },
         {
           "sku": "DM-009-12-B",
@@ -5497,7 +5742,7 @@
           "images": [
             "174"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "splitFromSku": "DM-009-12",
@@ -5517,7 +5762,11 @@
             ],
             "dialImage": "174",
             "braceletImage": "174"
-          }
+          },
+          "gender": "men",
+          "brand": null,
+          "alsoUnisex": true,
+          "specifications": {}
         }
       ],
       "collection": "Everyday Icons",
@@ -5533,17 +5782,18 @@
       "featured": false,
       "isNew": false,
       "published": true,
-      "modelImage": "model-tonneau-sport"
+      "modelImage": "model-tonneau-sport",
+      "brand": null
     },
     {
       "id": "cushion-signature",
       "slug": "cushion-signature",
       "name": "Cushion Signature",
       "sku": "DM-010",
-      "category": "women",
+      "category": "review",
       "description": [
         "Concentric case details frame a rounded-square dial.",
-        "تفاصيل متدرّجة تحيط بميناء مربع بحواف دائرية."
+        "تحيط تفاصيل متداخلة في العلبة بميناء مربّع ذي زوايا مستديرة."
       ],
       "finish": [
         "Two-tone · silver dial",
@@ -5560,7 +5810,7 @@
             "aplus-r12-v11",
             "50"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "dialColour": "Silver",
@@ -5576,7 +5826,10 @@
             "dialImage": "50",
             "braceletImage": "50"
           },
-          "wristImage": "model-cushion-signature"
+          "wristImage": "model-cushion-signature",
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-010-02",
@@ -5588,7 +5841,7 @@
             "aplus-r12-v09",
             "51"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "dialColour": "Blue",
@@ -5603,7 +5856,10 @@
             ],
             "dialImage": "51",
             "braceletImage": "51"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-010-03",
@@ -5616,7 +5872,7 @@
             "165",
             "52"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "dialColour": "Green",
@@ -5631,7 +5887,10 @@
             ],
             "dialImage": "165",
             "braceletImage": "165"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-010-04",
@@ -5643,7 +5902,7 @@
             "aplus-r12-v08",
             "53"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "dialColour": "Green",
@@ -5658,7 +5917,10 @@
             ],
             "dialImage": "53",
             "braceletImage": "53"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-010-05",
@@ -5670,7 +5932,7 @@
             "aplus-r12-v07",
             "54"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "dialColour": "Grey",
@@ -5685,7 +5947,10 @@
             ],
             "dialImage": "54",
             "braceletImage": "54"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-010-06",
@@ -5698,7 +5963,7 @@
             "178",
             "141"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "dialColour": "Brown",
@@ -5713,7 +5978,10 @@
             ],
             "dialImage": "178",
             "braceletImage": "178"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-010-07",
@@ -5725,7 +5993,7 @@
             "aplus-r12-v05",
             "142"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "dialColour": "Blue",
@@ -5740,7 +6008,10 @@
             ],
             "dialImage": "142",
             "braceletImage": "142"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-010-08",
@@ -5754,7 +6025,7 @@
             "aplus-r12-banner",
             "aplus-r12-detail"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "dialColour": "Blue",
@@ -5771,7 +6042,10 @@
             "detailImage": "aplus-r12-detail",
             "dialImage": "143",
             "braceletImage": "143"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-010-09",
@@ -5783,7 +6057,7 @@
             "aplus-r12-v03",
             "180"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "dialColour": "Light",
@@ -5798,7 +6072,10 @@
             ],
             "dialImage": "180",
             "braceletImage": "180"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-010-10",
@@ -5809,7 +6086,7 @@
           "images": [
             "186"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "dialColour": "Light",
@@ -5824,7 +6101,10 @@
             ],
             "dialImage": "186",
             "braceletImage": "186"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-010-11",
@@ -5836,7 +6116,7 @@
             "aplus-r12-v01",
             "198"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "dialColour": "Blue",
@@ -5851,7 +6131,10 @@
             ],
             "dialImage": "198",
             "braceletImage": "198"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         }
       ],
       "collection": "Sculptural Forms",
@@ -5868,17 +6151,18 @@
       "featured": true,
       "isNew": false,
       "published": true,
-      "modelImage": "model-cushion-signature"
+      "modelImage": "model-cushion-signature",
+      "brand": "diamond-milano"
     },
     {
       "id": "petite-round",
       "slug": "petite-round",
       "name": "Petite Round",
       "sku": "DM-011",
-      "category": "women",
+      "category": "review",
       "description": [
-        "A small round silhouette and a decorative linked bracelet.",
-        "تصميم دائري صغير وسوار بوصلات مزخرفة."
+        "A round dial with a decorative linked bracelet.",
+        "ميناء دائري وسوار بوصلات مزخرفة."
       ],
       "finish": [
         "Gold tone",
@@ -5894,7 +6178,7 @@
           "images": [
             "55"
           ],
-          "price": null,
+          "price": "12.000",
           "stock": null,
           "active": true,
           "aplus": {
@@ -5909,7 +6193,10 @@
             "dialImage": "55",
             "braceletImage": "55"
           },
-          "wristImage": "model-petite-round"
+          "wristImage": "model-petite-round",
+          "gender": "women",
+          "brand": null,
+          "specifications": {}
         },
         {
           "sku": "DM-011-02",
@@ -5920,7 +6207,7 @@
           "images": [
             "56"
           ],
-          "price": null,
+          "price": "12.000",
           "stock": null,
           "active": true,
           "aplus": {
@@ -5934,7 +6221,10 @@
             ],
             "dialImage": "56",
             "braceletImage": "56"
-          }
+          },
+          "gender": "women",
+          "brand": null,
+          "specifications": {}
         }
       ],
       "collection": "Everyday Icons",
@@ -5951,17 +6241,18 @@
       "featured": false,
       "isNew": false,
       "published": true,
-      "modelImage": "model-petite-round"
+      "modelImage": "model-petite-round",
+      "brand": null
     },
     {
       "id": "square-elegance",
       "slug": "square-elegance",
       "name": "Square Elegance",
       "sku": "DM-012",
-      "category": "women",
+      "category": "review",
       "description": [
-        "Architectural square lines and a bracelet in contrasting metal tones.",
-        "خطوط مربعة هندسية وسوار بألوان معدنية متباينة."
+        "Geometric case lines and a bracelet in contrasting tones.",
+        "خطوط هندسية للعلبة وسوار بألوان متباينة."
       ],
       "finish": [
         "Silver · ivory",
@@ -5978,7 +6269,7 @@
             "57",
             "61"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "dialColour": "Ivory",
@@ -5994,7 +6285,10 @@
             "dialImage": "57",
             "braceletImage": "57"
           },
-          "wristImage": "model-square-elegance"
+          "wristImage": "model-square-elegance",
+          "gender": "men",
+          "brand": null,
+          "specifications": {}
         },
         {
           "sku": "DM-012-02",
@@ -6005,7 +6299,7 @@
           "images": [
             "58"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "dialColour": "Blue",
@@ -6020,7 +6314,10 @@
             ],
             "dialImage": "58",
             "braceletImage": "58"
-          }
+          },
+          "gender": "men",
+          "brand": null,
+          "specifications": {}
         },
         {
           "sku": "DM-012-03",
@@ -6033,7 +6330,7 @@
             "182",
             "aplus-r14-detail"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "dialColour": "Brown",
@@ -6049,7 +6346,10 @@
             "detailImage": "aplus-r14-detail",
             "dialImage": "182",
             "braceletImage": "182"
-          }
+          },
+          "gender": "men",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-012-04",
@@ -6061,7 +6361,7 @@
             "60",
             "62"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "dialColour": "Silver",
@@ -6076,7 +6376,10 @@
             ],
             "dialImage": "60",
             "braceletImage": "60"
-          }
+          },
+          "gender": "men",
+          "brand": null,
+          "specifications": {}
         },
         {
           "sku": "DM-012-05",
@@ -6090,7 +6393,7 @@
             "156",
             "167"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "dialColour": "Blue",
@@ -6105,7 +6408,10 @@
             ],
             "dialImage": "156",
             "braceletImage": "156"
-          }
+          },
+          "gender": "men",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-012-06",
@@ -6120,7 +6426,7 @@
             "162",
             "171"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "dialColour": "Light",
@@ -6135,7 +6441,10 @@
             ],
             "dialImage": "168",
             "braceletImage": "168"
-          }
+          },
+          "gender": "men",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-012-07",
@@ -6148,7 +6457,7 @@
             "185",
             "aplus-r14-banner"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "dialColour": "Silver",
@@ -6164,7 +6473,10 @@
             "bannerImage": "aplus-r14-banner",
             "dialImage": "185",
             "braceletImage": "185"
-          }
+          },
+          "gender": "men",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-012-08",
@@ -6176,7 +6488,7 @@
             "aplus-r14-v01",
             "203"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "dialColour": "Black",
@@ -6191,7 +6503,10 @@
             ],
             "dialImage": "203",
             "braceletImage": "203"
-          }
+          },
+          "gender": "men",
+          "brand": "diamond-milano",
+          "specifications": {}
         }
       ],
       "collection": "Everyday Icons",
@@ -6208,17 +6523,18 @@
       "featured": false,
       "isNew": false,
       "published": true,
-      "modelImage": "model-square-elegance"
+      "modelImage": "model-square-elegance",
+      "brand": null
     },
     {
       "id": "serpentine-round",
       "slug": "serpentine-round",
       "name": "Serpentine Round",
       "sku": "DM-013",
-      "category": "women",
+      "category": "review",
       "description": [
-        "A compact oval dial sits at the end of a coiled bracelet. Its repeating bands give the watch its wraparound shape.",
-        "يقع ميناء بيضاوي صغير عند طرف سوار ملتف، وتمنح صفوفه المتكررة الساعة شكلها المحيط بالمعصم."
+        "An oval dial sits at the end of a coiled, wraparound bracelet.",
+        "ميناء بيضاوي عند طرف سوار ملتفّ حول المعصم."
       ],
       "finish": [
         "Gold · black",
@@ -6234,7 +6550,7 @@
           "images": [
             "90"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "dialColour": "Black",
@@ -6250,7 +6566,10 @@
             "dialImage": "90",
             "braceletImage": "90"
           },
-          "wristImage": "model-serpentine-round"
+          "wristImage": "model-serpentine-round",
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-013-02",
@@ -6261,7 +6580,7 @@
           "images": [
             "91"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "dialColour": "Light",
@@ -6276,7 +6595,10 @@
             ],
             "dialImage": "91",
             "braceletImage": "91"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-013-03",
@@ -6287,7 +6609,7 @@
           "images": [
             "92"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "dialColour": "Green",
@@ -6302,7 +6624,10 @@
             ],
             "dialImage": "92",
             "braceletImage": "92"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-013-04",
@@ -6314,7 +6639,7 @@
             "188",
             "93"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "dialColour": "Champagne",
@@ -6329,7 +6654,10 @@
             ],
             "dialImage": "188",
             "braceletImage": "188"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-013-05",
@@ -6340,7 +6668,7 @@
           "images": [
             "94"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "dialColour": "Yellow",
@@ -6355,7 +6683,10 @@
             ],
             "dialImage": "94",
             "braceletImage": "94"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-013-06",
@@ -6366,7 +6697,7 @@
           "images": [
             "95"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "dialColour": "Light",
@@ -6381,7 +6712,10 @@
             ],
             "dialImage": "95",
             "braceletImage": "95"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-013-07",
@@ -6392,7 +6726,7 @@
           "images": [
             "96"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "dialColour": "Black",
@@ -6407,7 +6741,10 @@
             ],
             "dialImage": "96",
             "braceletImage": "96"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-013-01-B",
@@ -6418,7 +6755,7 @@
           "images": [
             "163"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "splitFromSku": "DM-013-01",
@@ -6434,7 +6771,10 @@
             ],
             "dialImage": "163",
             "braceletImage": "163"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-013-02-B",
@@ -6445,7 +6785,7 @@
           "images": [
             "97"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "splitFromSku": "DM-013-02",
@@ -6461,7 +6801,10 @@
             ],
             "dialImage": "97",
             "braceletImage": "97"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-013-03-B",
@@ -6473,7 +6816,7 @@
             "197",
             "98"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "splitFromSku": "DM-013-03",
@@ -6489,7 +6832,10 @@
             ],
             "dialImage": "197",
             "braceletImage": "197"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-013-04-B",
@@ -6501,7 +6847,7 @@
             "195",
             "aplus-r15-detail"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "splitFromSku": "DM-013-04",
@@ -6518,7 +6864,10 @@
             "detailImage": "aplus-r15-detail",
             "dialImage": "195",
             "braceletImage": "195"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         }
       ],
       "collection": "Sculptural Forms",
@@ -6535,17 +6884,18 @@
       "featured": false,
       "isNew": false,
       "published": true,
-      "modelImage": "model-serpentine-round"
+      "modelImage": "model-serpentine-round",
+      "brand": "diamond-milano"
     },
     {
       "id": "teardrop-cuff",
       "slug": "teardrop-cuff",
       "name": "Teardrop Cuff",
       "sku": "DM-014",
-      "category": "women",
+      "category": "review",
       "description": [
-        "An open cuff and a teardrop-inspired dial create a distinctive outline.",
-        "سوار مفتوح وميناء مستوحى من شكل القطرة لتصميم مميّز."
+        "An open cuff and a teardrop-inspired case create a sculpted outline.",
+        "سوار مفتوح وعلبة مستوحاة من قطرة الماء يشكّلان إطاراً نحتياً."
       ],
       "finish": [
         "Silver · blue",
@@ -6561,7 +6911,7 @@
           "images": [
             "99"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "aplus": {
@@ -6576,7 +6926,10 @@
             "dialImage": "99",
             "braceletImage": "99"
           },
-          "wristImage": "model-teardrop-cuff"
+          "wristImage": "model-teardrop-cuff",
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-014-02",
@@ -6587,7 +6940,7 @@
           "images": [
             "100"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "aplus": {
@@ -6601,7 +6954,10 @@
             ],
             "dialImage": "100",
             "braceletImage": "100"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-014-03",
@@ -6612,7 +6968,7 @@
           "images": [
             "101"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "aplus": {
@@ -6626,7 +6982,10 @@
             ],
             "dialImage": "101",
             "braceletImage": "101"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-014-04",
@@ -6637,7 +6996,7 @@
           "images": [
             "102"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "aplus": {
@@ -6651,7 +7010,10 @@
             ],
             "dialImage": "102",
             "braceletImage": "102"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-014-05",
@@ -6663,7 +7025,7 @@
             "103",
             "aplus-r16-banner"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "aplus": {
@@ -6678,7 +7040,10 @@
             "bannerImage": "aplus-r16-banner",
             "dialImage": "103",
             "braceletImage": "103"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         }
       ],
       "collection": "Sculptural Forms",
@@ -6695,17 +7060,18 @@
       "featured": false,
       "isNew": false,
       "published": true,
-      "modelImage": "model-teardrop-cuff"
+      "modelImage": "model-teardrop-cuff",
+      "brand": "diamond-milano"
     },
     {
       "id": "petite-roman",
       "slug": "petite-roman",
       "name": "Petite Roman",
       "sku": "DM-015",
-      "category": "women",
+      "category": "review",
       "description": [
-        "A compact round dial with Roman numerals and a linked bracelet.",
-        "ميناء دائري صغير بأرقام رومانية وسوار بوصلات."
+        "A round Roman-numeral dial with a linked bracelet.",
+        "ميناء دائري بأرقام رومانية وسوار بوصلات."
       ],
       "finish": [
         "Two-tone · pale blue",
@@ -6723,7 +7089,7 @@
             "104",
             "aplus-r17-detail"
           ],
-          "price": null,
+          "price": "12.000",
           "stock": null,
           "active": true,
           "dialColour": "Blue",
@@ -6740,7 +7106,10 @@
             "dialImage": "104",
             "braceletImage": "104"
           },
-          "wristImage": "model-petite-roman"
+          "wristImage": "model-petite-roman",
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-015-02",
@@ -6752,7 +7121,7 @@
             "aplus-r17-v07",
             "105"
           ],
-          "price": null,
+          "price": "12.000",
           "stock": null,
           "active": true,
           "dialColour": "Champagne",
@@ -6767,7 +7136,10 @@
             ],
             "dialImage": "105",
             "braceletImage": "105"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-015-03",
@@ -6779,7 +7151,7 @@
             "aplus-r17-v06",
             "106"
           ],
-          "price": null,
+          "price": "12.000",
           "stock": null,
           "active": true,
           "dialColour": "Ivory",
@@ -6794,7 +7166,10 @@
             ],
             "dialImage": "106",
             "braceletImage": "106"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-015-04",
@@ -6806,7 +7181,7 @@
             "aplus-r17-v05",
             "107"
           ],
-          "price": null,
+          "price": "12.000",
           "stock": null,
           "active": true,
           "dialColour": "Grey",
@@ -6821,7 +7196,10 @@
             ],
             "dialImage": "107",
             "braceletImage": "107"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-015-05",
@@ -6833,7 +7211,7 @@
             "aplus-r17-v04",
             "108"
           ],
-          "price": null,
+          "price": "12.000",
           "stock": null,
           "active": true,
           "dialColour": "Silver",
@@ -6848,7 +7226,10 @@
             ],
             "dialImage": "108",
             "braceletImage": "108"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-015-06",
@@ -6860,7 +7241,7 @@
             "aplus-r17-v03",
             "109"
           ],
-          "price": null,
+          "price": "12.000",
           "stock": null,
           "active": true,
           "dialColour": "Pink",
@@ -6875,7 +7256,10 @@
             ],
             "dialImage": "109",
             "braceletImage": "109"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-015-07",
@@ -6888,7 +7272,7 @@
             "110",
             "aplus-r17-banner"
           ],
-          "price": null,
+          "price": "12.000",
           "stock": null,
           "active": true,
           "dialColour": "Blue",
@@ -6904,7 +7288,10 @@
             "bannerImage": "aplus-r17-banner",
             "dialImage": "110",
             "braceletImage": "110"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-015-08",
@@ -6916,7 +7303,7 @@
             "aplus-r17-v01",
             "111"
           ],
-          "price": null,
+          "price": "12.000",
           "stock": null,
           "active": true,
           "dialColour": "Black",
@@ -6931,7 +7318,10 @@
             ],
             "dialImage": "111",
             "braceletImage": "111"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         }
       ],
       "collection": "After Hours",
@@ -6948,17 +7338,18 @@
       "featured": false,
       "isNew": false,
       "published": true,
-      "modelImage": "model-petite-roman"
+      "modelImage": "model-petite-roman",
+      "brand": "diamond-milano"
     },
     {
       "id": "round-classic",
       "slug": "round-classic",
       "name": "Round Classic",
       "sku": "DM-016",
-      "category": "men",
+      "category": "review",
       "description": [
-        "A clean round case and simple dial markers, shown in blue and green.",
-        "علبة دائرية واضحة وعلامات بسيطة، بألوان زرقاء وخضراء."
+        "A round case with pointed hands and simple hour markers.",
+        "علبة دائرية بعقارب مدبّبة وعلامات ساعات بسيطة."
       ],
       "finish": [
         "Two-tone · blue",
@@ -6975,7 +7366,7 @@
             "aplus-r18-v02",
             "123"
           ],
-          "price": null,
+          "price": "10.000",
           "stock": null,
           "active": true,
           "dialColour": "Blue",
@@ -6991,7 +7382,10 @@
             "dialImage": "123",
             "braceletImage": "123"
           },
-          "wristImage": "model-round-classic"
+          "wristImage": "model-round-classic",
+          "gender": "men",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-016-02",
@@ -7003,7 +7397,7 @@
             "aplus-r18-v06",
             "124"
           ],
-          "price": null,
+          "price": "10.000",
           "stock": null,
           "active": true,
           "dialColour": "Green",
@@ -7018,7 +7412,10 @@
             ],
             "dialImage": "124",
             "braceletImage": "124"
-          }
+          },
+          "gender": "men",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-016-03",
@@ -7030,7 +7427,7 @@
             "aplus-r18-v05",
             "125"
           ],
-          "price": null,
+          "price": "10.000",
           "stock": null,
           "active": true,
           "dialColour": "Blue",
@@ -7045,7 +7442,10 @@
             ],
             "dialImage": "125",
             "braceletImage": "125"
-          }
+          },
+          "gender": "men",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-016-04",
@@ -7057,7 +7457,7 @@
             "aplus-r18-v04",
             "126"
           ],
-          "price": null,
+          "price": "10.000",
           "stock": null,
           "active": true,
           "dialColour": "Blue",
@@ -7072,7 +7472,10 @@
             ],
             "dialImage": "126",
             "braceletImage": "126"
-          }
+          },
+          "gender": "men",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-016-05",
@@ -7085,7 +7488,7 @@
             "127",
             "aplus-r18-banner"
           ],
-          "price": null,
+          "price": "10.000",
           "stock": null,
           "active": true,
           "dialColour": "Green",
@@ -7101,7 +7504,10 @@
             "bannerImage": "aplus-r18-banner",
             "dialImage": "127",
             "braceletImage": "127"
-          }
+          },
+          "gender": "men",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-016-06",
@@ -7114,7 +7520,7 @@
             "128",
             "aplus-r18-detail"
           ],
-          "price": null,
+          "price": "10.000",
           "stock": null,
           "active": true,
           "dialColour": "Green",
@@ -7130,7 +7536,10 @@
             "detailImage": "aplus-r18-detail",
             "dialImage": "128",
             "braceletImage": "128"
-          }
+          },
+          "gender": "men",
+          "brand": "diamond-milano",
+          "specifications": {}
         }
       ],
       "collection": "Everyday Icons",
@@ -7147,17 +7556,18 @@
       "featured": false,
       "isNew": false,
       "published": true,
-      "modelImage": "model-round-classic"
+      "modelImage": "model-round-classic",
+      "brand": "diamond-milano"
     },
     {
       "id": "oval-classic",
       "slug": "oval-classic",
       "name": "Oval Classic",
       "sku": "DM-017",
-      "category": "women",
+      "category": "review",
       "description": [
-        "An elongated oval case with a linked bracelet and Roman numerals.",
-        "علبة بيضاوية ممدودة وسوار بوصلات وأرقام رومانية."
+        "An elongated oval case with Roman numerals and a linked bracelet.",
+        "علبة بيضاوية مطوّلة بأرقام رومانية وسوار بوصلات."
       ],
       "finish": [
         "Two-tone · ivory",
@@ -7175,7 +7585,7 @@
             "131",
             "129"
           ],
-          "price": null,
+          "price": "12.000",
           "stock": null,
           "active": true,
           "dialColour": "Ivory",
@@ -7191,7 +7601,10 @@
             "dialImage": "131",
             "braceletImage": "131"
           },
-          "wristImage": "model-oval-classic"
+          "wristImage": "model-oval-classic",
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-017-02",
@@ -7206,7 +7619,7 @@
             "aplus-r19-banner",
             "aplus-r19-detail"
           ],
-          "price": null,
+          "price": "12.000",
           "stock": null,
           "active": true,
           "dialColour": "Ivory",
@@ -7223,7 +7636,10 @@
             "detailImage": "aplus-r19-detail",
             "dialImage": "132",
             "braceletImage": "132"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-017-03",
@@ -7234,7 +7650,7 @@
           "images": [
             "133"
           ],
-          "price": null,
+          "price": "12.000",
           "stock": null,
           "active": true,
           "dialColour": "Black",
@@ -7249,7 +7665,10 @@
             ],
             "dialImage": "133",
             "braceletImage": "133"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-017-04",
@@ -7261,7 +7680,7 @@
             "aplus-r19-v01",
             "134"
           ],
-          "price": null,
+          "price": "12.000",
           "stock": null,
           "active": true,
           "dialColour": "Champagne",
@@ -7276,7 +7695,10 @@
             ],
             "dialImage": "134",
             "braceletImage": "134"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         }
       ],
       "collection": "After Hours",
@@ -7293,17 +7715,18 @@
       "featured": false,
       "isNew": false,
       "published": true,
-      "modelImage": "model-oval-classic"
+      "modelImage": "model-oval-classic",
+      "brand": "diamond-milano"
     },
     {
       "id": "sport-round",
       "slug": "sport-round",
       "name": "Sport Round",
       "sku": "DM-018",
-      "category": "men",
+      "category": "review",
       "description": [
-        "A bold round silhouette with decorative bezel and contrasting straps.",
-        "تصميم دائري جريء وإطار مزخرف وأحزمة متباينة."
+        "A round case with a decorative bezel and contrasting straps.",
+        "علبة دائرية بإطار مزخرف وأحزمة بألوان متباينة."
       ],
       "finish": [
         "Silver · green strap",
@@ -7319,7 +7742,7 @@
           "images": [
             "144"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "aplus": {
@@ -7334,7 +7757,10 @@
             "dialImage": "144",
             "braceletImage": "144"
           },
-          "wristImage": "model-sport-round"
+          "wristImage": "model-sport-round",
+          "gender": "men",
+          "brand": null,
+          "specifications": {}
         },
         {
           "sku": "DM-018-02",
@@ -7345,7 +7771,7 @@
           "images": [
             "145"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "aplus": {
@@ -7359,7 +7785,10 @@
             ],
             "dialImage": "145",
             "braceletImage": "145"
-          }
+          },
+          "gender": "men",
+          "brand": null,
+          "specifications": {}
         },
         {
           "sku": "DM-018-03",
@@ -7370,7 +7799,7 @@
           "images": [
             "146"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "aplus": {
@@ -7384,7 +7813,10 @@
             ],
             "dialImage": "146",
             "braceletImage": "146"
-          }
+          },
+          "gender": "men",
+          "brand": null,
+          "specifications": {}
         }
       ],
       "collection": "Everyday Icons",
@@ -7400,17 +7832,18 @@
       "featured": false,
       "isNew": false,
       "published": true,
-      "modelImage": "model-sport-round"
+      "modelImage": "model-sport-round",
+      "brand": null
     },
     {
       "id": "serpentine-tonneau",
       "slug": "serpentine-tonneau",
       "name": "Serpentine Tonneau",
       "sku": "DM-019",
-      "category": "women",
+      "category": "review",
       "description": [
-        "A sculpted dial shape and a winding bracelet in warm and cool tones.",
-        "ميناء منحوت وسوار ملتف بألوان دافئة وباردة."
+        "A sculpted case and winding bracelet in warm and cool tones.",
+        "علبة منحوتة وسوار ملتفّ بدرجات دافئة وباردة."
       ],
       "finish": [
         "Brown & rose tone",
@@ -7426,7 +7859,7 @@
           "images": [
             "147"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "aplus": {
@@ -7441,7 +7874,10 @@
             "dialImage": "147",
             "braceletImage": "147"
           },
-          "wristImage": "model-serpentine-tonneau"
+          "wristImage": "model-serpentine-tonneau",
+          "gender": "women",
+          "brand": null,
+          "specifications": {}
         },
         {
           "sku": "DM-019-02",
@@ -7452,7 +7888,7 @@
           "images": [
             "148"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "aplus": {
@@ -7466,7 +7902,10 @@
             ],
             "dialImage": "148",
             "braceletImage": "148"
-          }
+          },
+          "gender": "women",
+          "brand": null,
+          "specifications": {}
         },
         {
           "sku": "DM-019-03",
@@ -7477,7 +7916,7 @@
           "images": [
             "149"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "aplus": {
@@ -7491,7 +7930,10 @@
             ],
             "dialImage": "149",
             "braceletImage": "149"
-          }
+          },
+          "gender": "women",
+          "brand": null,
+          "specifications": {}
         }
       ],
       "collection": "Sculptural Forms",
@@ -7507,17 +7949,18 @@
       "featured": false,
       "isNew": false,
       "published": true,
-      "modelImage": "model-serpentine-tonneau"
+      "modelImage": "model-serpentine-tonneau",
+      "brand": null
     },
     {
       "id": "jewel-round",
       "slug": "jewel-round",
       "name": "Jewel Round",
       "sku": "DM-020",
-      "category": "women",
+      "category": "review",
       "description": [
-        "A decorative round bezel with a slender bracelet.",
-        "إطار دائري مزخرف مع سوار رفيع."
+        "A decorative round bezel with geometric-dial and four-accent versions.",
+        "إطار دائري مزخرف بنسخ ذات ميناء هندسي وأخرى بأربع علامات بارزة."
       ],
       "finish": [
         "Rose tone · ivory",
@@ -7533,7 +7976,7 @@
           "images": [
             "150"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "dialColour": "Light",
@@ -7543,13 +7986,16 @@
               "تفاصيل الميناء والسوار"
             ],
             "description": [
-              "This collection includes a geometric dial and a four-accent dial. The photographs show the band and setting for the selected version.",
-              "تضم المجموعة ميناءً هندسياً وميناءً بأربع علامات. تعرض الصور السوار والإطار الخاصين بالنسخة المختارة."
+              "Choose between a patterned geometric dial and a dial with four prominent accents. These are different dial designs; select a finish to see its own details.",
+              "اختر بين ميناء بنقش هندسي وميناء بأربع علامات بارزة. إنهما تصميمان مختلفان؛ اختر النسخة المحددة للاطّلاع على تفاصيلها."
             ],
             "dialImage": "150",
             "braceletImage": "150"
           },
-          "wristImage": "model-jewel-round"
+          "wristImage": "model-jewel-round",
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-020-02",
@@ -7561,7 +8007,7 @@
             "151",
             "aplus-r22-detail"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "dialColour": "Light",
@@ -7571,13 +8017,16 @@
               "تفاصيل الميناء والسوار"
             ],
             "description": [
-              "This collection includes a geometric dial and a four-accent dial. The photographs show the band and setting for the selected version.",
-              "تضم المجموعة ميناءً هندسياً وميناءً بأربع علامات. تعرض الصور السوار والإطار الخاصين بالنسخة المختارة."
+              "Choose between a patterned geometric dial and a dial with four prominent accents. These are different dial designs; select a finish to see its own details.",
+              "اختر بين ميناء بنقش هندسي وميناء بأربع علامات بارزة. إنهما تصميمان مختلفان؛ اختر النسخة المحددة للاطّلاع على تفاصيلها."
             ],
             "detailImage": "aplus-r22-detail",
             "dialImage": "151",
             "braceletImage": "151"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-020-03",
@@ -7588,7 +8037,7 @@
           "images": [
             "202"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "dialColour": "Light",
@@ -7598,12 +8047,15 @@
               "تفاصيل الميناء والسوار"
             ],
             "description": [
-              "This collection includes a geometric dial and a four-accent dial. The photographs show the band and setting for the selected version.",
-              "تضم المجموعة ميناءً هندسياً وميناءً بأربع علامات. تعرض الصور السوار والإطار الخاصين بالنسخة المختارة."
+              "Choose between a patterned geometric dial and a dial with four prominent accents. These are different dial designs; select a finish to see its own details.",
+              "اختر بين ميناء بنقش هندسي وميناء بأربع علامات بارزة. إنهما تصميمان مختلفان؛ اختر النسخة المحددة للاطّلاع على تفاصيلها."
             ],
             "dialImage": "202",
             "braceletImage": "202"
-          }
+          },
+          "gender": "women",
+          "brand": null,
+          "specifications": {}
         },
         {
           "sku": "DM-020-04",
@@ -7615,7 +8067,7 @@
             "207",
             "aplus-r22-banner"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "dialColour": "Light",
@@ -7625,13 +8077,16 @@
               "تفاصيل الميناء والسوار"
             ],
             "description": [
-              "This collection includes a geometric dial and a four-accent dial. The photographs show the band and setting for the selected version.",
-              "تضم المجموعة ميناءً هندسياً وميناءً بأربع علامات. تعرض الصور السوار والإطار الخاصين بالنسخة المختارة."
+              "Choose between a patterned geometric dial and a dial with four prominent accents. These are different dial designs; select a finish to see its own details.",
+              "اختر بين ميناء بنقش هندسي وميناء بأربع علامات بارزة. إنهما تصميمان مختلفان؛ اختر النسخة المحددة للاطّلاع على تفاصيلها."
             ],
             "bannerImage": "aplus-r22-banner",
             "dialImage": "207",
             "braceletImage": "207"
-          }
+          },
+          "gender": "women",
+          "brand": null,
+          "specifications": {}
         }
       ],
       "collection": "Everyday Icons",
@@ -7648,17 +8103,18 @@
       "featured": false,
       "isNew": false,
       "published": true,
-      "modelImage": "model-jewel-round"
+      "modelImage": "model-jewel-round",
+      "brand": null
     },
     {
       "id": "jewel-square",
       "slug": "jewel-square",
       "name": "Jewel Square",
       "sku": "DM-021",
-      "category": "women",
+      "category": "review",
       "description": [
-        "A compact square silhouette with a decorative bezel and bracelet or strap.",
-        "تصميم مربع صغير مع إطار مزخرف وسوار أو حزام."
+        "A squared silhouette with decorative bezel and dial accents.",
+        "تصميم مربّع بتفاصيل مزخرفة على الإطار والميناء."
       ],
       "finish": [
         "Silver · light dial",
@@ -7674,7 +8130,7 @@
           "images": [
             "152"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "dialColour": "Light",
@@ -7690,7 +8146,10 @@
             "dialImage": "152",
             "braceletImage": "152"
           },
-          "wristImage": "model-jewel-square"
+          "wristImage": "model-jewel-square",
+          "gender": "women",
+          "brand": null,
+          "specifications": {}
         },
         {
           "sku": "DM-021-02",
@@ -7701,7 +8160,7 @@
           "images": [
             "153"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "dialColour": "Light",
@@ -7716,7 +8175,10 @@
             ],
             "dialImage": "153",
             "braceletImage": "153"
-          }
+          },
+          "gender": "women",
+          "brand": null,
+          "specifications": {}
         },
         {
           "sku": "DM-021-03",
@@ -7727,7 +8189,7 @@
           "images": [
             "154"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "dialColour": "Dark",
@@ -7742,7 +8204,10 @@
             ],
             "dialImage": "154",
             "braceletImage": "154"
-          }
+          },
+          "gender": "women",
+          "brand": null,
+          "specifications": {}
         },
         {
           "sku": "DM-021-04",
@@ -7753,7 +8218,7 @@
           "images": [
             "155"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "dialColour": "Pink",
@@ -7768,7 +8233,10 @@
             ],
             "dialImage": "155",
             "braceletImage": "155"
-          }
+          },
+          "gender": "women",
+          "brand": null,
+          "specifications": {}
         },
         {
           "sku": "DM-021-05",
@@ -7781,7 +8249,10 @@
           ],
           "price": null,
           "stock": null,
-          "active": false
+          "active": false,
+          "gender": "women",
+          "brand": null,
+          "specifications": {}
         },
         {
           "sku": "DM-021-06",
@@ -7793,7 +8264,7 @@
             "199",
             "aplus-r23-detail"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "dialColour": "Pink",
@@ -7809,7 +8280,10 @@
             "detailImage": "aplus-r23-detail",
             "dialImage": "199",
             "braceletImage": "199"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-021-07",
@@ -7821,7 +8295,7 @@
             "205",
             "aplus-r23-banner"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "dialColour": "Light",
@@ -7837,7 +8311,10 @@
             "bannerImage": "aplus-r23-banner",
             "dialImage": "205",
             "braceletImage": "205"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         }
       ],
       "collection": "Everyday Icons",
@@ -7854,17 +8331,18 @@
       "featured": false,
       "isNew": false,
       "published": true,
-      "modelImage": "model-jewel-square"
+      "modelImage": "model-jewel-square",
+      "brand": null
     },
     {
       "id": "square-sport-strap",
       "slug": "square-sport-strap",
       "name": "Square Sport Strap",
       "sku": "DM-022",
-      "category": "men",
+      "category": "review",
       "description": [
-        "A square Roman dial and a broad coloured strap.",
-        "ميناء مربع بأرقام رومانية وحزام عريض ملوّن."
+        "A square Roman-numeral dial with a broad, textured strap.",
+        "ميناء مربّع بأرقام رومانية وحزام عريض ذي ملمس واضح."
       ],
       "finish": [
         "Navy · gold-tone case",
@@ -7880,7 +8358,7 @@
           "images": [
             "158"
           ],
-          "price": null,
+          "price": "10.000",
           "stock": null,
           "active": true,
           "dialColour": "Blue",
@@ -7896,7 +8374,10 @@
             "dialImage": "158",
             "braceletImage": "158"
           },
-          "wristImage": "model-square-sport-strap"
+          "wristImage": "model-square-sport-strap",
+          "gender": "men",
+          "brand": "time-me",
+          "specifications": {}
         },
         {
           "sku": "DM-022-02",
@@ -7907,7 +8388,7 @@
           "images": [
             "160"
           ],
-          "price": null,
+          "price": "10.000",
           "stock": null,
           "active": true,
           "dialColour": "Green",
@@ -7922,7 +8403,10 @@
             ],
             "dialImage": "160",
             "braceletImage": "160"
-          }
+          },
+          "gender": "men",
+          "brand": "time-me",
+          "specifications": {}
         },
         {
           "sku": "DM-022-03",
@@ -7935,7 +8419,7 @@
             "187",
             "aplus-r24-detail"
           ],
-          "price": null,
+          "price": "10.000",
           "stock": null,
           "active": true,
           "dialColour": "Burgundy",
@@ -7951,7 +8435,10 @@
             "detailImage": "aplus-r24-detail",
             "dialImage": "190",
             "braceletImage": "190"
-          }
+          },
+          "gender": "men",
+          "brand": "time-me",
+          "specifications": {}
         },
         {
           "sku": "DM-022-04",
@@ -7962,7 +8449,7 @@
           "images": [
             "191"
           ],
-          "price": null,
+          "price": "10.000",
           "stock": null,
           "active": true,
           "dialColour": "Blue",
@@ -7977,7 +8464,10 @@
             ],
             "dialImage": "191",
             "braceletImage": "191"
-          }
+          },
+          "gender": "men",
+          "brand": "time-me",
+          "specifications": {}
         },
         {
           "sku": "DM-022-05",
@@ -7988,7 +8478,7 @@
           "images": [
             "192"
           ],
-          "price": null,
+          "price": "10.000",
           "stock": null,
           "active": true,
           "dialColour": "Green",
@@ -8003,7 +8493,10 @@
             ],
             "dialImage": "192",
             "braceletImage": "192"
-          }
+          },
+          "gender": "men",
+          "brand": "time-me",
+          "specifications": {}
         }
       ],
       "collection": "Everyday Icons",
@@ -8020,17 +8513,18 @@
       "featured": true,
       "isNew": false,
       "published": true,
-      "modelImage": "model-square-sport-strap"
+      "modelImage": "model-square-sport-strap",
+      "brand": "time-me"
     },
     {
       "id": "colour-studio",
       "slug": "colour-studio",
       "name": "Colour Studio",
       "sku": "DM-023",
-      "category": "women",
+      "category": "review",
       "description": [
-        "A softly faceted case frames the round dial. Broad rectangular links carry the case colour into the bracelet.",
-        "تحيط علبة ناعمة الأوجه بالميناء الدائري، وتحمل الوصلات المستطيلة العريضة لون العلبة إلى السوار."
+        "A faceted case frames a round dial, with broad links carrying the colour into the bracelet.",
+        "تحيط علبة محدّدة الحواف بميناء دائري، وتمتد ألوانها إلى وصلات السوار العريضة."
       ],
       "finish": [
         "Ice white",
@@ -8047,7 +8541,7 @@
             "aplus-r25-v03",
             "161"
           ],
-          "price": null,
+          "price": "12.000",
           "stock": null,
           "active": true,
           "dialColour": "Blue",
@@ -8063,7 +8557,11 @@
             "dialImage": "161",
             "braceletImage": "161"
           },
-          "wristImage": "model-colour-studio"
+          "wristImage": "model-colour-studio",
+          "gender": "women",
+          "brand": "diamond-milano",
+          "alsoUnisex": true,
+          "specifications": {}
         },
         {
           "sku": "DM-023-02",
@@ -8076,7 +8574,7 @@
             "170",
             "aplus-r25-detail"
           ],
-          "price": null,
+          "price": "12.000",
           "stock": null,
           "active": true,
           "dialColour": "Pink",
@@ -8092,7 +8590,11 @@
             "detailImage": "aplus-r25-detail",
             "dialImage": "170",
             "braceletImage": "170"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "alsoUnisex": true,
+          "specifications": {}
         },
         {
           "sku": "DM-023-03",
@@ -8105,7 +8607,7 @@
             "179",
             "aplus-r25-banner"
           ],
-          "price": null,
+          "price": "12.000",
           "stock": null,
           "active": true,
           "dialColour": "Green",
@@ -8121,7 +8623,11 @@
             "bannerImage": "aplus-r25-banner",
             "dialImage": "179",
             "braceletImage": "179"
-          }
+          },
+          "gender": "women",
+          "brand": "diamond-milano",
+          "alsoUnisex": true,
+          "specifications": {}
         }
       ],
       "collection": "Everyday Icons",
@@ -8137,17 +8643,18 @@
       "featured": false,
       "isNew": true,
       "published": true,
-      "modelImage": "model-colour-studio"
+      "modelImage": "model-colour-studio",
+      "brand": "diamond-milano"
     },
     {
       "id": "petite-square",
       "slug": "petite-square",
       "name": "Petite Square",
       "sku": "DM-024",
-      "category": "women",
+      "category": "review",
       "description": [
-        "A small dark square dial with a slender gold-tone bracelet.",
-        "ميناء مربع داكن صغير مع سوار ذهبي رفيع."
+        "A dark square dial and a slender gold-tone bracelet.",
+        "ميناء مربّع داكن وسوار رفيع بلون ذهبي."
       ],
       "finish": [
         "Gold & black",
@@ -8164,7 +8671,7 @@
             "172",
             "aplus-r26-banner"
           ],
-          "price": null,
+          "price": "12.000",
           "stock": null,
           "active": true,
           "aplus": {
@@ -8180,7 +8687,10 @@
             "dialImage": "172",
             "braceletImage": "172"
           },
-          "wristImage": "model-petite-square"
+          "wristImage": "model-petite-square",
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         }
       ],
       "collection": "Everyday Icons",
@@ -8197,17 +8707,18 @@
       "featured": false,
       "isNew": true,
       "published": true,
-      "modelImage": "model-petite-square"
+      "modelImage": "model-petite-square",
+      "brand": "diamond-milano"
     },
     {
       "id": "integrated-round",
       "slug": "integrated-round",
       "name": "Integrated Round",
       "sku": "DM-025",
-      "category": "women",
+      "category": "review",
       "description": [
-        "A rounded dial framed by a broad, geometric bracelet.",
-        "ميناء دائري يحيط به سوار هندسي عريض."
+        "A striped dial within a rounded case and a geometric linked bracelet.",
+        "ميناء مخطّط داخل علبة مستديرة الحواف وسوار بوصلات هندسية."
       ],
       "finish": [
         "Silver · grey",
@@ -8223,7 +8734,7 @@
           "images": [
             "173"
           ],
-          "price": null,
+          "price": "13.000",
           "stock": null,
           "active": true,
           "aplus": {
@@ -8238,7 +8749,10 @@
             "dialImage": "173",
             "braceletImage": "173"
           },
-          "wristImage": "model-integrated-round"
+          "wristImage": "model-integrated-round",
+          "gender": "women",
+          "brand": "diamond-milano",
+          "specifications": {}
         }
       ],
       "collection": "Sculptural Forms",
@@ -8254,17 +8768,18 @@
       "featured": true,
       "isNew": true,
       "published": true,
-      "modelImage": "model-integrated-round"
+      "modelImage": "model-integrated-round",
+      "brand": "diamond-milano"
     },
     {
       "id": "sport-octagon",
       "slug": "sport-octagon",
       "name": "Sport Octagon",
       "sku": "DM-026",
-      "category": "men",
+      "category": "review",
       "description": [
-        "An angular case and an expressive colour palette.",
-        "علبة بزوايا واضحة ومجموعة ألوان جريئة."
+        "An angular case with contrasting bezel and strap colours.",
+        "علبة زاويّة بألوان متباينة للإطار والحزام."
       ],
       "finish": [
         "Black · pale dial",
@@ -8281,7 +8796,7 @@
             "175",
             "aplus-r28-detail"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "dialColour": "Light",
@@ -8298,7 +8813,10 @@
             "dialImage": "175",
             "braceletImage": "175"
           },
-          "wristImage": "model-sport-octagon"
+          "wristImage": "model-sport-octagon",
+          "gender": "men",
+          "brand": "time-me",
+          "specifications": {}
         },
         {
           "sku": "DM-026-02",
@@ -8309,7 +8827,7 @@
           "images": [
             "176"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "dialColour": "Brown",
@@ -8324,7 +8842,10 @@
             ],
             "dialImage": "176",
             "braceletImage": "176"
-          }
+          },
+          "gender": "men",
+          "brand": "time-me",
+          "specifications": {}
         },
         {
           "sku": "DM-026-03",
@@ -8335,7 +8856,7 @@
           "images": [
             "177"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "dialColour": "Brown",
@@ -8350,7 +8871,10 @@
             ],
             "dialImage": "177",
             "braceletImage": "177"
-          }
+          },
+          "gender": "men",
+          "brand": "time-me",
+          "specifications": {}
         },
         {
           "sku": "DM-026-04",
@@ -8362,7 +8886,7 @@
             "193",
             "aplus-r28-banner"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "dialColour": "Green",
@@ -8378,7 +8902,10 @@
             "bannerImage": "aplus-r28-banner",
             "dialImage": "193",
             "braceletImage": "193"
-          }
+          },
+          "gender": "men",
+          "brand": "time-me",
+          "specifications": {}
         },
         {
           "sku": "DM-026-03-B",
@@ -8389,7 +8916,7 @@
           "images": [
             "181"
           ],
-          "price": null,
+          "price": "11.000",
           "stock": null,
           "active": true,
           "splitFromSku": "DM-026-03",
@@ -8405,7 +8932,10 @@
             ],
             "dialImage": "181",
             "braceletImage": "181"
-          }
+          },
+          "gender": "men",
+          "brand": "time-me",
+          "specifications": {}
         }
       ],
       "collection": "Everyday Icons",
@@ -8413,7 +8943,7 @@
         "Sport"
       ],
       "specs": {
-        "movement": "Quartz",
+        "movement": null,
         "strapMaterial": null,
         "caseSizeMm": null,
         "bandStyle": "Strap"
@@ -8421,17 +8951,18 @@
       "featured": false,
       "isNew": false,
       "published": true,
-      "modelImage": "model-sport-octagon"
+      "modelImage": "model-sport-octagon",
+      "brand": "time-me"
     },
     {
       "id": "linear-round",
       "slug": "linear-round",
       "name": "Linear Round",
       "sku": "DM-027",
-      "category": "men",
+      "category": "review",
       "description": [
-        "A slim visual profile with a linear dark dial and integrated bracelet.",
-        "مظهر انسيابي وميناء داكن مخطّط وسوار متّصل."
+        "A linear dark dial and an integrated linked bracelet.",
+        "ميناء داكن بخطوط منتظمة وسوار متصل بوصلات."
       ],
       "finish": [
         "Silver & black",
@@ -8448,7 +8979,7 @@
             "189",
             "aplus-r29-banner"
           ],
-          "price": null,
+          "price": "10.000",
           "stock": null,
           "active": true,
           "aplus": {
@@ -8464,7 +8995,10 @@
             "dialImage": "189",
             "braceletImage": "189"
           },
-          "wristImage": "model-linear-round"
+          "wristImage": "model-linear-round",
+          "gender": "men",
+          "brand": "diamond-milano",
+          "specifications": {}
         }
       ],
       "collection": "Everyday Icons",
@@ -8480,17 +9014,18 @@
       "featured": false,
       "isNew": true,
       "published": true,
-      "modelImage": "model-linear-round"
+      "modelImage": "model-linear-round",
+      "brand": "diamond-milano"
     },
     {
       "id": "roman-classic",
       "slug": "roman-classic",
       "name": "Roman Classic",
       "sku": "DM-028",
-      "category": "men",
+      "category": "review",
       "description": [
-        "A fluted round bezel and a finely lined Roman dial.",
-        "إطار دائري محزّز وميناء مخطّط بأرقام رومانية."
+        "A fluted round bezel and a patterned dial with a Roman twelve.",
+        "إطار دائري محزّز وميناء منقوش برقم روماني عند الساعة الثانية عشرة."
       ],
       "finish": [
         "Black",
@@ -8507,7 +9042,7 @@
             "aplus-r30-v02",
             "194"
           ],
-          "price": null,
+          "price": "10.000",
           "stock": null,
           "active": true,
           "dialColour": "Black",
@@ -8523,7 +9058,10 @@
             "dialImage": "194",
             "braceletImage": "194"
           },
-          "wristImage": "model-roman-classic"
+          "wristImage": "model-roman-classic",
+          "gender": "men",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-028-02",
@@ -8536,7 +9074,7 @@
             "196",
             "aplus-r30-detail"
           ],
-          "price": null,
+          "price": "10.000",
           "stock": null,
           "active": true,
           "dialColour": "Blue",
@@ -8552,7 +9090,10 @@
             "detailImage": "aplus-r30-detail",
             "dialImage": "196",
             "braceletImage": "196"
-          }
+          },
+          "gender": "men",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-028-03",
@@ -8565,7 +9106,7 @@
             "204",
             "aplus-r30-banner"
           ],
-          "price": null,
+          "price": "10.000",
           "stock": null,
           "active": true,
           "dialColour": "Blue",
@@ -8581,7 +9122,10 @@
             "bannerImage": "aplus-r30-banner",
             "dialImage": "204",
             "braceletImage": "204"
-          }
+          },
+          "gender": "men",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-028-04",
@@ -8593,7 +9137,7 @@
             "aplus-r30-v04",
             "206"
           ],
-          "price": null,
+          "price": "10.000",
           "stock": null,
           "active": true,
           "dialColour": "Grey",
@@ -8608,7 +9152,10 @@
             ],
             "dialImage": "206",
             "braceletImage": "206"
-          }
+          },
+          "gender": "men",
+          "brand": "diamond-milano",
+          "specifications": {}
         },
         {
           "sku": "DM-028-05",
@@ -8620,7 +9167,7 @@
             "aplus-r30-v03",
             "208"
           ],
-          "price": null,
+          "price": "10.000",
           "stock": null,
           "active": true,
           "dialColour": "Ivory",
@@ -8635,7 +9182,10 @@
             ],
             "dialImage": "208",
             "braceletImage": "208"
-          }
+          },
+          "gender": "men",
+          "brand": "diamond-milano",
+          "specifications": {}
         }
       ],
       "collection": "After Hours",
@@ -8651,7 +9201,8 @@
       "featured": false,
       "isNew": false,
       "published": true,
-      "modelImage": "model-roman-classic"
+      "modelImage": "model-roman-classic",
+      "brand": "diamond-milano"
     }
   ],
   "details": {
@@ -8661,7 +9212,7 @@
       "dialCrop": [
         0.5,
         0.48,
-        3.0
+        3
       ],
       "braceletCrop": [
         0.58,
@@ -8681,7 +9232,7 @@
       "braceletCrop": [
         0.44,
         0.62,
-        5.0
+        5
       ],
       "view": "front"
     },
@@ -8691,7 +9242,7 @@
       "dialCrop": [
         0.5,
         0.5,
-        3.0
+        3
       ],
       "braceletCrop": [
         0.42,
@@ -8706,7 +9257,7 @@
       "dialCrop": [
         0.51,
         0.5,
-        3.0
+        3
       ],
       "braceletCrop": [
         0.58,
@@ -8726,7 +9277,7 @@
       "braceletCrop": [
         0.66,
         0.64,
-        4.0
+        4
       ],
       "view": "front"
     },
@@ -8801,7 +9352,7 @@
       "braceletCrop": [
         0.39,
         0.49,
-        4.0
+        4
       ],
       "view": "front"
     },
@@ -8876,7 +9427,7 @@
       "braceletCrop": [
         0.37,
         0.48,
-        4.0
+        4
       ],
       "view": "front"
     },
@@ -8906,7 +9457,7 @@
       "braceletCrop": [
         0.4,
         0.47,
-        4.0
+        4
       ],
       "view": "front"
     },
@@ -8921,7 +9472,7 @@
       "braceletCrop": [
         0.39,
         0.49,
-        4.0
+        4
       ],
       "view": "front"
     },
@@ -8936,7 +9487,7 @@
       "braceletCrop": [
         0.68,
         0.84,
-        4.0
+        4
       ],
       "view": "front"
     },
@@ -9036,7 +9587,7 @@
       "dialCrop": [
         0.53,
         0.63,
-        4.0
+        4
       ],
       "braceletCrop": [
         0.28,
@@ -9066,7 +9617,7 @@
       "dialCrop": [
         0.56,
         0.68,
-        4.0
+        4
       ],
       "braceletCrop": [
         0.81,
@@ -9081,7 +9632,7 @@
       "dialCrop": [
         0.51,
         0.67,
-        4.0
+        4
       ],
       "braceletCrop": [
         0.25,
@@ -9126,7 +9677,7 @@
       "dialCrop": [
         0.43,
         0.7,
-        5.0
+        5
       ],
       "braceletCrop": [
         0.7,
@@ -9321,7 +9872,7 @@
       "dialCrop": [
         0.5,
         0.49,
-        5.0
+        5
       ],
       "braceletCrop": [
         0.49,
@@ -9366,7 +9917,7 @@
       "dialCrop": [
         0.51,
         0.52,
-        5.0
+        5
       ],
       "braceletCrop": [
         0.58,
@@ -9381,7 +9932,7 @@
       "dialCrop": [
         0.5,
         0.57,
-        5.0
+        5
       ],
       "braceletCrop": [
         0.55,
@@ -9446,7 +9997,7 @@
       "braceletCrop": [
         0.3,
         0.2,
-        3.0
+        3
       ],
       "view": "front"
     },
@@ -9461,7 +10012,7 @@
       "braceletCrop": [
         0.31,
         0.24,
-        3.0
+        3
       ],
       "view": "front"
     },
@@ -9471,7 +10022,7 @@
       "dialCrop": [
         0.5,
         0.65,
-        5.0
+        5
       ],
       "braceletCrop": [
         0.64,
@@ -9561,7 +10112,7 @@
       "dialCrop": [
         0.49,
         0.5,
-        5.0
+        5
       ],
       "braceletCrop": [
         0.48,
@@ -9581,7 +10132,7 @@
       "braceletCrop": [
         0.75,
         0.58,
-        4.0
+        4
       ],
       "view": "front"
     },
@@ -9611,7 +10162,7 @@
       "braceletCrop": [
         0.6,
         0.32,
-        4.0
+        4
       ],
       "view": "front"
     },
@@ -9621,7 +10172,7 @@
       "dialCrop": [
         0.35,
         0.56,
-        2.0
+        2
       ],
       "braceletCrop": [
         0.56,
@@ -9636,7 +10187,7 @@
       "dialCrop": [
         0.35,
         0.56,
-        2.0
+        2
       ],
       "braceletCrop": [
         0.47,
@@ -9651,7 +10202,7 @@
       "dialCrop": [
         0.38,
         0.52,
-        2.0
+        2
       ],
       "braceletCrop": [
         0.51,
@@ -9666,7 +10217,7 @@
       "dialCrop": [
         0.39,
         0.53,
-        2.0
+        2
       ],
       "braceletCrop": [
         0.52,
@@ -9681,7 +10232,7 @@
       "dialCrop": [
         0.32,
         0.56,
-        2.0
+        2
       ],
       "braceletCrop": [
         0.52,
@@ -9696,7 +10247,7 @@
       "dialCrop": [
         0.35,
         0.58,
-        2.0
+        2
       ],
       "braceletCrop": [
         0.5,
@@ -9711,7 +10262,7 @@
       "dialCrop": [
         0.35,
         0.42,
-        4.0
+        4
       ],
       "braceletCrop": [
         0.39,
@@ -9726,7 +10277,7 @@
       "dialCrop": [
         0.36,
         0.42,
-        4.0
+        4
       ],
       "braceletCrop": [
         0.42,
@@ -9741,7 +10292,7 @@
       "dialCrop": [
         0.43,
         0.4,
-        4.0
+        4
       ],
       "braceletCrop": [
         0.47,
@@ -9756,7 +10307,7 @@
       "dialCrop": [
         0.44,
         0.4,
-        4.0
+        4
       ],
       "braceletCrop": [
         0.5,
@@ -9771,7 +10322,7 @@
       "dialCrop": [
         0.59,
         0.6,
-        4.0
+        4
       ],
       "braceletCrop": [
         0.59,
@@ -9831,7 +10382,7 @@
       "dialCrop": [
         0.46,
         0.64,
-        4.0
+        4
       ],
       "braceletCrop": [
         0.43,
@@ -9846,7 +10397,7 @@
       "dialCrop": [
         0.48,
         0.69,
-        4.0
+        4
       ],
       "braceletCrop": [
         0.46,
@@ -9861,7 +10412,7 @@
       "dialCrop": [
         0.58,
         0.57,
-        4.0
+        4
       ],
       "braceletCrop": [
         0.44,
@@ -9876,7 +10427,7 @@
       "dialCrop": [
         0.58,
         0.57,
-        4.0
+        4
       ],
       "braceletCrop": [
         0.44,
@@ -9926,7 +10477,7 @@
       "braceletCrop": [
         0.34,
         0.81,
-        3.0
+        3
       ],
       "view": "front"
     },
@@ -9941,7 +10492,7 @@
       "braceletCrop": [
         0.3,
         0.81,
-        3.0
+        3
       ],
       "view": "front"
     },
@@ -9956,7 +10507,7 @@
       "braceletCrop": [
         0.31,
         0.81,
-        3.0
+        3
       ],
       "view": "front"
     },
@@ -9971,7 +10522,7 @@
       "braceletCrop": [
         0.33,
         0.77,
-        3.0
+        3
       ],
       "view": "front"
     },
@@ -9986,7 +10537,7 @@
       "braceletCrop": [
         0.34,
         0.81,
-        3.0
+        3
       ],
       "view": "front"
     },
@@ -10211,7 +10762,7 @@
       "braceletCrop": [
         0.51,
         0.84,
-        5.0
+        5
       ],
       "view": "front"
     },
@@ -10221,7 +10772,7 @@
       "dialCrop": [
         0.47,
         0.64,
-        4.0
+        4
       ],
       "braceletCrop": [
         0.37,
@@ -10236,7 +10787,7 @@
       "dialCrop": [
         0.46,
         0.64,
-        4.0
+        4
       ],
       "braceletCrop": [
         0.59,
@@ -10251,7 +10802,7 @@
       "dialCrop": [
         0.42,
         0.66,
-        4.0
+        4
       ],
       "braceletCrop": [
         0.37,
@@ -10266,7 +10817,7 @@
       "dialCrop": [
         0.46,
         0.64,
-        4.0
+        4
       ],
       "braceletCrop": [
         0.57,
@@ -10281,7 +10832,7 @@
       "dialCrop": [
         0.47,
         0.68,
-        4.0
+        4
       ],
       "braceletCrop": [
         0.56,
@@ -10296,7 +10847,7 @@
       "dialCrop": [
         0.42,
         0.67,
-        4.0
+        4
       ],
       "braceletCrop": [
         0.57,
@@ -10311,7 +10862,7 @@
       "dialCrop": [
         0.38,
         0.68,
-        4.0
+        4
       ],
       "braceletCrop": [
         0.5,
@@ -10341,7 +10892,7 @@
       "dialCrop": [
         0.46,
         0.59,
-        4.0
+        4
       ],
       "braceletCrop": [
         0.58,
@@ -10586,7 +11137,7 @@
       "braceletCrop": [
         0.68,
         0.51,
-        4.0
+        4
       ],
       "view": "front"
     },
@@ -10676,7 +11227,7 @@
       "braceletCrop": [
         0.35,
         0.39,
-        3.0
+        3
       ],
       "view": "front"
     },
@@ -10811,7 +11362,7 @@
       "braceletCrop": [
         0.67,
         0.65,
-        4.0
+        4
       ],
       "view": "front"
     },
@@ -10881,7 +11432,7 @@
       "dialCrop": [
         0.58,
         0.49,
-        4.0
+        4
       ],
       "braceletCrop": [
         0.39,
@@ -10926,7 +11477,7 @@
       "dialCrop": [
         0.7,
         0.55,
-        6.0
+        6
       ],
       "braceletCrop": [
         0.73,
@@ -10941,7 +11492,7 @@
       "dialCrop": [
         0.55,
         0.53,
-        6.0
+        6
       ],
       "braceletCrop": [
         0.57,
@@ -10956,7 +11507,7 @@
       "dialCrop": [
         0.37,
         0.58,
-        6.0
+        6
       ],
       "braceletCrop": [
         0.35,
@@ -10971,7 +11522,7 @@
       "dialCrop": [
         0.51,
         0.69,
-        6.0
+        6
       ],
       "braceletCrop": [
         0.55,
@@ -10986,7 +11537,7 @@
       "dialCrop": [
         0.44,
         0.45,
-        4.0
+        4
       ],
       "braceletCrop": [
         0.62,
@@ -11021,7 +11572,7 @@
       "braceletCrop": [
         0.54,
         0.4,
-        3.0
+        3
       ],
       "view": "front"
     },
@@ -11081,7 +11632,7 @@
       "braceletCrop": [
         0.46,
         0.64,
-        4.0
+        4
       ],
       "view": "front"
     },
@@ -11121,7 +11672,7 @@
       "dialCrop": [
         0.42,
         0.43,
-        5.0
+        5
       ],
       "braceletCrop": [
         0.54,
@@ -11181,7 +11732,7 @@
       "dialCrop": [
         0.36,
         0.53,
-        3.0
+        3
       ],
       "braceletCrop": [
         0.32,
@@ -11226,7 +11777,7 @@
       "dialCrop": [
         0.41,
         0.6,
-        6.0
+        6
       ],
       "braceletCrop": [
         0.42,
@@ -11351,7 +11902,7 @@
       "braceletCrop": [
         0.54,
         0.42,
-        5.0
+        5
       ],
       "view": "front"
     },
@@ -11376,7 +11927,7 @@
       "dialCrop": [
         0.54,
         0.41,
-        3.0
+        3
       ],
       "braceletCrop": [
         0.63,
@@ -11421,7 +11972,7 @@
       "dialCrop": [
         0.58,
         0.54,
-        3.0
+        3
       ],
       "braceletCrop": [
         0.65,
@@ -11466,7 +12017,7 @@
       "dialCrop": [
         0.64,
         0.3,
-        4.0
+        4
       ],
       "braceletCrop": [
         0.38,
@@ -11631,7 +12182,7 @@
       "dialCrop": [
         0.45,
         0.45,
-        6.0
+        6
       ],
       "braceletCrop": [
         0.44,
@@ -11676,7 +12227,7 @@
       "dialCrop": [
         0.5,
         0.37,
-        5.0
+        5
       ],
       "braceletCrop": [
         0.36,
@@ -11691,7 +12242,7 @@
       "dialCrop": [
         0.42,
         0.38,
-        3.0
+        3
       ],
       "braceletCrop": [
         0.55,
@@ -11721,7 +12272,7 @@
       "dialCrop": [
         0.43,
         0.43,
-        6.0
+        6
       ],
       "braceletCrop": [
         0.42,
@@ -11751,7 +12302,7 @@
       "dialCrop": [
         0.45,
         0.29,
-        4.0
+        4
       ],
       "braceletCrop": [
         0.41,

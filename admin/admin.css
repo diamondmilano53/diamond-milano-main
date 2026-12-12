@@ -10,3 +10,5 @@
 #product-editor,.order-cards{scroll-margin-top:90px}@media(max-width:900px){#product-editor,.order-cards{scroll-margin-top:160px}}
 
 .bulk-select{display:flex;align-items:center;justify-content:center;width:28px;height:28px}.bulk-select input{width:17px!important;min-height:17px;flex:none}@media(max-width:900px){.bulk-select{width:44px;height:44px}}
+
+.order-watch-list{list-style:none;padding:0}.order-watch-list li{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid #ddd8cc}.order-watch-list img{object-fit:contain;background:#fff}.order-watch-list a{display:inline-block;padding-block:8px}.editor-actions [hidden]{display:none}

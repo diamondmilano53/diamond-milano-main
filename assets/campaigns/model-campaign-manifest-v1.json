@@ -1,0 +1,224 @@
+{
+  "method": "Built-in generation for original model/background plates only. Existing approved exact-finish watch pixels are alpha-masked and uniformly resized without recolouring, redrawing, mirroring or changing dial/case/bracelet details. Large watches are foreground campaign products, not wrist-fit evidence.",
+  "sources": [
+    {
+      "sku": "DM-002-01",
+      "key": "aplus-r03-v02",
+      "file": "web/public/catalogue/aplus-r03-v02.webp",
+      "sourceSHA256": "e96f94d16b20a870ea3ef4163d0cec503d3c2434de07be86ef3ae6140429da47",
+      "originalReferences": [
+        "IMG-20261105-WA0058.jpg"
+      ],
+      "cutoutSHA256": "05ca0ea8aac2fdd0d78813b2f6c627252e3451dbca6e6f8871c053a4a9ce5c7e",
+      "alteredOpaquePixels": 0
+    },
+    {
+      "sku": "DM-003-01",
+      "key": "aplus-r04-v02",
+      "file": "web/public/catalogue/aplus-r04-v02.webp",
+      "sourceSHA256": "6551911b8dfe41f3c5fcbcfedab14e222d97219adaf000d4b459b00517e327a7",
+      "originalReferences": [
+        "IMG-20261109-WA0059.jpg"
+      ],
+      "cutoutSHA256": "ba92be705e76954bf9f94558d05a6e9d139840a1253f95c7ec1585a1956e0bd2",
+      "alteredOpaquePixels": 0
+    },
+    {
+      "sku": "DM-001-02",
+      "key": "aplus-r01-v06",
+      "file": "web/public/catalogue/aplus-r01-v06.webp",
+      "sourceSHA256": "be9a208eff8a992b687be700257472ae70b9c38f045b6ac9e0a0945dd1c29141",
+      "originalReferences": [
+        "IMG-20261105-WA0030.jpg"
+      ],
+      "cutoutSHA256": "95882cb83c031d45cc292d4896f0693dd4d5d31debe98f69f9600cfaa86d5fd9",
+      "alteredOpaquePixels": 0
+    },
+    {
+      "sku": "DM-001-01",
+      "key": "aplus-r01-v04",
+      "file": "web/public/catalogue/aplus-r01-v04.webp",
+      "sourceSHA256": "71ce073782a9597beabe91c88fff15a705508e2b741c8c33bfad5166eb79efbe",
+      "originalReferences": [
+        "IMG-20261105-WA0033.jpg"
+      ],
+      "cutoutSHA256": "af92e88c7858acf4859ed7d6cde10b1522d15a225831a6a9ad19a2f23dccf161",
+      "alteredOpaquePixels": 0
+    },
+    {
+      "sku": "DM-001-03",
+      "key": "aplus-r01-v01",
+      "file": "web/public/catalogue/aplus-r01-v01.webp",
+      "sourceSHA256": "e5603380bad1651c3df89d4dd794cf22c062ddcaab3c59c7e839756b4df72fc7",
+      "originalReferences": [
+        "IMG-20261105-WA0032.jpg"
+      ],
+      "cutoutSHA256": "122374332a51adcc611fc97f487db5f381dcda66c50250736c9ecb666309c3b9",
+      "alteredOpaquePixels": 0
+    }
+  ],
+  "campaigns": {
+    "men": {
+      "sku": "DM-002-01",
+      "desktop": {
+        "file": "/editorial/model-men-campaign-v1.webp",
+        "small": "/editorial/model-men-campaign-v1-780.webp",
+        "width": 1560,
+        "height": 1000,
+        "watches": [
+          {
+            "sku": "DM-002-01",
+            "left": 1064,
+            "top": 165,
+            "width": 392,
+            "height": 780
+          }
+        ]
+      },
+      "mobile": {
+        "file": "/editorial/model-men-campaign-mobile-v1.webp",
+        "small": "/editorial/model-men-campaign-mobile-v1-540.webp",
+        "width": 1080,
+        "height": 1350,
+        "watches": [
+          {
+            "sku": "DM-002-01",
+            "left": 687,
+            "top": 630,
+            "width": 327,
+            "height": 650
+          }
+        ]
+      },
+      "portrait": "/editorial/category-men-portrait-v1.webp"
+    },
+    "women": {
+      "sku": "DM-003-01",
+      "desktop": {
+        "file": "/editorial/model-women-campaign-v1.webp",
+        "small": "/editorial/model-women-campaign-v1-780.webp",
+        "width": 1560,
+        "height": 1000,
+        "watches": [
+          {
+            "sku": "DM-003-01",
+            "left": 1110,
+            "top": 165,
+            "width": 300,
+            "height": 780
+          }
+        ]
+      },
+      "mobile": {
+        "file": "/editorial/model-women-campaign-mobile-v1.webp",
+        "small": "/editorial/model-women-campaign-mobile-v1-540.webp",
+        "width": 1080,
+        "height": 1350,
+        "watches": [
+          {
+            "sku": "DM-003-01",
+            "left": 725,
+            "top": 630,
+            "width": 250,
+            "height": 650
+          }
+        ]
+      },
+      "portrait": "/editorial/category-women-portrait-v1.webp"
+    }
+  },
+  "timeMe": {
+    "desktop": {
+      "file": "/editorial/time-me-three-finishes-v1.webp",
+      "small": "/editorial/time-me-three-finishes-v1-1200.webp",
+      "width": 2400,
+      "height": 1000,
+      "watches": [
+        {
+          "sku": "DM-001-01",
+          "left": 1146,
+          "top": 256,
+          "width": 409,
+          "height": 650
+        },
+        {
+          "sku": "DM-001-02",
+          "left": 1567,
+          "top": 256,
+          "width": 387,
+          "height": 650
+        },
+        {
+          "sku": "DM-001-03",
+          "left": 1976,
+          "top": 256,
+          "width": 388,
+          "height": 650
+        }
+      ]
+    },
+    "desktopRtl": {
+      "file": "/editorial/time-me-three-finishes-rtl-v1.webp",
+      "small": "/editorial/time-me-three-finishes-rtl-v1-1200.webp",
+      "width": 2400,
+      "height": 1000,
+      "watches": [
+        {
+          "sku": "DM-001-01",
+          "left": 26,
+          "top": 256,
+          "width": 409,
+          "height": 650
+        },
+        {
+          "sku": "DM-001-02",
+          "left": 447,
+          "top": 256,
+          "width": 387,
+          "height": 650
+        },
+        {
+          "sku": "DM-001-03",
+          "left": 856,
+          "top": 256,
+          "width": 388,
+          "height": 650
+        }
+      ]
+    },
+    "mobile": {
+      "file": "/editorial/time-me-three-finishes-mobile-v1.webp",
+      "small": "/editorial/time-me-three-finishes-mobile-v1-540.webp",
+      "width": 1080,
+      "height": 1500,
+      "watches": [
+        {
+          "sku": "DM-001-01",
+          "left": 39,
+          "top": 780,
+          "width": 302,
+          "height": 480
+        },
+        {
+          "sku": "DM-001-02",
+          "left": 397,
+          "top": 780,
+          "width": 286,
+          "height": 480
+        },
+        {
+          "sku": "DM-001-03",
+          "left": 747,
+          "top": 780,
+          "width": 286,
+          "height": 480
+        }
+      ]
+    },
+    "skus": [
+      "DM-001-01",
+      "DM-001-02",
+      "DM-001-03"
+    ]
+  }
+}

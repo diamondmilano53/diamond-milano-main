@@ -1,0 +1,244 @@
+{
+  "reviewedOn": "2026-12-12",
+  "source": "Owner browser comments on the private 28-model overview",
+  "modelAssignments": [
+    {
+      "modelSku": "DM-001",
+      "gender": "men",
+      "comments": [
+        1
+      ]
+    },
+    {
+      "modelSku": "DM-003",
+      "gender": "women",
+      "comments": [
+        2
+      ]
+    },
+    {
+      "modelSku": "DM-004",
+      "gender": "men",
+      "comments": [
+        4
+      ]
+    },
+    {
+      "modelSku": "DM-005",
+      "gender": "women",
+      "comments": [
+        3
+      ]
+    },
+    {
+      "modelSku": "DM-006",
+      "gender": "men",
+      "comments": [
+        5
+      ]
+    },
+    {
+      "modelSku": "DM-007",
+      "gender": "men",
+      "comments": [
+        6
+      ]
+    },
+    {
+      "modelSku": "DM-008",
+      "gender": "women",
+      "comments": [
+        7
+      ]
+    },
+    {
+      "modelSku": "DM-010",
+      "gender": "women",
+      "comments": [
+        11
+      ]
+    },
+    {
+      "modelSku": "DM-011",
+      "gender": "women",
+      "comments": [
+        12
+      ]
+    },
+    {
+      "modelSku": "DM-012",
+      "gender": "men",
+      "comments": [
+        13
+      ]
+    },
+    {
+      "modelSku": "DM-013",
+      "gender": "women",
+      "comments": [
+        14
+      ]
+    },
+    {
+      "modelSku": "DM-014",
+      "gender": "women",
+      "comments": [
+        15
+      ]
+    },
+    {
+      "modelSku": "DM-015",
+      "gender": "women",
+      "comments": [
+        16
+      ]
+    },
+    {
+      "modelSku": "DM-019",
+      "gender": "women",
+      "comments": [
+        17
+      ]
+    },
+    {
+      "modelSku": "DM-020",
+      "gender": "women",
+      "comments": [
+        18
+      ]
+    },
+    {
+      "modelSku": "DM-021",
+      "gender": "women",
+      "comments": [
+        19
+      ]
+    },
+    {
+      "modelSku": "DM-022",
+      "gender": "men",
+      "comments": [
+        20
+      ]
+    },
+    {
+      "modelSku": "DM-024",
+      "gender": "women",
+      "comments": [
+        22
+      ]
+    },
+    {
+      "modelSku": "DM-025",
+      "gender": "women",
+      "comments": [
+        23
+      ]
+    },
+    {
+      "modelSku": "DM-026",
+      "gender": "men",
+      "comments": [
+        24
+      ]
+    },
+    {
+      "modelSku": "DM-027",
+      "gender": "men",
+      "comments": [
+        25
+      ]
+    },
+    {
+      "modelSku": "DM-028",
+      "gender": "men",
+      "comments": [
+        26
+      ]
+    },
+    {
+      "modelSku": "DM-023",
+      "gender": "women",
+      "comments": [
+        21
+      ]
+    },
+    {
+      "modelSku": "DM-016",
+      "gender": "men",
+      "comments": [
+        1
+      ],
+      "source": "Owner comments on the three unmarked model groups",
+      "statement": "Alto: all six colours are Men."
+    },
+    {
+      "modelSku": "DM-018",
+      "gender": "men",
+      "comments": [
+        2
+      ],
+      "source": "Owner comments on the three unmarked model groups",
+      "statement": "Vela: all three colours are Men."
+    },
+    {
+      "modelSku": "DM-017",
+      "gender": "women",
+      "comments": [],
+      "source": "Owner chat confirmation after the unmarked-model review",
+      "statement": "Ovale: all colours are Women."
+    }
+  ],
+  "finishAssignments": [
+    {
+      "sku": "DM-009-01",
+      "gender": "women",
+      "comments": [
+        8
+      ],
+      "basis": "First colour photo in DM-009: Pink."
+    },
+    {
+      "sku": "DM-009-04",
+      "gender": "women",
+      "comments": [
+        9
+      ],
+      "basis": "Fourth colour photo in DM-009: White."
+    }
+  ],
+  "remainingModelAssignments": [
+    {
+      "modelSku": "DM-009",
+      "except": [
+        "DM-009-01",
+        "DM-009-04"
+      ],
+      "gender": "men",
+      "comments": [
+        10
+      ]
+    }
+  ],
+  "pending": [],
+  "unmarkedModels": [],
+  "alsoUnisexAssignments": [
+    {
+      "modelSku": "DM-009",
+      "except": [
+        "DM-009-01",
+        "DM-009-04"
+      ],
+      "comments": [
+        10
+      ]
+    },
+    {
+      "modelSku": "DM-023",
+      "comments": [
+        21
+      ]
+    }
+  ],
+  "interpretation": "Comment 10 permits the remaining DM-009 colours in Men and Unisex. Comment 21 assigns Palette to Women and Unisex."
+}

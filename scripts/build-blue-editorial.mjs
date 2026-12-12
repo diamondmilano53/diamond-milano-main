@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {createRequire} from 'node:module';
+import {createHash} from 'node:crypto';
+import path from 'node:path';
+const require=createRequire(new URL('../api/package.json',import.meta.url)),sharp=require('sharp'),root=path.resolve(import.meta.dirname,'..');
+const masters=path.join(root,'assets/campaigns'),output=path.join(root,'web/public/editorial');
+const read=file=>readFile(path.join(root,file));
+const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+const catalog=JSON.parse(await read('web/src/data/products.json'));
+const variant=catalog.products.find(p=>p.sku==='DM-002').variants.find(v=>v.sku==='DM-002-01');
+const sourceKey='aplus-r03-v02',source=catalog.images[sourceKey],sourceBytes=await read(source.file);
+assert.ok(variant.images.includes(sourceKey));assert.equal(hash(sourceBytes),source.sha256);
+const previous=JSON.parse(await read('assets/campaigns/datejust-dm00201-manifest-v1.json'));
+assert.equal(previous.sourceKey,sourceKey);assert.equal(previous.sourceFileSHA256,hash(sourceBytes));assert.equal(previous.alteredOpaquePixels,0);
+const cutoutPath='assets/campaigns/datejust-dm00201-photo-cutout-v1.png',cutout=await read(cutoutPath),cutMeta=await sharp(cutout).metadata();
+const background=await read('assets/campaigns/midnight-silver-editorial-background-v2.png');
+await mkdir(output,{recursive:true});
+async function compose(name,w,h,watchHeight,cx,bottom,position){
+ const watch=await sharp(cutout).resize({height:watchHeight}).png().toBuffer(),wm=await sharp(watch).metadata();
+ const left=Math.round(cx-wm.width/2),top=bottom-watchHeight;
+ assert.ok(left>0&&top>0&&left+wm.width<w&&bottom<h,'Whole watch must remain in frame');
+ const plate=await sharp(background).resize(w,h,{fit:'cover',position}).png().toBuffer();
+ const shadow=Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'"><defs><filter id="b"><feGaussianBlur stdDeviation="'+(w*.005)+'"/></filter></defs><ellipse cx="'+cx+'" cy="'+(bottom-2)+'" rx="'+(wm.width*.45)+'" ry="'+(h*.012)+'" fill="black" opacity=".4" filter="url(#b)"/></svg>');
+ const master=await sharp(plate).composite([{input:shadow},{input:watch,left,top}]).png().toBuffer();
+ await writeFile(path.join(masters,name+'.png'),master);
+ const sizes=[w,Math.round(w/2)];
+ for(const size of sizes)await sharp(master).resize({width:size}).webp({quality:88,effort:6}).toFile(path.join(output,name+(size===w?'':'-'+size)+'.webp'));
+ return {file:'/editorial/'+name+'.webp',small:'/editorial/'+name+'-'+Math.round(w/2)+'.webp',width:w,height:h,watchBounds:{left,top,width:wm.width,height:watchHeight}};
+}
+const desktop=await compose('datejust-dm00201-editorial-blue-v2',2400,1200,936,600,1020,'centre');
+const mobile=await compose('datejust-dm00201-editorial-blue-mobile-v2',1080,1350,1000,540,1130,'left');
+const manifest={sku:variant.sku,finish:variant.dial,sourceKey,sourceFile:source.file,sourceSHA256:hash(sourceBytes),originalReference:previous.originalReference,cutoutFile:cutoutPath,cutoutSHA256:hash(cutout),backgroundFile:'assets/campaigns/midnight-silver-editorial-background-v2.png',backgroundSHA256:hash(background),method:'Built-in image generation for the empty blue-and-silver setting only. Reused the existing exact-finish approved studio cutout, uniformly resized and placed without recolouring, mirroring, redrawing, or changing product details. Live copy remains HTML.',assets:{desktop,mobile},scope:'Private Our Story image replacement only; main hero and catalogue image assignments unchanged.'};
+await writeFile(path.join(masters,'datejust-dm00201-editorial-blue-v2.json'),JSON.stringify(manifest,null,2)+'\n');
+console.log(JSON.stringify(manifest.assets));

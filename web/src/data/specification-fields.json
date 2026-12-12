@@ -1,0 +1,12 @@
+{
+  "movement":["Movement","الحركة"],
+  "caseDimensions":["Case dimensions","أبعاد العلبة"],
+  "caseMaterial":["Case material","خامة العلبة"],
+  "strapMaterial":["Strap / bracelet material","خامة السوار أو الحزام"],
+  "crystal":["Crystal / glass","زجاج الساعة"],
+  "waterResistance":["Water resistance","مقاومة الماء"],
+  "functions":["Working functions","الوظائف الفعلية"],
+  "fit":["Fit and adjustment","المقاس وإمكانية التعديل"],
+  "packageContents":["Included with your watch","محتويات الطلب"],
+  "warranty":["Warranty","الضمان"]
+}

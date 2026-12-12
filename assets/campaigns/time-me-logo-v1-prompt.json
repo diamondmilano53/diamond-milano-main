@@ -1,0 +1,9 @@
+{
+  "toolMode": "Built-in image_gen",
+  "source": "User-provided Time Me close-up screenshot attached to the brand-card comment on 2026-12-12",
+  "purpose": "High-resolution transparent light-background version of the supplied wordmark",
+  "prompt": "Use case: brand / logo restoration. Make a crisp high-resolution transparent-background restoration of ONLY the exact TimeMe wordmark in the attached close-up screenshot (the final reference image). Match its existing typography and symbol geometry faithfully; do not design a new logo. The wordmark reads TimeMe as one word: capital T, lowercase i m e, followed by the distinctive red capital M/check-shaped mark, then lowercase e. The red M has the same long fine upward diagonal/check flourish extending to the upper right as in the supplied reference. Preserve the letter shapes, relative scale, spacing, baselines, and the red symbol's exact silhouette. Clean blurred pixel edges into smooth sharp lettering. Remove the black screenshot background completely and do not include a watch, dial, other lettering, container, badge, shadow, glow, border, watermark, mockup, or texture. Deliver the practical LIGHT-BACKGROUND version: the original white/light-grey letters should be solid near-black charcoal so they remain visible on the white storefront card, while the M/check stays the original rich crimson red. This is just a legibility colour variant of the supplied mark, not a redesign. Horizontal wordmark, comfortably centered with transparent margins; transparent PNG; razor-sharp professional logo artwork. No Diamond Milano mark. The reference screenshot is the only logo evidence; do not use the other webpage images as logo designs.",
+  "generatedSource": "C:/Users/Ayush/.codex/generated_images/01a25f14-418f-7000-9082-1d2ee6a3a75c/exec-dc4b2a92-5759-45d7-bc49-e2b50e92bc3c.png",
+  "master": "assets/brands/time-me-logo-master-v1.png",
+  "output": "web/public/brands/time-me-logo-v1.png"
+}

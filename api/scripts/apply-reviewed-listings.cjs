@@ -49,11 +49,11 @@ async function applyReviewedListings() {
       const listing = catalog.validate(product,media);
       for (const [i,variant] of listing.variants.entries()) {
         const current = bySku.get(variant.sku);
-        const {images,aplus,gender,edition,wristImage,dialColour}=variant;
+        const {images,aplus,gender,alsoUnisex,brand,edition,wristImage,dialColour}=variant;
         const stockParent = bySku.get(product.variants[i].splitFromSku);
         // Keep store uploads on the existing SKU. Split siblings only get their own mapped photography.
         const gallery = unique([...images,...(current?.presentation?.images||[]).filter(k=>!source.images[k]&&media[k])]);
-        const presentation = {...current?.presentation,images:gallery,aplus:{...current?.presentation?.aplus,...aplus},gender,edition,wristImage,dialColour};
+        const presentation = {...current?.presentation,images:gallery,aplus:{...current?.presentation?.aplus,...aplus},gender:Object.hasOwn(current?.presentation||{},'gender')?current.presentation.gender:gender,alsoUnisex:Object.hasOwn(current?.presentation||{},'alsoUnisex')?current.presentation.alsoUnisex:alsoUnisex,brand:Object.hasOwn(current?.presentation||{},'brand')?current.presentation.brand:brand,edition,wristImage,dialColour};
         const imageUrl = media[gallery[0]].url;
         if (current) {
           await client.query(`UPDATE product_variants SET name_en=$2,name_ar=$3,image_url=$4,presentation=$5,

@@ -40,7 +40,7 @@ npm run catalogue:push
 
 Pull saves current dashboard products to that file and keeps its previous version as products.json.bak. Push validates and applies the listed products’ settings, including prices and listing states, without deleting other products. Pull before editing to preserve recent dashboard changes. Products save atomically one at a time. Add new images through the dashboard first. JSON is a catalogue copy, not a complete database/image backup.
 
-Only confirmed specifications are shown. Quartz is confirmed for Sport Octagon from its supplied dial photo; other movements remain unconfirmed. Automatic/Solar categories appear after products are assigned. Materials and case sizes can be entered in the dashboard. No unverified rear mechanisms, certifications or free-shipping promises are invented.
+Technical specifications are published only from exact-SKU verified records in `config/catalogue-specifications.json`. A dial marking, photograph, model name or original luxury-brand specification does not verify the movement or construction. The public filters use verified values on the individual finish. The existing dashboard keeps its price, stock, listing and image controls; its legacy model-level specification fields alone are not verification records. See [the public content cleanup handover](docs/public-content-cleanup.md) for the supplier and photography checklists.
 
 ## Checkout and accounts
 

@@ -1,0 +1,67 @@
+{
+  "sku": "DM-002-01",
+  "finish": [
+    "Silver · patterned midnight blue",
+    "فضي · أزرق ليلي مزخرف"
+  ],
+  "sourceKey": "aplus-r03-v02",
+  "sourceFile": "web/public/catalogue/aplus-r03-v02.webp",
+  "sourceFilename": "aplus-r03-v02 · DM-002",
+  "originalReference": "IMG-20261105-WA0058.jpg",
+  "sourceFileSHA256": "e96f94d16b20a870ea3ef4163d0cec503d3c2434de07be86ef3ae6140429da47",
+  "method": "Built-in image generation for empty environments only; Sharp alpha-mask and uniform resampling of the approved exact-finish studio artwork. No new watch redraw, rotation, relabelling, perspective warp, wrist, caseback or packaging.",
+  "opaqueSourcePixels": 563617,
+  "alteredOpaquePixels": 0,
+  "reviewStatus": "PREVIEW_COMPOSITE; approved studio artwork retained, no new product rendering",
+  "productionNeeds": "A clear unwrapped front photograph and a genuine wrist photograph of DM-002-01 would improve the campaign. These compositions are not new product viewing angles.",
+  "assets": {
+    "desktop": {
+      "file": "/editorial/datejust-dm00201-campaign-desktop-v1.webp",
+      "small": "/editorial/datejust-dm00201-campaign-desktop-v1-1200.webp",
+      "width": 2400,
+      "height": 1000,
+      "watchBounds": {
+        "left": 1613,
+        "top": 80,
+        "width": 435,
+        "height": 864
+      }
+    },
+    "desktopRtl": {
+      "file": "/editorial/datejust-dm00201-campaign-desktop-rtl-v1.webp",
+      "small": "/editorial/datejust-dm00201-campaign-desktop-rtl-v1-1200.webp",
+      "width": 2400,
+      "height": 1000,
+      "watchBounds": {
+        "left": 353,
+        "top": 80,
+        "width": 435,
+        "height": 864
+      }
+    },
+    "mobile": {
+      "file": "/editorial/datejust-dm00201-campaign-mobile-v1.webp",
+      "small": "/editorial/datejust-dm00201-campaign-mobile-v1-540.webp",
+      "width": 1080,
+      "height": 1350,
+      "watchBounds": {
+        "left": 367,
+        "top": 605,
+        "width": 347,
+        "height": 690
+      }
+    },
+    "editorial": {
+      "file": "/editorial/datejust-dm00201-editorial-v1.webp",
+      "small": "/editorial/datejust-dm00201-editorial-v1-1200.webp",
+      "width": 2400,
+      "height": 1200,
+      "watchBounds": {
+        "left": 357,
+        "top": 128,
+        "width": 507,
+        "height": 1008
+      }
+    }
+  }
+}

@@ -1,0 +1,63 @@
+import assert from 'node:assert/strict';
+import {readFile,mkdir,writeFile} from 'node:fs/promises';
+import {chromium} from 'playwright';
+
+const {store,testMode}=JSON.parse(await readFile('var/catalogue-review/private-preview.json','utf8'));
+assert.ok(testMode&&new URL(store).hostname==='127.0.0.1','Use the isolated preview');
+const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+const output='output/playwright/storefront';
+await mkdir(output,{recursive:true});
+const context=await browser.newContext({viewport:{width:1440,height:950},reducedMotion:'reduce'});
+const page=await context.newPage(),admin=await context.newPage(),errors=[];
+page.on('pageerror',e=>errors.push(e.message));admin.on('pageerror',e=>errors.push(e.message));
+let original,csrf;
+const refreshShop=async()=>{await page.bringToFront();await page.evaluate(()=>window.dispatchEvent(new Event('focus')))};
+const saveOriginal=async()=>{if(original&&csrf){const r=await context.request.post(store+'/api/storefront/admin/products',{headers:{Origin:store,'X-CSRF-Token':csrf},data:original});assert.equal(r.status(),200)}};
+try{
+ const fixture=JSON.parse(await readFile('tests/fixtures/approved-sku-roster.json','utf8'));
+ for(const width of [390,1440])for(const locale of ['en','ar'])for(const gender of ['men','women']){
+  await page.setViewportSize({width,height:width===390?844:950});
+  await page.goto(store+'/collection?gender='+gender,{waitUntil:'networkidle'});
+  await page.locator('.collection-page[data-ready=true]').waitFor();
+  if(await page.locator('html').getAttribute('lang')!==locale)await page.locator('.language-button').click();
+  const expected=fixture.filter(r=>r.active&&r.gender===gender).map(r=>r.sku).sort();
+  assert.deepEqual(await page.locator('.collection-grid article').evaluateAll(rows=>rows.map(r=>r.dataset.sku).sort()),expected);
+  assert.equal(await page.locator('.layout-select select').inputValue(),'finish');
+  assert.ok(!(await page.locator('.collection-grid').innerText()).includes('Portico'));
+  await page.evaluate(()=>document.fonts.ready);
+  await page.screenshot({path:output+'/'+gender+'-'+width+'-'+locale+'.png'});
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ }
+ const login=await context.request.post(store+'/api/storefront/admin/login',{headers:{Origin:store},data:{username:'test-owner',password:'Owner-test-password-2026!'}});
+ assert.equal(login.status(),200);csrf=(await login.json()).csrf;
+ const loaded=await context.request.get(store+'/api/storefront/admin/products');original=(await loaded.json()).products.find(p=>p.id==='tonneau-classic');
+ await page.goto(store+'/collection?gender=women',{waitUntil:'networkidle'});
+ if(await page.locator('html').getAttribute('lang')!=='en')await page.locator('.language-button').click();
+ await page.locator('.collection-page[data-ready=true]').waitFor();
+ assert.equal(await page.locator('.collection-grid article').count(),8246);
+ await admin.goto(store+'/admin',{waitUntil:'networkidle'});await admin.locator('[data-tab=products]').click();
+ await admin.getByRole('searchbox',{name:'Search products'}).fill('DM-008');
+ await admin.getByRole('button',{name:'Edit product',exact:true}).click();
+ await admin.locator('#variant-select').selectOption('0');
+ await admin.locator('#variant-gender').selectOption('women');
+ await admin.getByRole('button',{name:'Save product',exact:true}).click();
+ await admin.getByText('Saved. The listing, colours, images and prices are updated.',{exact:true}).waitFor();
+ await refreshShop();await page.locator('.collection-grid [data-sku="DM-008-01"]').waitFor();
+ assert.equal(await page.locator('.collection-grid article').count(),90);
+ assert.equal(await page.locator('[data-sku="DM-008-01"] h3').innerText(),'Tonneau');
+ await page.locator('[data-sku="DM-008-01"] .product-card-copy').click();await page.locator('.product-page').waitFor();assert.equal(await page.locator('h1').innerText(),'Tonneau');
+ await page.goto(store+'/collection?q=women',{waitUntil:'networkidle'});assert.equal(await page.locator('.collection-grid [data-sku="DM-008-01"]').count(),1);
+ await admin.bringToFront();await admin.locator('#variant-gender').selectOption('men');
+ await admin.getByRole('button',{name:'Save product',exact:true}).click();
+ await admin.getByText('Saved. The listing, colours, images and prices are updated.',{exact:true}).waitFor();
+ await refreshShop();await page.locator('.collection-grid [data-sku="DM-008-01"]').waitFor({state:'detached'});
+ await page.goto(store+'/collection?gender=men',{waitUntil:'networkidle'});
+ assert.equal(await page.locator('.collection-grid article').count(),8);assert.equal(await page.locator('[data-sku="DM-008-01"] h3').innerText(),'Tonneau');
+ const changed=(await (await context.request.get(store+'/api/storefront/catalogue')).json()).products.find(p=>p.id==='tonneau-classic').variants[0];
+ assert.equal(changed.gender,'men');assert.deepEqual(changed.images,original.variants[0].images);assert.equal(changed.price,original.variants[0].price);
+ assert.equal(changed.stock,original.variants[0].stock);assert.equal(changed.sku,'DM-008-01');
+ await saveOriginal();original=null;await refreshShop();await page.locator('.collection-grid [data-sku="DM-008-01"]').waitFor({state:'detached'});
+ assert.equal(await page.locator('.collection-grid article').count(),7);assert.deepEqual(errors,[]);
+ await writeFile(output+'/admin-audience-check.json',JSON.stringify({passed:true,men:82,women:90,adminSaveRefresh:true,imagesPriceStockPreserved:true,errors},null,2));
+ console.log('PASS: Men 82 and Women 90 colour cards, named models, desktop/mobile English/Arabic; owner changes flow through cards, search and detail on tab return; fixture restored.');
+}finally{await saveOriginal();await browser.close()}

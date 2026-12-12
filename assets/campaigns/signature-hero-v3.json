@@ -1,0 +1,54 @@
+{
+  "toolMode": "Built-in image_gen",
+  "sku": "DM-002-01",
+  "sourceKey": "aplus-r03-v02",
+  "sourceFile": "web/public/catalogue/aplus-r03-v02.webp",
+  "sourceFileSHA256": "e96f94d16b20a870ea3ef4163d0cec503d3c2434de07be86ef3ae6140429da47",
+  "originalReference": "IMG-20261105-WA0058.jpg",
+  "cutoutFile": "assets/campaigns/datejust-dm00201-photo-cutout-v1.png",
+  "cutoutSHA256": "05ca0ea8aac2fdd0d78813b2f6c627252e3451dbca6e6f8871c053a4a9ce5c7e",
+  "alteredOpaquePixels": 0,
+  "method": "Generated empty architectural sets. Composited the existing approved exact-finish cutout with uniform scaling only; no watch redraw, recolour, mirroring or invented view. Only the empty RTL background is mirrored. Copy and CTA remain live HTML.",
+  "backgrounds": {
+    "desktop": "assets/campaigns/signature-architecture-desktop-v3.png",
+    "mobile": "assets/campaigns/signature-architecture-mobile-v3.png"
+  },
+  "assets": {
+    "desktop": {
+      "file": "/editorial/signature-campaign-desktop-v3.webp",
+      "small": "/editorial/signature-campaign-desktop-v3-1200.webp",
+      "width": 2400,
+      "height": 1100,
+      "watchBounds": {
+        "left": 1549,
+        "top": 114,
+        "width": 423,
+        "height": 840
+      }
+    },
+    "desktopRtl": {
+      "file": "/editorial/signature-campaign-desktop-rtl-v3.webp",
+      "small": "/editorial/signature-campaign-desktop-rtl-v3-1200.webp",
+      "width": 2400,
+      "height": 1100,
+      "watchBounds": {
+        "left": 429,
+        "top": 114,
+        "width": 423,
+        "height": 840
+      }
+    },
+    "mobile": {
+      "file": "/editorial/signature-campaign-mobile-v3.webp",
+      "small": "/editorial/signature-campaign-mobile-v3-540.webp",
+      "width": 1080,
+      "height": 1700,
+      "watchBounds": {
+        "left": 344,
+        "top": 760,
+        "width": 392,
+        "height": 780
+      }
+    }
+  }
+}

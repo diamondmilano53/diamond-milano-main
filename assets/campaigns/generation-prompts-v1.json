@@ -1,0 +1,14 @@
+{
+  "toolMode": "Built-in image_gen",
+  "productGeneration": "None. Existing user-approved DM-002-01 studio artwork is composited unchanged in RGB; only the exterior white background is removed.",
+  "prompts": [
+    {
+      "asset": "forest-green-landscape-v1.png",
+      "prompt": "Use case: ads-marketing. Asset type: empty background plate for a premium watch retailer website hero, wide landscape composition approximately 2400 by 1000. Generate a photorealistic EMPTY product-photography set only. Deep forest green (#17382A) with subtle fine woven fabric in the distant background, a restrained dark green stone or honed stone stage along the bottom. Very soft directional studio key light from the upper left creates believable gentle shadows and a small pool of light on the right-hand stage. The left 55 percent must be calm, dark, low-contrast negative space suitable for ivory HTML headline text. The right 40 percent must be empty clear space where an actual watch photograph will be composited later, with the contact surface near the bottom edge. Elegant, quiet, realistic, understated texture, no busy veining, no decorative props. Do not include any watch, clock, jewellery, human, wrist, stand, packaging, text, lettering, symbols or logo. No product is to be invented. This is only the empty environment plate; all product pixels and text will be added separately."
+    },
+    {
+      "asset": "forest-green-portrait-v1.png",
+      "prompt": "Use case: ads-marketing. Asset type: portrait mobile campaign BACKGROUND PLATE, approximately 1080 by 1350. A photorealistic EMPTY product-photography set coordinated with a deep forest green luxury watch campaign. Dark forest green (#17382A) fine fabric background, restrained soft folds only at far edges, gentle directional light from upper left, a simple dark green honed stone contact surface low in the frame near the bottom. Keep the upper 40 percent very calm, dark, plain negative space for ivory website HTML copy. The central lower 55 percent is EMPTY space reserved for compositing an actual watch photograph separately, with room around its complete silhouette. Quiet, tactile, natural, tasteful; no ornate veins or patterns. Do not include a watch, clock, human, wrist, product, jewellery, packaging, product stand, logo, label, lettering, text or symbols. This is the atmosphere only; do not invent any product."
+    }
+  ]
+}

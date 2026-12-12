@@ -1,0 +1,4113 @@
+[
+  {
+    "sku": "DM-001-01",
+    "modelId": "timeme",
+    "slug": "gmt-master-ii",
+    "legacyIndex": 0,
+    "active": true,
+    "gender": "men",
+    "brand": "time-me",
+    "hero": "aplus-r01-v04",
+    "group": null,
+    "source": [
+      {
+        "id": "1IeGFVQG1UC1Jpe0GisLQ5CVw9oLE8esc",
+        "name": "IMG-20261105-WA0033.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        1
+      ]
+    }
+  },
+  {
+    "sku": "DM-001-02",
+    "modelId": "timeme",
+    "slug": "gmt-master-ii",
+    "legacyIndex": 1,
+    "active": true,
+    "gender": "men",
+    "brand": "time-me",
+    "hero": "aplus-r01-v06",
+    "group": null,
+    "source": [
+      {
+        "id": "1-Urw8l-cg6qfEETlq3VeSuWsxf8X7W7c",
+        "name": "IMG-20261105-WA0030.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        1
+      ]
+    }
+  },
+  {
+    "sku": "DM-001-03",
+    "modelId": "timeme",
+    "slug": "gmt-master-ii",
+    "legacyIndex": 2,
+    "active": true,
+    "gender": "men",
+    "brand": "time-me",
+    "hero": "aplus-r01-v01",
+    "group": null,
+    "source": [
+      {
+        "id": "1nhpcMI3zlUHkBmOgwwXmoAVUHpcmtwbg",
+        "name": "IMG-20261105-WA0032.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        1
+      ]
+    }
+  },
+  {
+    "sku": "DM-001-04",
+    "modelId": "timeme",
+    "slug": "gmt-master-ii",
+    "legacyIndex": 3,
+    "active": true,
+    "gender": "men",
+    "brand": "time-me",
+    "hero": "65",
+    "group": null,
+    "source": [
+      {
+        "id": "1lJ8sk_EYfFPcmrF8VtWCYFY4E2VrL2hs",
+        "name": "IMG-20261105-WA0028.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        1
+      ]
+    }
+  },
+  {
+    "sku": "DM-001-05",
+    "modelId": "timeme",
+    "slug": "gmt-master-ii",
+    "legacyIndex": 4,
+    "active": true,
+    "gender": "men",
+    "brand": "time-me",
+    "hero": "aplus-r01-v02",
+    "group": null,
+    "source": [
+      {
+        "id": "1sNMA77ezSPkGE8_PK0HjCGf9pmbG_AK0",
+        "name": "IMG-20261105-WA0029.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        1
+      ]
+    }
+  },
+  {
+    "sku": "DM-001-06",
+    "modelId": "timeme",
+    "slug": "gmt-master-ii",
+    "legacyIndex": 5,
+    "active": true,
+    "gender": "men",
+    "brand": "time-me",
+    "hero": "aplus-r01-v05",
+    "group": null,
+    "source": [
+      {
+        "id": "1LlDXD8FuDH7bZ_DEPltfDMxktJ5NDjhx",
+        "name": "IMG-20261105-WA0031.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        1
+      ]
+    }
+  },
+  {
+    "sku": "DM-002-01",
+    "modelId": "juste",
+    "slug": "justdate",
+    "legacyIndex": 0,
+    "active": true,
+    "gender": "men",
+    "brand": "diamond-milano",
+    "hero": "aplus-r03-v02",
+    "group": "Men’s JustDate",
+    "source": [
+      {
+        "id": "1273X0WTuo2vPGtK-Dya1eJiaiGUcMDfW",
+        "name": "IMG-20261105-WA0058.jpg"
+      }
+    ]
+  },
+  {
+    "sku": "DM-002-02",
+    "modelId": "juste",
+    "slug": "justdate",
+    "legacyIndex": 1,
+    "active": false,
+    "gender": "review",
+    "brand": null,
+    "hero": "157",
+    "group": null,
+    "source": []
+  },
+  {
+    "sku": "DM-002-03",
+    "modelId": "juste",
+    "slug": "justdate",
+    "legacyIndex": 2,
+    "active": true,
+    "gender": "men",
+    "brand": "diamond-milano",
+    "hero": "aplus-r03-v01",
+    "group": "Men’s JustDate",
+    "source": [
+      {
+        "id": "12sLiWe-XTRD24SY6BPZm8JXFQ8t5ZPCW",
+        "name": "IMG-20261105-WA0061.jpg"
+      }
+    ]
+  },
+  {
+    "sku": "DM-002-04",
+    "modelId": "juste",
+    "slug": "justdate",
+    "legacyIndex": 3,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "aplus-r02-v08a",
+    "group": "Women’s JustDate",
+    "source": [
+      {
+        "id": "1xnfmxCwJncRcAjeaDIFZa9ylxHepHUU9",
+        "name": "IMG-20261105-WA0034.jpg"
+      }
+    ]
+  },
+  {
+    "sku": "DM-002-05",
+    "modelId": "juste",
+    "slug": "justdate",
+    "legacyIndex": 4,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "aplus-r02-v07a",
+    "group": "Women’s JustDate",
+    "source": [
+      {
+        "id": "19cL-gT1qBO_vi9O4fkpGfTlQaurfRXYB",
+        "name": "IMG-20261105-WA0035.jpg"
+      }
+    ]
+  },
+  {
+    "sku": "DM-002-06",
+    "modelId": "juste",
+    "slug": "justdate",
+    "legacyIndex": 5,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "aplus-r02-v09",
+    "group": "Women’s JustDate",
+    "source": [
+      {
+        "id": "1MW02jmCxXVb_BmXrbhM1I3_1c_E-C9ur",
+        "name": "IMG-20261105-WA0038.jpg"
+      }
+    ]
+  },
+  {
+    "sku": "DM-002-07",
+    "modelId": "juste",
+    "slug": "justdate",
+    "legacyIndex": 6,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "aplus-r02-v04",
+    "group": "Women’s JustDate",
+    "source": [
+      {
+        "id": "1l8k2lgY1fIXvxGDwjrD3IcduIYgqXXpU",
+        "name": "IMG-20261105-WA0039.jpg"
+      }
+    ]
+  },
+  {
+    "sku": "DM-002-08",
+    "modelId": "juste",
+    "slug": "justdate",
+    "legacyIndex": 7,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "77",
+    "group": "Women’s JustDate",
+    "source": [
+      {
+        "id": "1bLSSnoyoamQTg6FONUX7o9xM_lOV5nNT",
+        "name": "IMG-20261105-WA0040.jpg"
+      }
+    ]
+  },
+  {
+    "sku": "DM-002-09",
+    "modelId": "juste",
+    "slug": "justdate",
+    "legacyIndex": 8,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "aplus-r02-v06",
+    "group": "Women’s JustDate",
+    "source": [
+      {
+        "id": "1mHj9s2KPZZD6baHBtuWlgOfLCzEmsRtE",
+        "name": "IMG-20261105-WA0041.jpg"
+      }
+    ]
+  },
+  {
+    "sku": "DM-002-10",
+    "modelId": "juste",
+    "slug": "justdate",
+    "legacyIndex": 9,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "aplus-r02-v01",
+    "group": "Women’s JustDate",
+    "source": [
+      {
+        "id": "1DDALsyW60S3qybqC7LwSTeuU-myj5ZQ_",
+        "name": "IMG-20261105-WA0042.jpg"
+      }
+    ]
+  },
+  {
+    "sku": "DM-002-11",
+    "modelId": "juste",
+    "slug": "justdate",
+    "legacyIndex": 10,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "aplus-r02-v02",
+    "group": "Women’s JustDate",
+    "source": [
+      {
+        "id": "1QBErPXLLBiIp7MjuI5ZAfzcLD5WrclIR",
+        "name": "IMG-20261105-WA0043.jpg"
+      }
+    ]
+  },
+  {
+    "sku": "DM-002-12",
+    "modelId": "juste",
+    "slug": "justdate",
+    "legacyIndex": 11,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "aplus-r02-v05",
+    "group": "Women’s JustDate",
+    "source": [
+      {
+        "id": "1jK-b4x3f91ETIRC1cJBSjfX_qN0TOUJk",
+        "name": "IMG-20261105-WA0044.jpg"
+      }
+    ]
+  },
+  {
+    "sku": "DM-002-13",
+    "modelId": "juste",
+    "slug": "justdate",
+    "legacyIndex": 12,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "aplus-r02-v03",
+    "group": "Women’s JustDate",
+    "source": [
+      {
+        "id": "1j-9aUSXr-Hwa-jTlKthWxoeSXSrHrR-V",
+        "name": "IMG-20261105-WA0045.jpg"
+      }
+    ]
+  },
+  {
+    "sku": "DM-002-14",
+    "modelId": "juste",
+    "slug": "justdate",
+    "legacyIndex": 13,
+    "active": true,
+    "gender": "men",
+    "brand": "diamond-milano",
+    "hero": "aplus-r03-v04a",
+    "group": "Men’s JustDate",
+    "source": [
+      {
+        "id": "1HJYw5pQB8BXWJBG5eRZUfxlYtjcXCXph",
+        "name": "IMG-20261105-WA0055.jpg"
+      }
+    ]
+  },
+  {
+    "sku": "DM-002-15",
+    "modelId": "juste",
+    "slug": "justdate",
+    "legacyIndex": 14,
+    "active": true,
+    "gender": "men",
+    "brand": "diamond-milano",
+    "hero": "aplus-r03-v05",
+    "group": "Men’s JustDate",
+    "source": [
+      {
+        "id": "1-oeob2VyGGT-g2kkdcK_sbM83HOk-AYE",
+        "name": "IMG-20261105-WA0056.jpg"
+      }
+    ]
+  },
+  {
+    "sku": "DM-002-16",
+    "modelId": "juste",
+    "slug": "justdate",
+    "legacyIndex": 15,
+    "active": true,
+    "gender": "men",
+    "brand": "diamond-milano",
+    "hero": "aplus-r03-v03",
+    "group": "Men’s JustDate",
+    "source": [
+      {
+        "id": "1sDdrGYYI7XikjAHTrWmZmP-uTvUz64XK",
+        "name": "IMG-20261105-WA0059.jpg"
+      }
+    ]
+  },
+  {
+    "sku": "DM-002-17",
+    "modelId": "juste",
+    "slug": "justdate",
+    "legacyIndex": 16,
+    "active": true,
+    "gender": "men",
+    "brand": "diamond-milano",
+    "hero": "aplus-r03-v06",
+    "group": "Men’s JustDate",
+    "source": [
+      {
+        "id": "1cw6yGblDKNILO-ZyyRbq7yoG7cqTwmE7",
+        "name": "IMG-20261105-WA0060.jpg"
+      }
+    ]
+  },
+  {
+    "sku": "DM-002-04-B",
+    "modelId": "juste",
+    "slug": "justdate",
+    "legacyIndex": 17,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "aplus-r02-v08b",
+    "group": "Women’s JustDate",
+    "source": [
+      {
+        "id": "1RJlHly_p9aRxggr44TAbNaihb2vg7KY2",
+        "name": "IMG-20261105-WA0036.jpg"
+      }
+    ]
+  },
+  {
+    "sku": "DM-002-05-B",
+    "modelId": "juste",
+    "slug": "justdate",
+    "legacyIndex": 18,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "aplus-r02-v07b",
+    "group": "Women’s JustDate",
+    "source": [
+      {
+        "id": "1NC_Uz8Z1ANbuQBgEJYOGV3xhbYjR_MjG",
+        "name": "IMG-20261105-WA0037.jpg"
+      }
+    ]
+  },
+  {
+    "sku": "DM-002-14-B",
+    "modelId": "juste",
+    "slug": "justdate",
+    "legacyIndex": 19,
+    "active": true,
+    "gender": "men",
+    "brand": "diamond-milano",
+    "hero": "aplus-r03-v04b",
+    "group": "Men’s JustDate",
+    "source": [
+      {
+        "id": "1zMJqHXI3J2XaR0hmqxEYJMugeWxLlpwG",
+        "name": "IMG-20261105-WA0057.jpg"
+      }
+    ]
+  },
+  {
+    "sku": "DM-003-01",
+    "modelId": "forma",
+    "slug": "crash",
+    "legacyIndex": 0,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "aplus-r04-v02",
+    "group": null,
+    "source": [
+      {
+        "id": "1Gf_eFEHJ4ZhwqtsGo4ibdGsIyVWFMUCj",
+        "name": "IMG-20261109-WA0059.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        2
+      ]
+    }
+  },
+  {
+    "sku": "DM-003-02",
+    "modelId": "forma",
+    "slug": "crash",
+    "legacyIndex": 1,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "aplus-r04-v03",
+    "group": null,
+    "source": [
+      {
+        "id": "1aiPeXfHzltrQ0t8Cfv2tYhUYLv0Qqoop",
+        "name": "IMG-20261109-WA0060.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        2
+      ]
+    }
+  },
+  {
+    "sku": "DM-003-03",
+    "modelId": "forma",
+    "slug": "crash",
+    "legacyIndex": 2,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "aplus-r04-v01",
+    "group": null,
+    "source": [
+      {
+        "id": "1HF0G30LdNyeu6fDSwJKGYi62hmO6UFvC",
+        "name": "IMG-20261109-WA0061.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        2
+      ]
+    }
+  },
+  {
+    "sku": "DM-004-01",
+    "modelId": "rettangolo",
+    "slug": "tank-francaise",
+    "legacyIndex": 0,
+    "active": true,
+    "gender": "men",
+    "brand": "diamond-milano",
+    "hero": "aplus-r05-v04b",
+    "group": null,
+    "source": [
+      {
+        "id": "1OwsMNZ0rxlgpE4fOFQfShNL0i8O70zmC",
+        "name": "IMG-20261119-WA0022.jpg"
+      },
+      {
+        "id": "1wUz9igh5gsM2lTaSMDXTQNOjPZe0by3F",
+        "name": "IMG-20261119-WA0014.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        4
+      ]
+    }
+  },
+  {
+    "sku": "DM-004-02",
+    "modelId": "rettangolo",
+    "slug": "tank-francaise",
+    "legacyIndex": 1,
+    "active": true,
+    "gender": "men",
+    "brand": "diamond-milano",
+    "hero": "aplus-r05-v02b",
+    "group": null,
+    "source": [
+      {
+        "id": "1JGvwv5zR3JQUwjf7kX_43x_ENEeF_R0p",
+        "name": "IMG-20261119-WA0032.jpg"
+      },
+      {
+        "id": "1XT2WTmdVPVMVNG8SInI_FEeI5-NKQO_r",
+        "name": "IMG-20261119-WA0018.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        4
+      ]
+    }
+  },
+  {
+    "sku": "DM-004-03",
+    "modelId": "rettangolo",
+    "slug": "tank-francaise",
+    "legacyIndex": 2,
+    "active": true,
+    "gender": "men",
+    "brand": "diamond-milano",
+    "hero": "aplus-r05-v03",
+    "group": null,
+    "source": [
+      {
+        "id": "1JI4BuR3Wo5mOCFBc-viLzrqmrcXXZI9C",
+        "name": "IMG-20261119-WA0025.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        4
+      ]
+    }
+  },
+  {
+    "sku": "DM-004-04",
+    "modelId": "rettangolo",
+    "slug": "tank-francaise",
+    "legacyIndex": 3,
+    "active": true,
+    "gender": "men",
+    "brand": "diamond-milano",
+    "hero": "aplus-r05-v01",
+    "group": null,
+    "source": [
+      {
+        "id": "1Et5JNI6343AVcSP9j4rV86A3LEz35Nz0",
+        "name": "IMG-20261119-WA0031.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        4
+      ]
+    }
+  },
+  {
+    "sku": "DM-005-01",
+    "modelId": "fleur",
+    "slug": "sweet-alhambra",
+    "legacyIndex": 0,
+    "active": true,
+    "gender": "women",
+    "brand": null,
+    "hero": "24",
+    "group": null,
+    "source": [
+      {
+        "id": "1J5JOyX3pMm7WDyMQVIj3ML50HiUYqa0G",
+        "name": "1794984425746.png"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        3
+      ]
+    }
+  },
+  {
+    "sku": "DM-005-02",
+    "modelId": "fleur",
+    "slug": "sweet-alhambra",
+    "legacyIndex": 1,
+    "active": true,
+    "gender": "women",
+    "brand": null,
+    "hero": "25",
+    "group": null,
+    "source": [
+      {
+        "id": "1JA9xYpbHIZTCmjaV7zOIJRQ4QJO1njKj",
+        "name": "1794985386628.png"
+      },
+      {
+        "id": "1b05k-0hpwasKb60F8790EbLlTlqGUofZ",
+        "name": "1794984750737.png"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        3
+      ]
+    }
+  },
+  {
+    "sku": "DM-005-03",
+    "modelId": "fleur",
+    "slug": "sweet-alhambra",
+    "legacyIndex": 2,
+    "active": true,
+    "gender": "women",
+    "brand": null,
+    "hero": "26",
+    "group": null,
+    "source": [
+      {
+        "id": "1LPCn2laVug6ClV7nO720xKhi5R0DLQOE",
+        "name": "1794985023706.png"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        3
+      ]
+    }
+  },
+  {
+    "sku": "DM-005-04",
+    "modelId": "fleur",
+    "slug": "sweet-alhambra",
+    "legacyIndex": 3,
+    "active": true,
+    "gender": "women",
+    "brand": null,
+    "hero": "27",
+    "group": null,
+    "source": [
+      {
+        "id": "1KY0w4O3sXFbJSMM8hd8rPkpG-w5JsYzQ",
+        "name": "1794985082505.png"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        3
+      ]
+    }
+  },
+  {
+    "sku": "DM-005-05",
+    "modelId": "fleur",
+    "slug": "sweet-alhambra",
+    "legacyIndex": 4,
+    "active": true,
+    "gender": "women",
+    "brand": null,
+    "hero": "28",
+    "group": null,
+    "source": [
+      {
+        "id": "1QitkcXyXe2rrJ0mWqsXgbBV2rd01CJih",
+        "name": "1794985160040.png"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        3
+      ]
+    }
+  },
+  {
+    "sku": "DM-005-06",
+    "modelId": "fleur",
+    "slug": "sweet-alhambra",
+    "legacyIndex": 5,
+    "active": true,
+    "gender": "women",
+    "brand": null,
+    "hero": "29",
+    "group": null,
+    "source": [
+      {
+        "id": "1itduMp1GVtDC5M92WkVU0Nbr3uYEssBz",
+        "name": "1794985216653.png"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        3
+      ]
+    }
+  },
+  {
+    "sku": "DM-005-07",
+    "modelId": "fleur",
+    "slug": "sweet-alhambra",
+    "legacyIndex": 6,
+    "active": true,
+    "gender": "women",
+    "brand": null,
+    "hero": "30",
+    "group": null,
+    "source": [
+      {
+        "id": "1CACwGhVx1G-vfRv84QyY1oAZvrUaKgVA",
+        "name": "1794985281224.png"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        3
+      ]
+    }
+  },
+  {
+    "sku": "DM-005-08",
+    "modelId": "fleur",
+    "slug": "sweet-alhambra",
+    "legacyIndex": 7,
+    "active": true,
+    "gender": "women",
+    "brand": null,
+    "hero": "31",
+    "group": null,
+    "source": [
+      {
+        "id": "1PKS0aDMt23oHQIk5h-w6fCPXlCiKxuXx",
+        "name": "1794985333087.png"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        3
+      ]
+    }
+  },
+  {
+    "sku": "DM-006-01",
+    "modelId": "cushion-classic",
+    "slug": "cushion-classic",
+    "legacyIndex": 0,
+    "active": true,
+    "gender": "men",
+    "brand": null,
+    "hero": "1",
+    "group": null,
+    "source": [
+      {
+        "id": "1ZCCz74G8h8kRocXqwKGnrN3vBML9Pj8P",
+        "name": "1794557515557.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        5
+      ]
+    }
+  },
+  {
+    "sku": "DM-006-02",
+    "modelId": "cushion-classic",
+    "slug": "cushion-classic",
+    "legacyIndex": 1,
+    "active": true,
+    "gender": "men",
+    "brand": null,
+    "hero": "2",
+    "group": null,
+    "source": [
+      {
+        "id": "1zo7IdZ_FE62V0pg6UyFo9M7eoIlPqnri",
+        "name": "1794557924193.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        5
+      ]
+    }
+  },
+  {
+    "sku": "DM-006-03",
+    "modelId": "cushion-classic",
+    "slug": "cushion-classic",
+    "legacyIndex": 2,
+    "active": true,
+    "gender": "men",
+    "brand": null,
+    "hero": "3",
+    "group": null,
+    "source": [
+      {
+        "id": "1m3-YuSogTeLFIgnKiqeIA_qqMQButcII",
+        "name": "1794558259744.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        5
+      ]
+    }
+  },
+  {
+    "sku": "DM-006-04",
+    "modelId": "cushion-classic",
+    "slug": "cushion-classic",
+    "legacyIndex": 3,
+    "active": true,
+    "gender": "men",
+    "brand": null,
+    "hero": "4",
+    "group": null,
+    "source": [
+      {
+        "id": "1ksBMKfPv3uN4gfPDykmfyulAQTER87kx",
+        "name": "1794558694768.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        5
+      ]
+    }
+  },
+  {
+    "sku": "DM-006-05",
+    "modelId": "cushion-classic",
+    "slug": "cushion-classic",
+    "legacyIndex": 4,
+    "active": true,
+    "gender": "men",
+    "brand": null,
+    "hero": "5",
+    "group": null,
+    "source": [
+      {
+        "id": "1rjvX_P4bE8n8Jn1dnv7z_iFK-8TBE9Lf",
+        "name": "1794558989009.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        5
+      ]
+    }
+  },
+  {
+    "sku": "DM-006-06",
+    "modelId": "cushion-classic",
+    "slug": "cushion-classic",
+    "legacyIndex": 5,
+    "active": true,
+    "gender": "men",
+    "brand": null,
+    "hero": "6",
+    "group": null,
+    "source": [
+      {
+        "id": "1yshs5mwnV5kK8CnQdruJPazyn2qCu4a8",
+        "name": "1794559113021.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        5
+      ]
+    }
+  },
+  {
+    "sku": "DM-006-07",
+    "modelId": "cushion-classic",
+    "slug": "cushion-classic",
+    "legacyIndex": 6,
+    "active": true,
+    "gender": "men",
+    "brand": null,
+    "hero": "7",
+    "group": null,
+    "source": [
+      {
+        "id": "1Sup9OmRgonS-R4o3Nor8g-issmiE9o70",
+        "name": "1794559372397.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        5
+      ]
+    }
+  },
+  {
+    "sku": "DM-007-01",
+    "modelId": "sport-square",
+    "slug": "sport-square",
+    "legacyIndex": 0,
+    "active": true,
+    "gender": "men",
+    "brand": "diamond-milano",
+    "hero": "aplus-r08-v08",
+    "group": null,
+    "source": [
+      {
+        "id": "1o_nl-fc4RT9gncBb6vmRHSqasb84Y4JW",
+        "name": "IMG-20261115-WA0013.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        6
+      ]
+    }
+  },
+  {
+    "sku": "DM-007-02",
+    "modelId": "sport-square",
+    "slug": "sport-square",
+    "legacyIndex": 1,
+    "active": true,
+    "gender": "men",
+    "brand": "diamond-milano",
+    "hero": "aplus-r08-v07",
+    "group": null,
+    "source": [
+      {
+        "id": "1Wob_8NQ-WNtaJvkwoIN0zasX3kBHrGPS",
+        "name": "IMG-20261115-WA0014.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        6
+      ]
+    }
+  },
+  {
+    "sku": "DM-007-03",
+    "modelId": "sport-square",
+    "slug": "sport-square",
+    "legacyIndex": 2,
+    "active": true,
+    "gender": "men",
+    "brand": "diamond-milano",
+    "hero": "aplus-r08-v06",
+    "group": null,
+    "source": [
+      {
+        "id": "1VT_QgVXdPg_CYei-Vt0MM107UQywztZi",
+        "name": "IMG-20261115-WA0015.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        6
+      ]
+    }
+  },
+  {
+    "sku": "DM-007-04",
+    "modelId": "sport-square",
+    "slug": "sport-square",
+    "legacyIndex": 3,
+    "active": true,
+    "gender": "men",
+    "brand": "diamond-milano",
+    "hero": "aplus-r08-v04",
+    "group": null,
+    "source": [
+      {
+        "id": "1UKbfeVvOQXbI3FpUD_FgSugDMhmpC9Sf",
+        "name": "IMG-20261115-WA0016.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        6
+      ]
+    }
+  },
+  {
+    "sku": "DM-007-05",
+    "modelId": "sport-square",
+    "slug": "sport-square",
+    "legacyIndex": 4,
+    "active": true,
+    "gender": "men",
+    "brand": "diamond-milano",
+    "hero": "aplus-r08-v01",
+    "group": null,
+    "source": [
+      {
+        "id": "1hlZ0caNZr5Jy60-_ihlbRTv4dUjWEhGI",
+        "name": "IMG-20261115-WA0019.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        6
+      ]
+    }
+  },
+  {
+    "sku": "DM-007-06",
+    "modelId": "sport-square",
+    "slug": "sport-square",
+    "legacyIndex": 5,
+    "active": true,
+    "gender": "men",
+    "brand": "diamond-milano",
+    "hero": "aplus-r08-v02",
+    "group": null,
+    "source": [
+      {
+        "id": "1gN39UpGgB6IrvnLzRdnotbyF7qmSx8HY",
+        "name": "IMG-20261115-WA0020.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        6
+      ]
+    }
+  },
+  {
+    "sku": "DM-007-07",
+    "modelId": "sport-square",
+    "slug": "sport-square",
+    "legacyIndex": 6,
+    "active": true,
+    "gender": "men",
+    "brand": "diamond-milano",
+    "hero": "aplus-r08-v05",
+    "group": null,
+    "source": [
+      {
+        "id": "1GvyeI7c0rH0YX5Sa0nAe8GeqXMMfPvLz",
+        "name": "IMG-20261115-WA0021.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        6
+      ]
+    }
+  },
+  {
+    "sku": "DM-007-08",
+    "modelId": "sport-square",
+    "slug": "sport-square",
+    "legacyIndex": 7,
+    "active": true,
+    "gender": "men",
+    "brand": "diamond-milano",
+    "hero": "aplus-r08-v03",
+    "group": null,
+    "source": [
+      {
+        "id": "1cVfBbVPEM30_igOF5wk907St9zTWL2TD",
+        "name": "IMG-20261115-WA0022.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        6
+      ]
+    }
+  },
+  {
+    "sku": "DM-008-01",
+    "modelId": "tonneau-classic",
+    "slug": "tonneau-classic",
+    "legacyIndex": 0,
+    "active": true,
+    "gender": "women",
+    "brand": null,
+    "hero": "33",
+    "group": null,
+    "source": [
+      {
+        "id": "1KMQ4MHbEf4W3CvTAAfnNMAtPIs7AcTgU",
+        "name": "1795073781577.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        7
+      ]
+    }
+  },
+  {
+    "sku": "DM-008-02",
+    "modelId": "tonneau-classic",
+    "slug": "tonneau-classic",
+    "legacyIndex": 1,
+    "active": true,
+    "gender": "women",
+    "brand": null,
+    "hero": "34",
+    "group": null,
+    "source": [
+      {
+        "id": "1rhvKUJuIXI_pHuq9bUmY8eGHw7W9t5Dc",
+        "name": "1795074027040.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        7
+      ]
+    }
+  },
+  {
+    "sku": "DM-008-03",
+    "modelId": "tonneau-classic",
+    "slug": "tonneau-classic",
+    "legacyIndex": 2,
+    "active": true,
+    "gender": "women",
+    "brand": null,
+    "hero": "35",
+    "group": null,
+    "source": [
+      {
+        "id": "1KaOY4AiKEEY82RnMIrLTJthBnrz1MIVu",
+        "name": "1795074106359.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        7
+      ]
+    }
+  },
+  {
+    "sku": "DM-008-04",
+    "modelId": "tonneau-classic",
+    "slug": "tonneau-classic",
+    "legacyIndex": 3,
+    "active": true,
+    "gender": "women",
+    "brand": null,
+    "hero": "36",
+    "group": null,
+    "source": [
+      {
+        "id": "1Sw7QuMjXt_aatZUnbsY_ywXk6SUBwDCm",
+        "name": "1795074217829.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        7
+      ]
+    }
+  },
+  {
+    "sku": "DM-008-05",
+    "modelId": "tonneau-classic",
+    "slug": "tonneau-classic",
+    "legacyIndex": 4,
+    "active": true,
+    "gender": "women",
+    "brand": null,
+    "hero": "37",
+    "group": null,
+    "source": [
+      {
+        "id": "1tUcw7mUhTy6VdtHU1Ae63GU_BE2fwjlP",
+        "name": "1795074272399.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        7
+      ]
+    }
+  },
+  {
+    "sku": "DM-008-06",
+    "modelId": "tonneau-classic",
+    "slug": "tonneau-classic",
+    "legacyIndex": 5,
+    "active": true,
+    "gender": "women",
+    "brand": null,
+    "hero": "38",
+    "group": null,
+    "source": [
+      {
+        "id": "1k8iGZxmzFutMkhrygaJsgrAbWC8_sPRW",
+        "name": "1795074388689.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        7
+      ]
+    }
+  },
+  {
+    "sku": "DM-009-01",
+    "modelId": "tonneau-sport",
+    "slug": "tonneau-sport",
+    "legacyIndex": 0,
+    "active": true,
+    "gender": "women",
+    "brand": null,
+    "hero": "39",
+    "group": "Closed dial",
+    "source": [
+      {
+        "id": "1Vku7TOIGLv7XZfRZ6xoG1jHJVi5DPXkp",
+        "name": "1795505131919.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        8
+      ]
+    }
+  },
+  {
+    "sku": "DM-009-02",
+    "modelId": "tonneau-sport",
+    "slug": "tonneau-sport",
+    "legacyIndex": 1,
+    "active": true,
+    "gender": "men",
+    "brand": null,
+    "hero": "40",
+    "group": "Closed dial",
+    "source": [
+      {
+        "id": "1_huwiiHLTihzyVSRW-PostFNoAUDR0Jt",
+        "name": "1795505175439.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        10
+      ]
+    },
+    "alsoUnisex": true
+  },
+  {
+    "sku": "DM-009-03",
+    "modelId": "tonneau-sport",
+    "slug": "tonneau-sport",
+    "legacyIndex": 2,
+    "active": true,
+    "gender": "men",
+    "brand": null,
+    "hero": "41",
+    "group": "Closed dial",
+    "source": [
+      {
+        "id": "1Qz3JX8sRiTkQHobpdis8gl4qhB0E4WuT",
+        "name": "1795505224181.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        10
+      ]
+    },
+    "alsoUnisex": true
+  },
+  {
+    "sku": "DM-009-04",
+    "modelId": "tonneau-sport",
+    "slug": "tonneau-sport",
+    "legacyIndex": 3,
+    "active": true,
+    "gender": "women",
+    "brand": null,
+    "hero": "42",
+    "group": "Closed dial",
+    "source": [
+      {
+        "id": "14xPBVfFKGVWPrf_j6DTK954WdN6m_5Ak",
+        "name": "1795505266586.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        9
+      ]
+    }
+  },
+  {
+    "sku": "DM-009-05",
+    "modelId": "tonneau-sport",
+    "slug": "tonneau-sport",
+    "legacyIndex": 4,
+    "active": true,
+    "gender": "men",
+    "brand": null,
+    "hero": "43",
+    "group": "Open-work dial",
+    "source": [
+      {
+        "id": "1ru-ffSB-a6kq-DQgX0xq-xEv-xqRUFYs",
+        "name": "1795704995181.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        10
+      ]
+    },
+    "alsoUnisex": true
+  },
+  {
+    "sku": "DM-009-06",
+    "modelId": "tonneau-sport",
+    "slug": "tonneau-sport",
+    "legacyIndex": 5,
+    "active": true,
+    "gender": "men",
+    "brand": null,
+    "hero": "45",
+    "group": "Open-work dial",
+    "source": [
+      {
+        "id": "1VwfUYSxoRdlEEbjI_vL95v5DL-_BsaRO",
+        "name": "1795705163959.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        10
+      ]
+    },
+    "alsoUnisex": true
+  },
+  {
+    "sku": "DM-009-07",
+    "modelId": "tonneau-sport",
+    "slug": "tonneau-sport",
+    "legacyIndex": 6,
+    "active": true,
+    "gender": "men",
+    "brand": null,
+    "hero": "46",
+    "group": "Open-work dial",
+    "source": [
+      {
+        "id": "1D_yeK9cxeYeOmubaGl9HH_R1XyhOkXQ3",
+        "name": "1795716493300.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        10
+      ]
+    },
+    "alsoUnisex": true
+  },
+  {
+    "sku": "DM-009-08",
+    "modelId": "tonneau-sport",
+    "slug": "tonneau-sport",
+    "legacyIndex": 7,
+    "active": true,
+    "gender": "men",
+    "brand": null,
+    "hero": "47",
+    "group": "Open-work dial",
+    "source": [
+      {
+        "id": "1gXTdrZZyjL2vkQKl35lG2F_L78zQzsxP",
+        "name": "1795716589191.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        10
+      ]
+    },
+    "alsoUnisex": true
+  },
+  {
+    "sku": "DM-009-09",
+    "modelId": "tonneau-sport",
+    "slug": "tonneau-sport",
+    "legacyIndex": 8,
+    "active": true,
+    "gender": "men",
+    "brand": null,
+    "hero": "49",
+    "group": "Open-work dial",
+    "source": [
+      {
+        "id": "1oElKWLtiVlNg0XMTybUhyDhtoXv-ogMq",
+        "name": "1795716800273.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        10
+      ]
+    },
+    "alsoUnisex": true
+  },
+  {
+    "sku": "DM-009-10",
+    "modelId": "tonneau-sport",
+    "slug": "tonneau-sport",
+    "legacyIndex": 9,
+    "active": true,
+    "gender": "men",
+    "brand": null,
+    "hero": "159",
+    "group": "Open-work dial",
+    "source": [
+      {
+        "id": "1XnzJXo4C1yQz5MEiv_P6HvXWuKZ7432U",
+        "name": "IMG-20261207-WA0015.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        10
+      ]
+    },
+    "alsoUnisex": true
+  },
+  {
+    "sku": "DM-009-11",
+    "modelId": "tonneau-sport",
+    "slug": "tonneau-sport",
+    "legacyIndex": 10,
+    "active": true,
+    "gender": "men",
+    "brand": null,
+    "hero": "164",
+    "group": "Open-work dial",
+    "source": [
+      {
+        "id": "1ar7iB556Q7Zk2scefzmltjMwyf_NrES7",
+        "name": "IMG-20261207-WA0022.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        10
+      ]
+    },
+    "alsoUnisex": true
+  },
+  {
+    "sku": "DM-009-12",
+    "modelId": "tonneau-sport",
+    "slug": "tonneau-sport",
+    "legacyIndex": 11,
+    "active": true,
+    "gender": "men",
+    "brand": null,
+    "hero": "169",
+    "group": "Open-work dial",
+    "source": [
+      {
+        "id": "1eAG1BKBUvzKmZScdek-ihi9pIisKTxZu",
+        "name": "IMG-20261207-WA0029.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        10
+      ]
+    },
+    "alsoUnisex": true
+  },
+  {
+    "sku": "DM-009-13",
+    "modelId": "tonneau-sport",
+    "slug": "tonneau-sport",
+    "legacyIndex": 12,
+    "active": true,
+    "gender": "men",
+    "brand": null,
+    "hero": "183",
+    "group": "Open-work dial",
+    "source": [
+      {
+        "id": "1TBHFeI5pRQdFNnhSQdjApNPAlqQHsny6",
+        "name": "IMG-20261207-WA0046.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        10
+      ]
+    },
+    "alsoUnisex": true
+  },
+  {
+    "sku": "DM-009-14",
+    "modelId": "tonneau-sport",
+    "slug": "tonneau-sport",
+    "legacyIndex": 13,
+    "active": true,
+    "gender": "men",
+    "brand": null,
+    "hero": "184",
+    "group": "Open-work dial",
+    "source": [
+      {
+        "id": "1wX8Vg7fJiljRsLWTu362e4YpmjJD1QNA",
+        "name": "IMG-20261207-WA0048.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        10
+      ]
+    },
+    "alsoUnisex": true
+  },
+  {
+    "sku": "DM-009-15",
+    "modelId": "tonneau-sport",
+    "slug": "tonneau-sport",
+    "legacyIndex": 14,
+    "active": true,
+    "gender": "men",
+    "brand": null,
+    "hero": "200",
+    "group": "Open-work dial",
+    "source": [
+      {
+        "id": "1aphQXUN4eKQF3vYZ77PFQtleWNgGnBJf",
+        "name": "IMG-20261207-WA0064.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        10
+      ]
+    },
+    "alsoUnisex": true
+  },
+  {
+    "sku": "DM-009-16",
+    "modelId": "tonneau-sport",
+    "slug": "tonneau-sport",
+    "legacyIndex": 15,
+    "active": true,
+    "gender": "men",
+    "brand": "diamond-milano",
+    "hero": "201",
+    "group": "Closed dial",
+    "source": [
+      {
+        "id": "1oN1eY_0L_F3LvJUJhQvVOpno16eBLyfs",
+        "name": "IMG-20261207-WA0065.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        10
+      ]
+    },
+    "alsoUnisex": true
+  },
+  {
+    "sku": "DM-009-05-B",
+    "modelId": "tonneau-sport",
+    "slug": "tonneau-sport",
+    "legacyIndex": 16,
+    "active": true,
+    "gender": "men",
+    "brand": null,
+    "hero": "44",
+    "group": "Open-work dial",
+    "source": [
+      {
+        "id": "1Dzbv5zLngrtOAhYcgxHcY5N-mbZhlVzq",
+        "name": "1795705082905.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        10
+      ]
+    },
+    "alsoUnisex": true
+  },
+  {
+    "sku": "DM-009-07-B",
+    "modelId": "tonneau-sport",
+    "slug": "tonneau-sport",
+    "legacyIndex": 17,
+    "active": true,
+    "gender": "men",
+    "brand": null,
+    "hero": "48",
+    "group": "Open-work dial",
+    "source": [
+      {
+        "id": "1IXX3cr3lNfLC8uIF2TUpiBdLKh3GYNpV",
+        "name": "1795716759622.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        10
+      ]
+    },
+    "alsoUnisex": true
+  },
+  {
+    "sku": "DM-009-12-B",
+    "modelId": "tonneau-sport",
+    "slug": "tonneau-sport",
+    "legacyIndex": 18,
+    "active": true,
+    "gender": "men",
+    "brand": null,
+    "hero": "174",
+    "group": "Open-work dial",
+    "source": [
+      {
+        "id": "1AarjTgPwseoB3QuR_3yAoCEiLIDZ2zM-",
+        "name": "IMG-20261207-WA0037.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        10
+      ]
+    },
+    "alsoUnisex": true
+  },
+  {
+    "sku": "DM-010-01",
+    "modelId": "cushion-signature",
+    "slug": "cushion-signature",
+    "legacyIndex": 0,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "aplus-r12-v11",
+    "group": null,
+    "source": [
+      {
+        "id": "1gBaNXew5v6-effWJFbZvQ3CrQZem_Og6",
+        "name": "IMG-20261123-WA0031(1).jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        11
+      ]
+    }
+  },
+  {
+    "sku": "DM-010-02",
+    "modelId": "cushion-signature",
+    "slug": "cushion-signature",
+    "legacyIndex": 1,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "aplus-r12-v09",
+    "group": null,
+    "source": [
+      {
+        "id": "18Xod3JV7COPzMFsrx5aQYQY-5FC1pOss",
+        "name": "IMG-20261123-WA0033(1).jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        11
+      ]
+    }
+  },
+  {
+    "sku": "DM-010-03",
+    "modelId": "cushion-signature",
+    "slug": "cushion-signature",
+    "legacyIndex": 2,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "aplus-r12-v10",
+    "group": null,
+    "source": [
+      {
+        "id": "1l9Yx6nwSM1sWNDUmJKAmXW8kw9witLNg",
+        "name": "IMG-20261207-WA0023.jpg"
+      },
+      {
+        "id": "1HSAZ-m6zP0nred45ZXxrH7XudTH3DGkn",
+        "name": "IMG-20261123-WA0034.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        11
+      ]
+    }
+  },
+  {
+    "sku": "DM-010-04",
+    "modelId": "cushion-signature",
+    "slug": "cushion-signature",
+    "legacyIndex": 3,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "aplus-r12-v08",
+    "group": null,
+    "source": [
+      {
+        "id": "1_HywxGjlm8yEnorExvapkZZKbEvMSgu2",
+        "name": "IMG-20261123-WA0037.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        11
+      ]
+    }
+  },
+  {
+    "sku": "DM-010-05",
+    "modelId": "cushion-signature",
+    "slug": "cushion-signature",
+    "legacyIndex": 4,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "aplus-r12-v07",
+    "group": null,
+    "source": [
+      {
+        "id": "1oRZ-MHl4LhBwVKE0Pcf7fOv5Fbm9pe5c",
+        "name": "IMG-20261123-WA0038.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        11
+      ]
+    }
+  },
+  {
+    "sku": "DM-010-06",
+    "modelId": "cushion-signature",
+    "slug": "cushion-signature",
+    "legacyIndex": 5,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "aplus-r12-v06",
+    "group": null,
+    "source": [
+      {
+        "id": "12FXSe-XKACuH43fBCT-dz8MAYRJpS0b-",
+        "name": "IMG-20261207-WA0041.jpg"
+      },
+      {
+        "id": "1Vr6GhfD6qeiWduYtM8WpUnPpQQeqCvvK",
+        "name": "IMG-20261123-WA0032(1).jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        11
+      ]
+    }
+  },
+  {
+    "sku": "DM-010-07",
+    "modelId": "cushion-signature",
+    "slug": "cushion-signature",
+    "legacyIndex": 6,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "aplus-r12-v05",
+    "group": null,
+    "source": [
+      {
+        "id": "1BjCx9OXss4CmXQ50NdvFNl-a-p1I_S7H",
+        "name": "IMG-20261123-WA0035(1).jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        11
+      ]
+    }
+  },
+  {
+    "sku": "DM-010-08",
+    "modelId": "cushion-signature",
+    "slug": "cushion-signature",
+    "legacyIndex": 7,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "aplus-r12-v04",
+    "group": null,
+    "source": [
+      {
+        "id": "13uqnsQ5swlQAlzjZpONyuDea_5nfsx1J",
+        "name": "IMG-20261123-WA0036(1).jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        11
+      ]
+    }
+  },
+  {
+    "sku": "DM-010-09",
+    "modelId": "cushion-signature",
+    "slug": "cushion-signature",
+    "legacyIndex": 8,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "aplus-r12-v03",
+    "group": null,
+    "source": [
+      {
+        "id": "1JzGuaw23eGvVEwcRShYqMvmYWRtBdubk",
+        "name": "IMG-20261207-WA0043.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        11
+      ]
+    }
+  },
+  {
+    "sku": "DM-010-10",
+    "modelId": "cushion-signature",
+    "slug": "cushion-signature",
+    "legacyIndex": 9,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "186",
+    "group": null,
+    "source": [
+      {
+        "id": "1TvOUpE5d8Wla9ojrpjYQdP7j1bx0mhht",
+        "name": "IMG-20261207-WA0050.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        11
+      ]
+    }
+  },
+  {
+    "sku": "DM-010-11",
+    "modelId": "cushion-signature",
+    "slug": "cushion-signature",
+    "legacyIndex": 10,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "aplus-r12-v01",
+    "group": null,
+    "source": [
+      {
+        "id": "1D9AdZtZRS6fyMtsP2HEp3t_Zlz4BB9wP",
+        "name": "IMG-20261207-WA0062.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        11
+      ]
+    }
+  },
+  {
+    "sku": "DM-011-01",
+    "modelId": "petite-round",
+    "slug": "petite-round",
+    "legacyIndex": 0,
+    "active": true,
+    "gender": "women",
+    "brand": null,
+    "hero": "55",
+    "group": null,
+    "source": [
+      {
+        "id": "1PYIbUlwkx_f9mUimJAipOpyadHzfpBsR",
+        "name": "1795942088487.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        12
+      ]
+    }
+  },
+  {
+    "sku": "DM-011-02",
+    "modelId": "petite-round",
+    "slug": "petite-round",
+    "legacyIndex": 1,
+    "active": true,
+    "gender": "women",
+    "brand": null,
+    "hero": "56",
+    "group": null,
+    "source": [
+      {
+        "id": "17O_DakIofvlX7eW6knzWiTIr-ckz3sQ6",
+        "name": "1795942137648.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        12
+      ]
+    }
+  },
+  {
+    "sku": "DM-012-01",
+    "modelId": "square-elegance",
+    "slug": "square-elegance",
+    "legacyIndex": 0,
+    "active": true,
+    "gender": "men",
+    "brand": null,
+    "hero": "57",
+    "group": null,
+    "source": [
+      {
+        "id": "1he4CpI_3QkytxABHvRcd8lSfpb9YqzJJ",
+        "name": "1795967073791.jpg"
+      },
+      {
+        "id": "1ejxRg1v5QlZEa3aIiADYjbEM_PyVXgJj",
+        "name": "1795965939072.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        13
+      ]
+    }
+  },
+  {
+    "sku": "DM-012-02",
+    "modelId": "square-elegance",
+    "slug": "square-elegance",
+    "legacyIndex": 1,
+    "active": true,
+    "gender": "men",
+    "brand": null,
+    "hero": "58",
+    "group": null,
+    "source": [
+      {
+        "id": "1P5uy8thgnqvgqzwsrIBeDhZfZv95tq4t",
+        "name": "1795966014573.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        13
+      ]
+    }
+  },
+  {
+    "sku": "DM-012-03",
+    "modelId": "square-elegance",
+    "slug": "square-elegance",
+    "legacyIndex": 2,
+    "active": true,
+    "gender": "men",
+    "brand": "diamond-milano",
+    "hero": "aplus-r14-v08",
+    "group": null,
+    "source": [
+      {
+        "id": "1buWrLaW4iy4xo1zGcFCqxABgnLED7hAA",
+        "name": "IMG-20261207-WA0045.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        13
+      ]
+    }
+  },
+  {
+    "sku": "DM-012-04",
+    "modelId": "square-elegance",
+    "slug": "square-elegance",
+    "legacyIndex": 3,
+    "active": true,
+    "gender": "men",
+    "brand": null,
+    "hero": "60",
+    "group": null,
+    "source": [
+      {
+        "id": "12QWcfiQjvcA92eYKom6YnQVXY027lBLB",
+        "name": "1795967231810.jpg"
+      },
+      {
+        "id": "1iP-XGIBwQL9rS958HOcydQoQAAtY0NDQ",
+        "name": "1795966233871.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        13
+      ]
+    }
+  },
+  {
+    "sku": "DM-012-05",
+    "modelId": "square-elegance",
+    "slug": "square-elegance",
+    "legacyIndex": 4,
+    "active": true,
+    "gender": "men",
+    "brand": "diamond-milano",
+    "hero": "aplus-r14-v04b",
+    "group": null,
+    "source": [
+      {
+        "id": "15FxwtbcyUbER7C0jeTZ50a-wWIrArTFX",
+        "name": "IMG-20261207-WA0027.jpg"
+      },
+      {
+        "id": "16yE0oFy74yDnzXazKebTYEAu2Q2AzxUj",
+        "name": "IMG-20261207-WA0010.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        13
+      ]
+    }
+  },
+  {
+    "sku": "DM-012-06",
+    "modelId": "square-elegance",
+    "slug": "square-elegance",
+    "legacyIndex": 5,
+    "active": true,
+    "gender": "men",
+    "brand": "diamond-milano",
+    "hero": "aplus-r14-v03b",
+    "group": null,
+    "source": [
+      {
+        "id": "14KgmspieQbW16WXwZRVAOUeADoLbjoEL",
+        "name": "IMG-20261207-WA0034.jpg"
+      },
+      {
+        "id": "1HkxHo-9AFp06WxjfF1YIEuw7wJHD13z-",
+        "name": "IMG-20261207-WA0028.jpg"
+      },
+      {
+        "id": "1td1NQbpu4qtNcew5ojK1Dt5eJoPDYZsE",
+        "name": "IMG-20261207-WA0018.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        13
+      ]
+    }
+  },
+  {
+    "sku": "DM-012-07",
+    "modelId": "square-elegance",
+    "slug": "square-elegance",
+    "legacyIndex": 6,
+    "active": true,
+    "gender": "men",
+    "brand": "diamond-milano",
+    "hero": "aplus-r14-v02",
+    "group": null,
+    "source": [
+      {
+        "id": "1ro5TWQ-C5htpNGTUpliTKkaUFCBj6VE2",
+        "name": "IMG-20261207-WA0049.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        13
+      ]
+    }
+  },
+  {
+    "sku": "DM-012-08",
+    "modelId": "square-elegance",
+    "slug": "square-elegance",
+    "legacyIndex": 7,
+    "active": true,
+    "gender": "men",
+    "brand": "diamond-milano",
+    "hero": "aplus-r14-v01",
+    "group": null,
+    "source": [
+      {
+        "id": "1deV1u3i_HmJxauvgzLI7uc9qt733WDWT",
+        "name": "IMG-20261207-WA0067.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        13
+      ]
+    }
+  },
+  {
+    "sku": "DM-013-01",
+    "modelId": "serpentine-round",
+    "slug": "serpentine-round",
+    "legacyIndex": 0,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "90",
+    "group": null,
+    "source": [
+      {
+        "id": "1Hey-ZOpJfE29tWgX_Nwry7PAgxyO1wDJ",
+        "name": "IMG-20261105-WA0046.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        14
+      ]
+    }
+  },
+  {
+    "sku": "DM-013-02",
+    "modelId": "serpentine-round",
+    "slug": "serpentine-round",
+    "legacyIndex": 1,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "91",
+    "group": null,
+    "source": [
+      {
+        "id": "1EbCsUbghpw9jXs3X7088slHN7JRK7J2h",
+        "name": "IMG-20261105-WA0047.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        14
+      ]
+    }
+  },
+  {
+    "sku": "DM-013-03",
+    "modelId": "serpentine-round",
+    "slug": "serpentine-round",
+    "legacyIndex": 2,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "92",
+    "group": null,
+    "source": [
+      {
+        "id": "1oqvLDdcErvqj7ZZFklbEmDSA5EySuzmk",
+        "name": "IMG-20261105-WA0048.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        14
+      ]
+    }
+  },
+  {
+    "sku": "DM-013-04",
+    "modelId": "serpentine-round",
+    "slug": "serpentine-round",
+    "legacyIndex": 3,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "188",
+    "group": null,
+    "source": [
+      {
+        "id": "1HN62GqLAMv3Pt9JjFhwsb-qB95CNaQPE",
+        "name": "IMG-20261207-WA0052.jpg"
+      },
+      {
+        "id": "14a7bxUfto01eSyWyGDnCAokqJ2Zad0iz",
+        "name": "IMG-20261105-WA0049.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        14
+      ]
+    }
+  },
+  {
+    "sku": "DM-013-05",
+    "modelId": "serpentine-round",
+    "slug": "serpentine-round",
+    "legacyIndex": 4,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "94",
+    "group": null,
+    "source": [
+      {
+        "id": "1LLI-s1oWfErZQJ7Yn_gb8x_-vYOalQg8",
+        "name": "IMG-20261105-WA0050.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        14
+      ]
+    }
+  },
+  {
+    "sku": "DM-013-06",
+    "modelId": "serpentine-round",
+    "slug": "serpentine-round",
+    "legacyIndex": 5,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "95",
+    "group": null,
+    "source": [
+      {
+        "id": "10HVpl-eHSp-nNzXPQfHNnScu_4F9vANY",
+        "name": "IMG-20261105-WA0051.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        14
+      ]
+    }
+  },
+  {
+    "sku": "DM-013-07",
+    "modelId": "serpentine-round",
+    "slug": "serpentine-round",
+    "legacyIndex": 6,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "96",
+    "group": null,
+    "source": [
+      {
+        "id": "1kvgDDkNdSMTvtRLpPhKfFkYLHGXpNYYw",
+        "name": "IMG-20261105-WA0052.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        14
+      ]
+    }
+  },
+  {
+    "sku": "DM-013-01-B",
+    "modelId": "serpentine-round",
+    "slug": "serpentine-round",
+    "legacyIndex": 7,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "163",
+    "group": null,
+    "source": [
+      {
+        "id": "1I6MN7PTxJHL65019B0aVJhfYeycFdFON",
+        "name": "IMG-20261207-WA0019.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        14
+      ]
+    }
+  },
+  {
+    "sku": "DM-013-02-B",
+    "modelId": "serpentine-round",
+    "slug": "serpentine-round",
+    "legacyIndex": 8,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "97",
+    "group": null,
+    "source": [
+      {
+        "id": "1UZqQnVsgIB-m_4APQip0u78gaUTVuDfo",
+        "name": "IMG-20261105-WA0053.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        14
+      ]
+    }
+  },
+  {
+    "sku": "DM-013-03-B",
+    "modelId": "serpentine-round",
+    "slug": "serpentine-round",
+    "legacyIndex": 9,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "197",
+    "group": null,
+    "source": [
+      {
+        "id": "1mGFMk2okRYYEX77R4uaUvgLGiCOgMlLy",
+        "name": "IMG-20261207-WA0061.jpg"
+      },
+      {
+        "id": "1II_b-aa3UpgzS88x2FBUnRFi7Z9oTT2A",
+        "name": "IMG-20261105-WA0054.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        14
+      ]
+    }
+  },
+  {
+    "sku": "DM-013-04-B",
+    "modelId": "serpentine-round",
+    "slug": "serpentine-round",
+    "legacyIndex": 10,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "195",
+    "group": null,
+    "source": [
+      {
+        "id": "11TWEFRK3eUsKRTETwzCeGvw1I2-bvXR0",
+        "name": "IMG-20261207-WA0059.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        14
+      ]
+    }
+  },
+  {
+    "sku": "DM-014-01",
+    "modelId": "teardrop-cuff",
+    "slug": "teardrop-cuff",
+    "legacyIndex": 0,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "99",
+    "group": null,
+    "source": [
+      {
+        "id": "1nnwzOTeKs5votyBgS0nuN0MwsBQA-1zw",
+        "name": "IMG-20261108-WA0071.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        15
+      ]
+    }
+  },
+  {
+    "sku": "DM-014-02",
+    "modelId": "teardrop-cuff",
+    "slug": "teardrop-cuff",
+    "legacyIndex": 1,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "100",
+    "group": null,
+    "source": [
+      {
+        "id": "1alFg6KBgwDvchNTgAtY1iWuwnFPMvuMx",
+        "name": "IMG-20261108-WA0072.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        15
+      ]
+    }
+  },
+  {
+    "sku": "DM-014-03",
+    "modelId": "teardrop-cuff",
+    "slug": "teardrop-cuff",
+    "legacyIndex": 2,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "101",
+    "group": null,
+    "source": [
+      {
+        "id": "1w69xIJ19YBa_ZHKgN6Y_5b_9B7b5lrcn",
+        "name": "IMG-20261108-WA0073.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        15
+      ]
+    }
+  },
+  {
+    "sku": "DM-014-04",
+    "modelId": "teardrop-cuff",
+    "slug": "teardrop-cuff",
+    "legacyIndex": 3,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "102",
+    "group": null,
+    "source": [
+      {
+        "id": "1AIA4O9knVq8FQnodfBAVxbivHmmbA8JZ",
+        "name": "IMG-20261108-WA0074.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        15
+      ]
+    }
+  },
+  {
+    "sku": "DM-014-05",
+    "modelId": "teardrop-cuff",
+    "slug": "teardrop-cuff",
+    "legacyIndex": 4,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "103",
+    "group": null,
+    "source": [
+      {
+        "id": "1wmF7Wdo-xBdE61ga9YmXhuYnkeElfv-B",
+        "name": "IMG-20261108-WA0075.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        15
+      ]
+    }
+  },
+  {
+    "sku": "DM-015-01",
+    "modelId": "petite-roman",
+    "slug": "petite-roman",
+    "legacyIndex": 0,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "aplus-r17-v08",
+    "group": null,
+    "source": [
+      {
+        "id": "1alKMaMP4012VvAdKBsc7FYCz3LSYTQyH",
+        "name": "IMG-20261109-WA0038.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        16
+      ]
+    }
+  },
+  {
+    "sku": "DM-015-02",
+    "modelId": "petite-roman",
+    "slug": "petite-roman",
+    "legacyIndex": 1,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "aplus-r17-v07",
+    "group": null,
+    "source": [
+      {
+        "id": "1BmU_lBmPDIB-mb-5x_dej7Xdt0OPHJ6I",
+        "name": "IMG-20261109-WA0039.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        16
+      ]
+    }
+  },
+  {
+    "sku": "DM-015-03",
+    "modelId": "petite-roman",
+    "slug": "petite-roman",
+    "legacyIndex": 2,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "aplus-r17-v06",
+    "group": null,
+    "source": [
+      {
+        "id": "1kizee3hFBDribTC5uAJEH8ugndb1Kbpe",
+        "name": "IMG-20261109-WA0041.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        16
+      ]
+    }
+  },
+  {
+    "sku": "DM-015-04",
+    "modelId": "petite-roman",
+    "slug": "petite-roman",
+    "legacyIndex": 3,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "aplus-r17-v05",
+    "group": null,
+    "source": [
+      {
+        "id": "1uWAOaDo_kFYMkhWdvo3d59PvIH3Ipy2Z",
+        "name": "IMG-20261109-WA0042.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        16
+      ]
+    }
+  },
+  {
+    "sku": "DM-015-05",
+    "modelId": "petite-roman",
+    "slug": "petite-roman",
+    "legacyIndex": 4,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "aplus-r17-v04",
+    "group": null,
+    "source": [
+      {
+        "id": "1WsYsDPPuNrhlvxRAIdFsfADkX_8roliO",
+        "name": "IMG-20261109-WA0043.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        16
+      ]
+    }
+  },
+  {
+    "sku": "DM-015-06",
+    "modelId": "petite-roman",
+    "slug": "petite-roman",
+    "legacyIndex": 5,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "aplus-r17-v03",
+    "group": null,
+    "source": [
+      {
+        "id": "1t5azu4ooXNAhg2iqVnsYPgYpk7D6oX_Z",
+        "name": "IMG-20261109-WA0044.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        16
+      ]
+    }
+  },
+  {
+    "sku": "DM-015-07",
+    "modelId": "petite-roman",
+    "slug": "petite-roman",
+    "legacyIndex": 6,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "aplus-r17-v02",
+    "group": null,
+    "source": [
+      {
+        "id": "14vffV2zeY1EdPr-OpKscfgZV1fgG39qB",
+        "name": "IMG-20261109-WA0045.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        16
+      ]
+    }
+  },
+  {
+    "sku": "DM-015-08",
+    "modelId": "petite-roman",
+    "slug": "petite-roman",
+    "legacyIndex": 7,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "aplus-r17-v01",
+    "group": null,
+    "source": [
+      {
+        "id": "1cPItFdtZZANMpwOEKbVMlCYjYzOZVZ6h",
+        "name": "IMG-20261109-WA0046.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        16
+      ]
+    }
+  },
+  {
+    "sku": "DM-016-01",
+    "modelId": "round-classic",
+    "slug": "round-classic",
+    "legacyIndex": 0,
+    "active": true,
+    "gender": "men",
+    "brand": "diamond-milano",
+    "hero": "aplus-r18-v02",
+    "group": null,
+    "source": [
+      {
+        "id": "1NL9VLulKR5-9M1p7v5Oa5GWNMmzqHWn8",
+        "name": "IMG-20261115-WA0031.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner comments on the three unmarked model groups",
+      "comments": [
+        1
+      ],
+      "statement": "Alto: all six colours are Men."
+    }
+  },
+  {
+    "sku": "DM-016-02",
+    "modelId": "round-classic",
+    "slug": "round-classic",
+    "legacyIndex": 1,
+    "active": true,
+    "gender": "men",
+    "brand": "diamond-milano",
+    "hero": "aplus-r18-v06",
+    "group": null,
+    "source": [
+      {
+        "id": "1X7cA9Ofk429i6OFRLzZ8dfIG5x-Vo_w8",
+        "name": "IMG-20261115-WA0035.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner comments on the three unmarked model groups",
+      "comments": [
+        1
+      ],
+      "statement": "Alto: all six colours are Men."
+    }
+  },
+  {
+    "sku": "DM-016-03",
+    "modelId": "round-classic",
+    "slug": "round-classic",
+    "legacyIndex": 2,
+    "active": true,
+    "gender": "men",
+    "brand": "diamond-milano",
+    "hero": "aplus-r18-v05",
+    "group": null,
+    "source": [
+      {
+        "id": "1TN6oWAkJDa6j4dqRmjdm52fvBwu7omwk",
+        "name": "IMG-20261115-WA0036.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner comments on the three unmarked model groups",
+      "comments": [
+        1
+      ],
+      "statement": "Alto: all six colours are Men."
+    }
+  },
+  {
+    "sku": "DM-016-04",
+    "modelId": "round-classic",
+    "slug": "round-classic",
+    "legacyIndex": 3,
+    "active": true,
+    "gender": "men",
+    "brand": "diamond-milano",
+    "hero": "aplus-r18-v04",
+    "group": null,
+    "source": [
+      {
+        "id": "1tJRIDaY_qkPzcJAebtGprp9cXL3i3qci",
+        "name": "IMG-20261115-WA0037.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner comments on the three unmarked model groups",
+      "comments": [
+        1
+      ],
+      "statement": "Alto: all six colours are Men."
+    }
+  },
+  {
+    "sku": "DM-016-05",
+    "modelId": "round-classic",
+    "slug": "round-classic",
+    "legacyIndex": 4,
+    "active": true,
+    "gender": "men",
+    "brand": "diamond-milano",
+    "hero": "aplus-r18-v03",
+    "group": null,
+    "source": [
+      {
+        "id": "1Szp5xFiJTgcer0GfBkChd7kIrHOf274L",
+        "name": "IMG-20261115-WA0038.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner comments on the three unmarked model groups",
+      "comments": [
+        1
+      ],
+      "statement": "Alto: all six colours are Men."
+    }
+  },
+  {
+    "sku": "DM-016-06",
+    "modelId": "round-classic",
+    "slug": "round-classic",
+    "legacyIndex": 5,
+    "active": true,
+    "gender": "men",
+    "brand": "diamond-milano",
+    "hero": "aplus-r18-v01",
+    "group": null,
+    "source": [
+      {
+        "id": "1FokoOpgRlIxEauvX70B66dzt1unb6Vp3",
+        "name": "IMG-20261115-WA0039.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner comments on the three unmarked model groups",
+      "comments": [
+        1
+      ],
+      "statement": "Alto: all six colours are Men."
+    }
+  },
+  {
+    "sku": "DM-017-01",
+    "modelId": "oval-classic",
+    "slug": "oval-classic",
+    "legacyIndex": 0,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "aplus-r19-v03",
+    "group": null,
+    "source": [
+      {
+        "id": "1H-nMPXCplF18tRmNNM1DdI2q4Gz2Enw9",
+        "name": "IMG-20261119-WA0009.jpg"
+      },
+      {
+        "id": "1f1lKfz7GdzVZE5RQie7KFM51BC_ilzvg",
+        "name": "IMG-20261119-WA0007.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner chat confirmation after the unmarked-model review",
+      "comments": [],
+      "statement": "Ovale: all colours are Women."
+    }
+  },
+  {
+    "sku": "DM-017-02",
+    "modelId": "oval-classic",
+    "slug": "oval-classic",
+    "legacyIndex": 1,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "aplus-r19-v04",
+    "group": null,
+    "source": [
+      {
+        "id": "1PILwxMoM2Wi5bohiCRex2uQReJoiNqaB",
+        "name": "IMG-20261119-WA0010.jpg"
+      },
+      {
+        "id": "1lqKIIjyL2RTWR9t602LVAi_WMtolTq8h",
+        "name": "IMG-20261119-WA0008.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner chat confirmation after the unmarked-model review",
+      "comments": [],
+      "statement": "Ovale: all colours are Women."
+    }
+  },
+  {
+    "sku": "DM-017-03",
+    "modelId": "oval-classic",
+    "slug": "oval-classic",
+    "legacyIndex": 2,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "133",
+    "group": null,
+    "source": [
+      {
+        "id": "1hJvS_M4Jabyxsb2QuOoBhy5jwxuTEidq",
+        "name": "IMG-20261119-WA0013.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner chat confirmation after the unmarked-model review",
+      "comments": [],
+      "statement": "Ovale: all colours are Women."
+    }
+  },
+  {
+    "sku": "DM-017-04",
+    "modelId": "oval-classic",
+    "slug": "oval-classic",
+    "legacyIndex": 3,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "aplus-r19-v01",
+    "group": null,
+    "source": [
+      {
+        "id": "1hIcf6-poEi-JJdIlcLEKw_PhrHJJbA9b",
+        "name": "IMG-20261119-WA0017.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner chat confirmation after the unmarked-model review",
+      "comments": [],
+      "statement": "Ovale: all colours are Women."
+    }
+  },
+  {
+    "sku": "DM-018-01",
+    "modelId": "sport-round",
+    "slug": "sport-round",
+    "legacyIndex": 0,
+    "active": true,
+    "gender": "men",
+    "brand": null,
+    "hero": "144",
+    "group": null,
+    "source": [
+      {
+        "id": "1gWEJy6lViJCaspZHa_RIS56yasovqH1a",
+        "name": "1795591820947.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner comments on the three unmarked model groups",
+      "comments": [
+        2
+      ],
+      "statement": "Vela: all three colours are Men."
+    }
+  },
+  {
+    "sku": "DM-018-02",
+    "modelId": "sport-round",
+    "slug": "sport-round",
+    "legacyIndex": 1,
+    "active": true,
+    "gender": "men",
+    "brand": null,
+    "hero": "145",
+    "group": null,
+    "source": [
+      {
+        "id": "1x6ikHhQk4d5KaECKdkq7ZvvIvlw8nupT",
+        "name": "1795592405920.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner comments on the three unmarked model groups",
+      "comments": [
+        2
+      ],
+      "statement": "Vela: all three colours are Men."
+    }
+  },
+  {
+    "sku": "DM-018-03",
+    "modelId": "sport-round",
+    "slug": "sport-round",
+    "legacyIndex": 2,
+    "active": true,
+    "gender": "men",
+    "brand": null,
+    "hero": "146",
+    "group": null,
+    "source": [
+      {
+        "id": "1Q0d48GzO8mJ1CiHnWhutExdRsEgC8HM7",
+        "name": "1795592695271.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner comments on the three unmarked model groups",
+      "comments": [
+        2
+      ],
+      "statement": "Vela: all three colours are Men."
+    }
+  },
+  {
+    "sku": "DM-019-01",
+    "modelId": "serpentine-tonneau",
+    "slug": "serpentine-tonneau",
+    "legacyIndex": 0,
+    "active": true,
+    "gender": "women",
+    "brand": null,
+    "hero": "147",
+    "group": null,
+    "source": [
+      {
+        "id": "19pvJ6lxxEKcOkwx_GgqmoOHIsz4NzZrS",
+        "name": "1796538577916.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        17
+      ]
+    }
+  },
+  {
+    "sku": "DM-019-02",
+    "modelId": "serpentine-tonneau",
+    "slug": "serpentine-tonneau",
+    "legacyIndex": 1,
+    "active": true,
+    "gender": "women",
+    "brand": null,
+    "hero": "148",
+    "group": null,
+    "source": [
+      {
+        "id": "1lDA6XADqHwH8si6osW0Wrw5HssDA4WZT",
+        "name": "1796538621051.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        17
+      ]
+    }
+  },
+  {
+    "sku": "DM-019-03",
+    "modelId": "serpentine-tonneau",
+    "slug": "serpentine-tonneau",
+    "legacyIndex": 2,
+    "active": true,
+    "gender": "women",
+    "brand": null,
+    "hero": "149",
+    "group": null,
+    "source": [
+      {
+        "id": "1bQ_Hpgkd3Php6p08KNefSRNIPrzZV-Td",
+        "name": "1796538671852.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        17
+      ]
+    }
+  },
+  {
+    "sku": "DM-020-01",
+    "modelId": "jewel-round",
+    "slug": "jewel-round",
+    "legacyIndex": 0,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "150",
+    "group": null,
+    "source": [
+      {
+        "id": "1ZPrzSj7nSNxm8x2_cw8_8CGdYsJZfnkQ",
+        "name": "IMG-20250913-WA0025.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        18
+      ]
+    }
+  },
+  {
+    "sku": "DM-020-02",
+    "modelId": "jewel-round",
+    "slug": "jewel-round",
+    "legacyIndex": 1,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "151",
+    "group": null,
+    "source": [
+      {
+        "id": "1s3MES1okyMLcXGofuueWZDXLH62Qrvpk",
+        "name": "IMG-20250913-WA0028.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        18
+      ]
+    }
+  },
+  {
+    "sku": "DM-020-03",
+    "modelId": "jewel-round",
+    "slug": "jewel-round",
+    "legacyIndex": 2,
+    "active": true,
+    "gender": "women",
+    "brand": null,
+    "hero": "202",
+    "group": null,
+    "source": [
+      {
+        "id": "152QD9X3UTrXxpyMCZH0Tnyfxnwo8ikle",
+        "name": "IMG-20261207-WA0066.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        18
+      ]
+    }
+  },
+  {
+    "sku": "DM-020-04",
+    "modelId": "jewel-round",
+    "slug": "jewel-round",
+    "legacyIndex": 3,
+    "active": true,
+    "gender": "women",
+    "brand": null,
+    "hero": "207",
+    "group": null,
+    "source": [
+      {
+        "id": "1gMKk7RzyCl3XXKXJZ3MkI9x9PWRO2nsW",
+        "name": "IMG-20261207-WA0071.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        18
+      ]
+    }
+  },
+  {
+    "sku": "DM-021-01",
+    "modelId": "jewel-square",
+    "slug": "jewel-square",
+    "legacyIndex": 0,
+    "active": true,
+    "gender": "women",
+    "brand": null,
+    "hero": "152",
+    "group": null,
+    "source": [
+      {
+        "id": "16p9d6-Fm1ocbeQa-eH1BjXGXuux3ReC9",
+        "name": "IMG-20261128-WA0001.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        19
+      ]
+    }
+  },
+  {
+    "sku": "DM-021-02",
+    "modelId": "jewel-square",
+    "slug": "jewel-square",
+    "legacyIndex": 1,
+    "active": true,
+    "gender": "women",
+    "brand": null,
+    "hero": "153",
+    "group": null,
+    "source": [
+      {
+        "id": "1HoezQPfkel9aLh0nMMPms_6qCy6bcInT",
+        "name": "IMG-20261128-WA0002.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        19
+      ]
+    }
+  },
+  {
+    "sku": "DM-021-03",
+    "modelId": "jewel-square",
+    "slug": "jewel-square",
+    "legacyIndex": 2,
+    "active": true,
+    "gender": "women",
+    "brand": null,
+    "hero": "154",
+    "group": null,
+    "source": [
+      {
+        "id": "1OuVlzfEPzwIpAfNFqu2_XhGCtc01W99_",
+        "name": "IMG-20261128-WA0003.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        19
+      ]
+    }
+  },
+  {
+    "sku": "DM-021-04",
+    "modelId": "jewel-square",
+    "slug": "jewel-square",
+    "legacyIndex": 3,
+    "active": true,
+    "gender": "women",
+    "brand": null,
+    "hero": "155",
+    "group": null,
+    "source": [
+      {
+        "id": "1L0NJP8SVc20Mi50KVS3rxhA9Ivb1CAty",
+        "name": "IMG-20261128-WA0004.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        19
+      ]
+    }
+  },
+  {
+    "sku": "DM-021-05",
+    "modelId": "jewel-square",
+    "slug": "jewel-square",
+    "legacyIndex": 4,
+    "active": false,
+    "gender": "women",
+    "brand": null,
+    "hero": "166",
+    "group": null,
+    "source": [],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        19
+      ]
+    }
+  },
+  {
+    "sku": "DM-021-06",
+    "modelId": "jewel-square",
+    "slug": "jewel-square",
+    "legacyIndex": 5,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "199",
+    "group": null,
+    "source": [
+      {
+        "id": "1ShB-m8fTtZczxgyIeAJ9Zg5VP9fYys-D",
+        "name": "IMG-20261207-WA0063.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        19
+      ]
+    }
+  },
+  {
+    "sku": "DM-021-07",
+    "modelId": "jewel-square",
+    "slug": "jewel-square",
+    "legacyIndex": 6,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "205",
+    "group": null,
+    "source": [
+      {
+        "id": "1RTFwgJw5GBy9SQmyrLXZrz-hqeJb7uLu",
+        "name": "IMG-20261207-WA0069.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        19
+      ]
+    }
+  },
+  {
+    "sku": "DM-022-01",
+    "modelId": "square-sport-strap",
+    "slug": "square-sport-strap",
+    "legacyIndex": 0,
+    "active": true,
+    "gender": "men",
+    "brand": "time-me",
+    "hero": "158",
+    "group": null,
+    "source": [
+      {
+        "id": "1HqoIBUjiuUUo5SoNBAJqYbTxBgXMsDL1",
+        "name": "IMG-20261207-WA0012.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        20
+      ]
+    }
+  },
+  {
+    "sku": "DM-022-02",
+    "modelId": "square-sport-strap",
+    "slug": "square-sport-strap",
+    "legacyIndex": 1,
+    "active": true,
+    "gender": "men",
+    "brand": "time-me",
+    "hero": "160",
+    "group": null,
+    "source": [
+      {
+        "id": "1LQ12D6MtSkCAY4LL5QuWM_OvvSrue7uu",
+        "name": "IMG-20261207-WA0016.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        20
+      ]
+    }
+  },
+  {
+    "sku": "DM-022-03",
+    "modelId": "square-sport-strap",
+    "slug": "square-sport-strap",
+    "legacyIndex": 2,
+    "active": true,
+    "gender": "men",
+    "brand": "time-me",
+    "hero": "190",
+    "group": null,
+    "source": [
+      {
+        "id": "1P2N8dfD7fVpEvB493rkORacdRNY_jzSe",
+        "name": "IMG-20261207-WA0054.jpg"
+      },
+      {
+        "id": "184aCsrokNCViCKga-y197buskhfKbIO8",
+        "name": "IMG-20261207-WA0051.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        20
+      ]
+    }
+  },
+  {
+    "sku": "DM-022-04",
+    "modelId": "square-sport-strap",
+    "slug": "square-sport-strap",
+    "legacyIndex": 3,
+    "active": true,
+    "gender": "men",
+    "brand": "time-me",
+    "hero": "191",
+    "group": null,
+    "source": [
+      {
+        "id": "1u51faq1zaVEGNjpmaxNNR2jkDifBxf4Q",
+        "name": "IMG-20261207-WA0055.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        20
+      ]
+    }
+  },
+  {
+    "sku": "DM-022-05",
+    "modelId": "square-sport-strap",
+    "slug": "square-sport-strap",
+    "legacyIndex": 4,
+    "active": true,
+    "gender": "men",
+    "brand": "time-me",
+    "hero": "192",
+    "group": null,
+    "source": [
+      {
+        "id": "1qVnIT7vF82OdSBHReErjmtU5YZoevjEA",
+        "name": "IMG-20261207-WA0056.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        20
+      ]
+    }
+  },
+  {
+    "sku": "DM-023-01",
+    "modelId": "colour-studio",
+    "slug": "colour-studio",
+    "legacyIndex": 0,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "aplus-r25-v03",
+    "group": null,
+    "source": [
+      {
+        "id": "1n5PEEon4MXVii_ZXN7SnqwRIiXKUVorj",
+        "name": "IMG-20261207-WA0017.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        21
+      ]
+    },
+    "alsoUnisex": true
+  },
+  {
+    "sku": "DM-023-02",
+    "modelId": "colour-studio",
+    "slug": "colour-studio",
+    "legacyIndex": 1,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "aplus-r25-v02",
+    "group": null,
+    "source": [
+      {
+        "id": "1iywmVHk8SpxGztOYf__Hv-bbMjM7xdaM",
+        "name": "IMG-20261207-WA0030.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        21
+      ]
+    },
+    "alsoUnisex": true
+  },
+  {
+    "sku": "DM-023-03",
+    "modelId": "colour-studio",
+    "slug": "colour-studio",
+    "legacyIndex": 2,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "aplus-r25-v01",
+    "group": null,
+    "source": [
+      {
+        "id": "1bFq-XuV74cNOS7X5E8GNByhcrxr5c93f",
+        "name": "IMG-20261207-WA0042.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        21
+      ]
+    },
+    "alsoUnisex": true
+  },
+  {
+    "sku": "DM-024-01",
+    "modelId": "petite-square",
+    "slug": "petite-square",
+    "legacyIndex": 0,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "172",
+    "group": null,
+    "source": [
+      {
+        "id": "1RwdX-jzU_s_hwWErNAaqN6bXFFpd7xWr",
+        "name": "IMG-20261207-WA0035.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        22
+      ]
+    }
+  },
+  {
+    "sku": "DM-025-01",
+    "modelId": "integrated-round",
+    "slug": "integrated-round",
+    "legacyIndex": 0,
+    "active": true,
+    "gender": "women",
+    "brand": "diamond-milano",
+    "hero": "173",
+    "group": null,
+    "source": [
+      {
+        "id": "1AtzKH735JV4FZy0zDqo1Qsm5F0j8woSS",
+        "name": "IMG-20261207-WA0036.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        23
+      ]
+    }
+  },
+  {
+    "sku": "DM-026-01",
+    "modelId": "sport-octagon",
+    "slug": "sport-octagon",
+    "legacyIndex": 0,
+    "active": true,
+    "gender": "men",
+    "brand": "time-me",
+    "hero": "175",
+    "group": null,
+    "source": [
+      {
+        "id": "13lwpA1CXWJUetpO3Ez2zBA9U-9ckAw7L",
+        "name": "IMG-20261207-WA0038.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        24
+      ]
+    }
+  },
+  {
+    "sku": "DM-026-02",
+    "modelId": "sport-octagon",
+    "slug": "sport-octagon",
+    "legacyIndex": 1,
+    "active": true,
+    "gender": "men",
+    "brand": "time-me",
+    "hero": "176",
+    "group": null,
+    "source": [
+      {
+        "id": "1EKFcKyDY4Rz3wIv0BVvQBv-quinEt2IF",
+        "name": "IMG-20261207-WA0039.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        24
+      ]
+    }
+  },
+  {
+    "sku": "DM-026-03",
+    "modelId": "sport-octagon",
+    "slug": "sport-octagon",
+    "legacyIndex": 2,
+    "active": true,
+    "gender": "men",
+    "brand": "time-me",
+    "hero": "177",
+    "group": null,
+    "source": [
+      {
+        "id": "16uDW4HVDPT2bS19JJb_WQPGicGxI-3Jm",
+        "name": "IMG-20261207-WA0040.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        24
+      ]
+    }
+  },
+  {
+    "sku": "DM-026-04",
+    "modelId": "sport-octagon",
+    "slug": "sport-octagon",
+    "legacyIndex": 3,
+    "active": true,
+    "gender": "men",
+    "brand": "time-me",
+    "hero": "193",
+    "group": null,
+    "source": [
+      {
+        "id": "1MX52dkYD-K4m1V99F2i99xNZ_jHEtI6C",
+        "name": "IMG-20261207-WA0057.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        24
+      ]
+    }
+  },
+  {
+    "sku": "DM-026-03-B",
+    "modelId": "sport-octagon",
+    "slug": "sport-octagon",
+    "legacyIndex": 4,
+    "active": true,
+    "gender": "men",
+    "brand": "time-me",
+    "hero": "181",
+    "group": null,
+    "source": [
+      {
+        "id": "11OZNsJwTx4x2wNqWZRWWi-6IKSAxgB-6",
+        "name": "IMG-20261207-WA0044.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        24
+      ]
+    }
+  },
+  {
+    "sku": "DM-027-01",
+    "modelId": "linear-round",
+    "slug": "linear-round",
+    "legacyIndex": 0,
+    "active": true,
+    "gender": "men",
+    "brand": "diamond-milano",
+    "hero": "189",
+    "group": null,
+    "source": [
+      {
+        "id": "18gCbTCC96TrnZhpstXpwEFR5je6nJU7X",
+        "name": "IMG-20261207-WA0053.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        25
+      ]
+    }
+  },
+  {
+    "sku": "DM-028-01",
+    "modelId": "roman-classic",
+    "slug": "roman-classic",
+    "legacyIndex": 0,
+    "active": true,
+    "gender": "men",
+    "brand": "diamond-milano",
+    "hero": "aplus-r30-v02",
+    "group": null,
+    "source": [
+      {
+        "id": "19iLleklwcgdMwPGUWJK_FiUJXyL-GCQH",
+        "name": "IMG-20261207-WA0058.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        26
+      ]
+    }
+  },
+  {
+    "sku": "DM-028-02",
+    "modelId": "roman-classic",
+    "slug": "roman-classic",
+    "legacyIndex": 1,
+    "active": true,
+    "gender": "men",
+    "brand": "diamond-milano",
+    "hero": "aplus-r30-v01",
+    "group": null,
+    "source": [
+      {
+        "id": "1GtUYZUVb91_gHICyLDrZYHhla7TAoLJA",
+        "name": "IMG-20261207-WA0060.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        26
+      ]
+    }
+  },
+  {
+    "sku": "DM-028-03",
+    "modelId": "roman-classic",
+    "slug": "roman-classic",
+    "legacyIndex": 2,
+    "active": true,
+    "gender": "men",
+    "brand": "diamond-milano",
+    "hero": "aplus-r30-v05",
+    "group": null,
+    "source": [
+      {
+        "id": "1uewruMT1hcZXhEM13VTWvBZjHAGa_NpN",
+        "name": "IMG-20261207-WA0068.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        26
+      ]
+    }
+  },
+  {
+    "sku": "DM-028-04",
+    "modelId": "roman-classic",
+    "slug": "roman-classic",
+    "legacyIndex": 3,
+    "active": true,
+    "gender": "men",
+    "brand": "diamond-milano",
+    "hero": "aplus-r30-v04",
+    "group": null,
+    "source": [
+      {
+        "id": "1ch-TAxzw5x7qq1gT5cTFDKaAuf9TCl7F",
+        "name": "IMG-20261207-WA0070.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        26
+      ]
+    }
+  },
+  {
+    "sku": "DM-028-05",
+    "modelId": "roman-classic",
+    "slug": "roman-classic",
+    "legacyIndex": 4,
+    "active": true,
+    "gender": "men",
+    "brand": "diamond-milano",
+    "hero": "aplus-r30-v03",
+    "group": null,
+    "source": [
+      {
+        "id": "1JRH_SYW7xgksEiSjQ0In2HBP-PL5XvTA",
+        "name": "IMG-20261207-WA0072.jpg"
+      }
+    ],
+    "audienceApproval": {
+      "date": "2026-12-12",
+      "source": "Owner browser comments on the private 28-model overview",
+      "comments": [
+        26
+      ]
+    }
+  }
+]

@@ -14,7 +14,9 @@
     "test:cloudflare": "node --experimental-vm-modules tests/cloudflare-worker.mjs",
     "catalogue:pull": "node api/scripts/catalogue-file.cjs pull",
     "catalogue:push": "node api/scripts/catalogue-file.cjs push",
-    "build:legacy": "python build.py"
+    "build:legacy": "python build.py",
+    "test:catalogue": "node tests/catalogue-rules.mjs",
+    "preview:catalogue": "node scripts/build-catalogue-review.mjs && node scripts/private-catalogue-preview.mjs"
   },
   "devDependencies": {
     "playwright": "1.65.2",

@@ -1,9 +1,9 @@
 const router=require('express').Router(),db=require('../db'),passwords=require('../services/passwords'),auth=require('../middleware/auth'),limit=require('../middleware/rate-limit'),{fail}=require('../services/commerce-quote');
 const email=v=>{const e=String(v||'').trim().toLowerCase();if(e.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e))fail('Valid email required');return e};
 const password=passwords.validate;
-const cookieOptions=()=>({httpOnly:true,secure:process.env.NODE_ENV==='production',sameSite:process.env.COOKIE_SAME_SITE||'lax',maxAge:7*86400000,path:'/api'});
+const cookieOptions=()=>({httpOnly:true,secure:process.env.NODE_ENV==='production',sameSite:process.env.COOKIE_SAME_SITE||'lax',maxAge:30*86400000,path:'/api'});
 const cookie=(res,t)=>res.cookie('ecommerce_customer',t,cookieOptions());
-const clearCustomer=res=>res.clearCookie('ecommerce_customer',cookieOptions());
+const clearCustomer=(res,all=true)=>{if(all)require('../services/checkout-profile').clear(res);res.clearCookie('ecommerce_customer',cookieOptions())};
 router.post('/auth/register',limit(8,600000),async(req,res)=>{
  const settings=await require('../services/commerce-settings').getSettings('accounts');if(settings.registration_enabled===false)fail('Registration unavailable',403);
  const name=String(req.body.name||'').trim();if(name.length>150)fail('Name is too long');
@@ -20,5 +20,5 @@ for(const kind of ['customer','admin'])router.post(kind==='admin'?'/admin/auth/l
 });
 router.get('/admin/auth/me',auth.admin,(req,res)=>res.json({admin:req.admin}));
 router.post('/admin/auth/logout',auth.admin,async(req,res)=>{await db.query('UPDATE admin_users SET token_version=token_version+1 WHERE id=$1',[req.admin.id]);res.json({success:true});});
-router.post('/auth/logout',auth.customer,async(req,res)=>{await db.query('UPDATE customers SET token_version=token_version+1 WHERE id=$1',[req.customer.id]);clearCustomer(res);res.json({success:true});});
+router.post('/auth/logout',auth.customer,async(req,res)=>{await db.query('UPDATE customers SET token_version=token_version+1,checkout_key=NULL,checkout_expires_at=NULL WHERE id=$1',[req.customer.id]);clearCustomer(res);res.json({success:true});});
 module.exports={router,email,password,cookie,clearCustomer};

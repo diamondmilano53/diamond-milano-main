@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: false,
+  devIndicators: false,
   outputFileTracingRoot: process.cwd(),
   distDir: process.env.NEXT_ISOLATED_TEST === 'true' ? '.next-test' : '.next',
   async rewrites() {

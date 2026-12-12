@@ -1,4 +1,5 @@
 const db = require('../db');
+const identity = require('./watch-identity');
 
 // A model with colour SKUs carries its quantities on those SKUs. A single-item
 // product carries its quantity on the parent. Never add both for the same watch.
@@ -6,7 +7,7 @@ async function listingInventory(connection = db, includeFinishes = false) {
   const finishes = includeFinishes ? `,
       COALESCE(jsonb_agg(jsonb_build_object(
         'sku',COALESCE(v.sku,p.sku),'finish',COALESCE(v.name_en,'Original finish'),
-        'gender',COALESCE(v.presentation->>'gender',c.slug),'quantity',item.quantity,
+        'gender',COALESCE(v.presentation->>'gender','review'),'alsoUnisex',COALESCE(v.presentation->'alsoUnisex'='true'::jsonb,false),'quantity',item.quantity,
         'listed',p.status='ACTIVE' AND c.status='ACTIVE' AND COALESCE(v.status,'ACTIVE')='ACTIVE'
       ) ORDER BY v.storefront_index NULLS LAST,v.id) FILTER (WHERE v.status IS DISTINCT FROM 'ARCHIVED'),'[]'::jsonb) AS finishes` : '';
   const {rows} = await connection.query(`
@@ -29,7 +30,7 @@ async function listingInventory(connection = db, includeFinishes = false) {
       ELSE v.inventory_quantity END AS quantity) item
     WHERE p.deleted_at IS NULL AND p.status <> 'ARCHIVED'
     GROUP BY p.id ORDER BY p.id`);
-  return rows.map(row => ({...row, recorded_units: row.recorded_units === null ? null : Number(row.recorded_units)}));
+  return rows.map(row => ({...row, name_en:identity.publicName(row.sku,row.name_en), recorded_units: row.recorded_units === null ? null : Number(row.recorded_units)}));
 }
 
 function totals(rows) {

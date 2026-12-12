@@ -1,0 +1,9 @@
+{
+  "reviewedOn":"2026-12-12",
+  "policy":"Only exact-SKU supplier records, actual product measurements, or explicit business confirmations verify technical facts. Photographs, dial text, display names and original luxury-brand specifications do not. Record each configuration independently; an edition or finish may change construction.",
+  "recordFormat":{"sku":{"field":{"status":"VERIFIED or NOT_APPLICABLE","value":["English value without unit","Arabic value without unit"],"unit":"where relevant, e.g. mm","source":"supplier document and page, measurement record, or explicit client confirmation","verifiedOn":"YYYY-MM-DD"}}},
+  "records":{},
+  "unverifiedExistingValues":[{"model":"DM-026","field":"movement","value":"Quartz","status":"UNRESOLVED","reason":"Automatically seeded by prepare_next_catalogue.py based on model ID; no technical supplier record or business verification was provided. Dial markings do not verify the movement."}],
+  "sourcesChecked":["Diamond_Milano_Public_Launch_Content_Audit.md","Diamond_Milano_Product_Gaps.csv","config/catalogue-audience-roster.json","config/catalogue-brand-evidence.json","Drive A+ finish detail index.json (1y443xVxxc7MiNp8lqMq2ZQtc1BQdgr1W)","Drive Catalog source and copy index.json (1tA2f_wzhbw76Fpj4YinD9Q-fAtvqpYKO)"],
+  "additionalFactsRequired":["Base material versus coating/plating and colour; verified decorative stone type if claimed","Case thickness, weight, strap width and clasp construction where relevant","Warranty provider, term, coverage, exclusions and claim process","Product measurements must state round diameter or shaped width × length; do not treat every case as a round diameter"]
+}

@@ -1,0 +1,636 @@
+{
+  "DM-001": {
+    "name": [
+      "GMT-Master II",
+      "جي إم تي ماستر II"
+    ],
+    "legacyNames": [
+      "GMT-Master II",
+      "Time Me Sport Watch",
+      "Waypoint",
+      "وايبوينت"
+    ],
+    "reference": {
+      "status": "STYLE_REFERENCE",
+      "brand": "Rolex",
+      "url": "https://www.rolex.com/watches/gmt-master-ii",
+      "basis": "Two-tone 24-hour bezel, round dial and linked bracelet.",
+      "reviewedOn": "2026-12-12"
+    },
+    "nameApproval": {
+      "status": "APPROVED",
+      "approvedOn": "2026-12-12",
+      "source": "Client browser comment: approve all the names."
+    }
+  },
+  "DM-002": {
+    "name": [
+      "Datejust",
+      "ديت جست"
+    ],
+    "legacyNames": [
+      "JustDate",
+      "Portico",
+      "بورتيكو"
+    ],
+    "editions": {
+      "Women’s JustDate": [
+        "Lady-Datejust",
+        "ليدي ديت جست"
+      ]
+    },
+    "reference": {
+      "status": "STYLE_REFERENCE",
+      "brand": "Rolex",
+      "url": "https://www.rolex.com/watches/datejust",
+      "basis": "Fluted round case and date-window design; existing client-defined men and women editions.",
+      "reviewedOn": "2026-12-12"
+    },
+    "searchAliases": [
+      "JustDate"
+    ],
+    "editionSearchAliases": {
+      "Men’s JustDate": [
+        "Portico",
+        "بورتيكو"
+      ],
+      "Women’s JustDate": [
+        "Serena",
+        "سيرينا"
+      ]
+    },
+    "nameApproval": {
+      "status": "APPROVED",
+      "approvedOn": "2026-12-12",
+      "source": "Client browser comment: approve all the names."
+    }
+  },
+  "DM-003": {
+    "name": [
+      "Crash",
+      "كراش"
+    ],
+    "legacyNames": [
+      "Crash",
+      "Curva",
+      "كورفا"
+    ],
+    "reference": {
+      "status": "STYLE_REFERENCE",
+      "brand": "Cartier",
+      "url": "https://2022.365ayearof.cartier.com/en-us/article/going-once/",
+      "basis": "Asymmetric curved case and distorted Roman numeral layout.",
+      "reviewedOn": "2026-12-12"
+    },
+    "nameApproval": {
+      "status": "APPROVED",
+      "approvedOn": "2026-12-12",
+      "source": "Client browser comment: approve all the names."
+    }
+  },
+  "DM-004": {
+    "name": [
+      "Tank Française",
+      "تانك فرانسيز"
+    ],
+    "legacyNames": [
+      "Tank Française",
+      "Linea",
+      "لينيا"
+    ],
+    "reference": {
+      "status": "STYLE_REFERENCE",
+      "brand": "Cartier",
+      "url": "https://int.cartier.com/en/collections/watches/choose-your-watch/by-material/steel-watches/wsta0105-tank-fran%C3%A7aise-watch.html",
+      "basis": "Rectangular brancards and integrated chain-link bracelet.",
+      "reviewedOn": "2026-12-12"
+    },
+    "nameApproval": {
+      "status": "APPROVED",
+      "approvedOn": "2026-12-12",
+      "source": "Client browser comment: approve all the names."
+    }
+  },
+  "DM-005": {
+    "name": [
+      "Sweet Alhambra",
+      "سويت ألامبرا"
+    ],
+    "legacyNames": [
+      "Sweet Alhambra",
+      "Fiore",
+      "فيوري"
+    ],
+    "reference": {
+      "status": "STYLE_REFERENCE",
+      "brand": "Van Cleef & Arpels",
+      "url": "https://www.vancleefarpels.com/us/en/collections/watches/alhambra-watches/vcaro8wt00---sweet-alhambra-watch.html",
+      "basis": "Clover-shaped case, beaded surround and coloured straps.",
+      "reviewedOn": "2026-12-12"
+    },
+    "nameApproval": {
+      "status": "APPROVED",
+      "approvedOn": "2026-12-12",
+      "source": "Client browser comment: approve all the names."
+    }
+  },
+  "DM-006": {
+    "name": [
+      "Nautilus",
+      "نوتيلوس"
+    ],
+    "legacyNames": [
+      "Cushion Classic",
+      "Calma",
+      "كالما"
+    ],
+    "reference": {
+      "status": "STYLE_REFERENCE",
+      "brand": "Patek Philippe",
+      "url": "https://www.patek.com/en/collection/nautilus",
+      "basis": "Rounded octagonal cushion case, horizontal dial pattern and integrated bracelet; collection-level style reference.",
+      "reviewedOn": "2026-12-12"
+    },
+    "nameApproval": {
+      "status": "APPROVED",
+      "approvedOn": "2026-12-12",
+      "source": "Client browser comment: approve all the names."
+    }
+  },
+  "DM-007": {
+    "name": [
+      "Cubitus",
+      "كوبيتوس"
+    ],
+    "legacyNames": [
+      "Sport Square",
+      "Metro",
+      "ميترو"
+    ],
+    "reference": {
+      "status": "STYLE_REFERENCE",
+      "brand": "Patek Philippe",
+      "url": "https://www.patek.com/en/collection/cubitus",
+      "basis": "Square case with rounded corners and integrated bracelet; collection-level style reference.",
+      "reviewedOn": "2026-12-12"
+    },
+    "nameApproval": {
+      "status": "APPROVED",
+      "approvedOn": "2026-12-12",
+      "source": "Client browser comment: approve all the names."
+    }
+  },
+  "DM-008": {
+    "name": [
+      "Tonneau",
+      "تونو"
+    ],
+    "legacyNames": [
+      "Tonneau Classic",
+      "Arco",
+      "أركو"
+    ],
+    "reference": {
+      "status": "STYLE_REFERENCE",
+      "brand": "Cartier",
+      "url": "https://www.userguide.cartier.com/catalog.html",
+      "basis": "Barrel-shaped case and Roman dial; no specific manufacturer reference number assigned.",
+      "reviewedOn": "2026-12-12"
+    },
+    "nameApproval": {
+      "status": "APPROVED",
+      "approvedOn": "2026-12-12",
+      "source": "Client browser comment: approve all the names."
+    }
+  },
+  "DM-009": {
+    "name": [
+      "Tonneau Sport",
+      "تونو رياضية"
+    ],
+    "legacyNames": [
+      "Tonneau Sport",
+      "Contour",
+      "كونتور"
+    ],
+    "editions": {
+      "Open-work dial": [
+        "Open-Work Tonneau",
+        "تونو بميناء مكشوف"
+      ]
+    },
+    "reference": {
+      "status": "REVIEW",
+      "reason": "The 19 designs include different closed and open-work dials and multiple case patterns. An exact Richard Mille RM reference cannot be established for the whole group."
+    },
+    "nameApproval": {
+      "status": "APPROVED",
+      "approvedOn": "2026-12-12",
+      "source": "Client browser comment: approve all the names."
+    }
+  },
+  "DM-010": {
+    "name": [
+      "25H",
+      "25 إتش"
+    ],
+    "legacyNames": [
+      "Cushion Signature",
+      "Riva",
+      "ريفا"
+    ],
+    "reference": {
+      "status": "STYLE_REFERENCE",
+      "brand": "Gucci",
+      "url": "https://www.gucci.com/us/en/pr/jewelry-watches/watches/watches-for-men/gucci-25h-watch-40mm-p-673127I16001108",
+      "basis": "Layered cushion case, horizontal dial lines and five-link bracelet.",
+      "reviewedOn": "2026-12-12"
+    },
+    "nameApproval": {
+      "status": "APPROVED",
+      "approvedOn": "2026-12-12",
+      "source": "Client browser comment: approve all the names."
+    }
+  },
+  "DM-011": {
+    "name": [
+      "Petite Round",
+      "دائرية صغيرة"
+    ],
+    "legacyNames": [
+      "Petite Round",
+      "Sole",
+      "سولي"
+    ],
+    "reference": {
+      "status": "REVIEW",
+      "reason": "Small round jewellery design has insufficient identifying features for one luxury model."
+    },
+    "nameApproval": {
+      "status": "APPROVED",
+      "approvedOn": "2026-12-12",
+      "source": "Client browser comment: approve all the names."
+    }
+  },
+  "DM-012": {
+    "name": [
+      "Square Elegance",
+      "أناقة مربعة"
+    ],
+    "legacyNames": [
+      "Square Elegance",
+      "Quadra",
+      "كوادرا"
+    ],
+    "reference": {
+      "status": "REVIEW",
+      "reason": "Rectangular frame and linked bracelet do not establish a specific model reference."
+    },
+    "nameApproval": {
+      "status": "APPROVED",
+      "approvedOn": "2026-12-12",
+      "source": "Client browser comment: approve all the names."
+    }
+  },
+  "DM-013": {
+    "name": [
+      "Tubogas",
+      "توبوغاس"
+    ],
+    "legacyNames": [
+      "Serpentine Round",
+      "Spira",
+      "سبيرا"
+    ],
+    "reference": {
+      "status": "STYLE_REFERENCE",
+      "brand": "Bulgari",
+      "url": "https://www.bulgari.com/en-int/watches/tubogas-seduction",
+      "basis": "Round dial on a coiled tubular bracelet; collection-level style reference.",
+      "reviewedOn": "2026-12-12"
+    },
+    "nameApproval": {
+      "status": "APPROVED",
+      "approvedOn": "2026-12-12",
+      "source": "Client browser comment: approve all the names."
+    }
+  },
+  "DM-014": {
+    "name": [
+      "Teardrop Cuff",
+      "سوار بعلبة قطرة"
+    ],
+    "legacyNames": [
+      "Teardrop Cuff",
+      "Goccia",
+      "غوتشا"
+    ],
+    "reference": {
+      "status": "REVIEW",
+      "reason": "Open cuff with a shaped case requires client model identification."
+    },
+    "nameApproval": {
+      "status": "APPROVED",
+      "approvedOn": "2026-12-12",
+      "source": "Client browser comment: approve all the names."
+    }
+  },
+  "DM-015": {
+    "name": [
+      "Petite Roman",
+      "رومانية صغيرة"
+    ],
+    "legacyNames": [
+      "Petite Roman",
+      "Luce",
+      "لوتشي"
+    ],
+    "reference": {
+      "status": "REVIEW",
+      "reason": "Roman dial alone does not establish a specific Cartier model."
+    },
+    "nameApproval": {
+      "status": "APPROVED",
+      "approvedOn": "2026-12-12",
+      "source": "Client browser comment: approve all the names."
+    }
+  },
+  "DM-016": {
+    "name": [
+      "Round Classic",
+      "دائرية كلاسيكية"
+    ],
+    "legacyNames": [
+      "Round Classic",
+      "Alto",
+      "ألتو"
+    ],
+    "reference": {
+      "status": "REVIEW",
+      "reason": "Round dial and bracelet are shared across multiple collections."
+    },
+    "nameApproval": {
+      "status": "APPROVED",
+      "approvedOn": "2026-12-12",
+      "source": "Client browser comment: approve all the names."
+    }
+  },
+  "DM-017": {
+    "name": [
+      "Baignoire",
+      "بانيور"
+    ],
+    "legacyNames": [
+      "Oval Classic",
+      "Ovale",
+      "أوفالي"
+    ],
+    "reference": {
+      "status": "STYLE_REFERENCE",
+      "brand": "Cartier",
+      "url": "https://int.cartier.com/en/collections/watches/all-watches/cartier-baignoire-watches.html",
+      "basis": "Elongated oval case and Roman dial.",
+      "reviewedOn": "2026-12-12"
+    },
+    "nameApproval": {
+      "status": "APPROVED",
+      "approvedOn": "2026-12-12",
+      "source": "Client browser comment: approve all the names."
+    }
+  },
+  "DM-018": {
+    "name": [
+      "Sport Round",
+      "رياضية دائرية"
+    ],
+    "legacyNames": [
+      "Sport Round",
+      "Vela",
+      "فيلا"
+    ],
+    "reference": {
+      "status": "REVIEW",
+      "reason": "Decorative round case and strap do not establish a precise model."
+    },
+    "nameApproval": {
+      "status": "APPROVED",
+      "approvedOn": "2026-12-12",
+      "source": "Client browser comment: approve all the names."
+    }
+  },
+  "DM-019": {
+    "name": [
+      "Serpenti",
+      "سيربنتي"
+    ],
+    "legacyNames": [
+      "Serpentine Tonneau",
+      "Sinuosa",
+      "سينووزا"
+    ],
+    "reference": {
+      "status": "STYLE_REFERENCE",
+      "brand": "Bulgari",
+      "url": "https://www.bulgari.com/en-int/collection/serpenti-watches.html",
+      "basis": "Shaped snake-head silhouette and wraparound bracelet; no specific sub-reference assigned.",
+      "reviewedOn": "2026-12-12"
+    },
+    "nameApproval": {
+      "status": "APPROVED",
+      "approvedOn": "2026-12-12",
+      "source": "Client browser comment: approve all the names."
+    }
+  },
+  "DM-020": {
+    "name": [
+      "Jewel Round",
+      "دائرية مزخرفة"
+    ],
+    "legacyNames": [
+      "Jewel Round",
+      "Aurea",
+      "أوريا"
+    ],
+    "reference": {
+      "status": "REVIEW",
+      "reason": "Jewellery details differ across the four variants. Exact reference remains unclear."
+    },
+    "nameApproval": {
+      "status": "APPROVED",
+      "approvedOn": "2026-12-12",
+      "source": "Client browser comment: approve all the names."
+    }
+  },
+  "DM-021": {
+    "name": [
+      "Jewel Square",
+      "مربعة مزخرفة"
+    ],
+    "legacyNames": [
+      "Jewel Square",
+      "Gemma",
+      "جيما"
+    ],
+    "reference": {
+      "status": "REVIEW",
+      "reason": "The case and bracelet references are insufficiently clear for a specific model name."
+    },
+    "nameApproval": {
+      "status": "APPROVED",
+      "approvedOn": "2026-12-12",
+      "source": "Client browser comment: approve all the names."
+    }
+  },
+  "DM-022": {
+    "name": [
+      "Santos",
+      "سانتوس"
+    ],
+    "legacyNames": [
+      "Square Sport Strap",
+      "Strada",
+      "سترادا"
+    ],
+    "reference": {
+      "status": "STYLE_REFERENCE",
+      "brand": "Cartier",
+      "url": "https://int.cartier.com/en/collections/watches/all-watches/santos-de-cartier.html",
+      "basis": "Rounded square Roman dial with visible bezel screws.",
+      "reviewedOn": "2026-12-12"
+    },
+    "nameApproval": {
+      "status": "APPROVED",
+      "approvedOn": "2026-12-12",
+      "source": "Client browser comment: approve all the names."
+    }
+  },
+  "DM-023": {
+    "name": [
+      "Colour Studio",
+      "ألوان عصرية"
+    ],
+    "legacyNames": [
+      "Colour Studio",
+      "Palette",
+      "باليت"
+    ],
+    "reference": {
+      "status": "REVIEW",
+      "reason": "The coloured case and bracelet do not establish a single luxury model reference."
+    },
+    "nameApproval": {
+      "status": "APPROVED",
+      "approvedOn": "2026-12-12",
+      "source": "Client browser comment: approve all the names."
+    }
+  },
+  "DM-024": {
+    "name": [
+      "Petite Square",
+      "مربعة صغيرة"
+    ],
+    "legacyNames": [
+      "Petite Square",
+      "Piazza",
+      "بياتزا"
+    ],
+    "reference": {
+      "status": "REVIEW",
+      "reason": "Small dark square dial and mesh bracelet lack a unique identifying model feature."
+    },
+    "nameApproval": {
+      "status": "APPROVED",
+      "approvedOn": "2026-12-12",
+      "source": "Client browser comment: approve all the names."
+    }
+  },
+  "DM-025": {
+    "name": [
+      "25H",
+      "25 إتش"
+    ],
+    "legacyNames": [
+      "Integrated Round",
+      "Unison",
+      "يونيسون"
+    ],
+    "reference": {
+      "status": "STYLE_REFERENCE",
+      "brand": "Gucci",
+      "url": "https://www.gucci.com/us/en/pr/jewelry-watches/watches/watches-for-women/gucci-25h-watch-34mm-p-673111I16001108",
+      "basis": "Layered rounded-square case and horizontally lined dial.",
+      "reviewedOn": "2026-12-12"
+    },
+    "nameApproval": {
+      "status": "APPROVED",
+      "approvedOn": "2026-12-12",
+      "source": "Client browser comment: approve all the names."
+    }
+  },
+  "DM-026": {
+    "name": [
+      "Royal Oak",
+      "رويال أوك"
+    ],
+    "legacyNames": [
+      "Sport Octagon",
+      "Octa",
+      "أوكتا"
+    ],
+    "reference": {
+      "status": "STYLE_REFERENCE",
+      "brand": "Audemars Piguet",
+      "url": "https://www.audemarspiguet.com/us/en/collections/royal-oak-collection",
+      "basis": "Octagonal bezel with visible screws; specific sub-reference remains unassigned.",
+      "reviewedOn": "2026-12-12"
+    },
+    "nameApproval": {
+      "status": "APPROVED",
+      "approvedOn": "2026-12-12",
+      "source": "Client browser comment: approve all the names."
+    }
+  },
+  "DM-027": {
+    "name": [
+      "25H",
+      "25 إتش"
+    ],
+    "legacyNames": [
+      "Linear Round",
+      "Tratto",
+      "تراتو"
+    ],
+    "reference": {
+      "status": "STYLE_REFERENCE",
+      "brand": "Gucci",
+      "url": "https://www.gucci.com/us/en/pr/jewelry-watches/watches/watches-for-men/gucci-25h-watch-40mm-p-673127I16001108",
+      "basis": "Thin layered surround, linear dial and integrated bracelet.",
+      "reviewedOn": "2026-12-12"
+    },
+    "nameApproval": {
+      "status": "APPROVED",
+      "approvedOn": "2026-12-12",
+      "source": "Client browser comment: approve all the names."
+    }
+  },
+  "DM-028": {
+    "name": [
+      "Roman Classic",
+      "رومانية كلاسيكية"
+    ],
+    "legacyNames": [
+      "Roman Classic",
+      "Capitolo",
+      "كابيتولو"
+    ],
+    "reference": {
+      "status": "REVIEW",
+      "reason": "Fluted bezel and Roman twelve do not establish an exact luxury reference."
+    },
+    "nameApproval": {
+      "status": "APPROVED",
+      "approvedOn": "2026-12-12",
+      "source": "Client browser comment: approve all the names."
+    }
+  }
+}

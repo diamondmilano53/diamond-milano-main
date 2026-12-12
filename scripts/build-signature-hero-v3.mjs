@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import {readFile,writeFile,copyFile,mkdir} from 'node:fs/promises';
+import {createRequire} from 'node:module';
+import {createHash} from 'node:crypto';
+const require=createRequire(new URL('../api/package.json',import.meta.url)),sharp=require('sharp');
+const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+const catalog=JSON.parse(await readFile('web/src/data/products.json','utf8'));
+const sourceKey='aplus-r03-v02',source=catalog.images[sourceKey],bytes=await readFile(source.file);
+assert.equal(hash(bytes),source.sha256);
+assert.ok(catalog.products.flatMap(p=>p.variants).find(v=>v.sku==='DM-002-01').images.includes(sourceKey));
+const earlier=JSON.parse(await readFile('assets/campaigns/datejust-dm00201-manifest-v1.json','utf8'));
+assert.equal(earlier.sourceFileSHA256,hash(bytes));assert.equal(earlier.alteredOpaquePixels,0);
+const cutoutFile='assets/campaigns/datejust-dm00201-photo-cutout-v1.png',cutout=await readFile(cutoutFile);
+const desktopFile='assets/campaigns/signature-architecture-desktop-v3.png',mobileFile='assets/campaigns/signature-architecture-mobile-v3.png';
+await copyFile('C:/Users/Ayush/.codex/generated_images/01a25f14-418f-7000-9082-1d2ee6a3a75c/exec-64a30f4c-2975-4dab-a5d8-554ca9b79bbd.png',desktopFile);
+await copyFile('C:/Users/Ayush/.codex/generated_images/01a25f14-418f-7000-9082-1d2ee6a3a75c/exec-d19de574-cd83-4ca6-870c-e471f17eea37.png',mobileFile);
+await mkdir('web/public/editorial',{recursive:true});
+async function compose(name,background,width,height,watchHeight,cx,bottom,rtl=false){
+ let base=sharp(await readFile(background));if(rtl)base=base.flop();
+ const plate=await base.resize(width,height,{fit:'cover',position:'centre'}).png().toBuffer();
+ const watch=await sharp(cutout).resize({height:watchHeight}).png().toBuffer(),size=await sharp(watch).metadata(),left=Math.round(cx-size.width/2),top=bottom-watchHeight;
+ assert.ok(left>0&&top>0&&left+size.width<width&&bottom<height);
+ const shadow=Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'"><defs><filter id="b"><feGaussianBlur stdDeviation="9"/></filter></defs><ellipse cx="'+cx+'" cy="'+(bottom+1)+'" rx="'+size.width*.47+'" ry="12" fill="#0b1625" opacity=".24" filter="url(#b)"/></svg>');
+ const master=await sharp(plate).composite([{input:shadow},{input:watch,left,top}]).png().toBuffer();
+ await writeFile('assets/campaigns/'+name+'.png',master);
+ for(const w of [width,width/2])await sharp(master).resize({width:w}).webp({quality:90,effort:6}).toFile('web/public/editorial/'+name+(w===width?'':'-'+w)+'.webp');
+ return {file:'/editorial/'+name+'.webp',small:'/editorial/'+name+'-'+width/2+'.webp',width,height,watchBounds:{left,top,width:size.width,height:watchHeight}};
+}
+const desktop=await compose('signature-campaign-desktop-v3',desktopFile,2400,1100,840,1760,954);
+const desktopRtl=await compose('signature-campaign-desktop-rtl-v3',desktopFile,2400,1100,840,640,954,true);
+const mobile=await compose('signature-campaign-mobile-v3',mobileFile,1080,1700,780,540,1540);
+const manifest={toolMode:'Built-in image_gen',sku:'DM-002-01',sourceKey,sourceFile:source.file,sourceFileSHA256:hash(bytes),originalReference:earlier.originalReference,cutoutFile,cutoutSHA256:hash(cutout),alteredOpaquePixels:0,method:'Generated empty architectural sets. Composited the existing approved exact-finish cutout with uniform scaling only; no watch redraw, recolour, mirroring or invented view. Only the empty RTL background is mirrored. Copy and CTA remain live HTML.',backgrounds:{desktop:desktopFile,mobile:mobileFile},assets:{desktop,desktopRtl,mobile}};
+await writeFile('assets/campaigns/signature-hero-v3.json',JSON.stringify(manifest,null,2)+'\n');console.log(JSON.stringify(manifest.assets));

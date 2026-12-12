@@ -1,0 +1,43 @@
+{
+  "sku": "DM-002-01",
+  "finish": [
+    "Silver · patterned midnight blue",
+    "فضي · أزرق ليلي مزخرف"
+  ],
+  "sourceKey": "aplus-r03-v02",
+  "sourceFile": "web/public/catalogue/aplus-r03-v02.webp",
+  "sourceSHA256": "e96f94d16b20a870ea3ef4163d0cec503d3c2434de07be86ef3ae6140429da47",
+  "originalReference": "IMG-20261105-WA0058.jpg",
+  "cutoutFile": "assets/campaigns/datejust-dm00201-photo-cutout-v1.png",
+  "cutoutSHA256": "05ca0ea8aac2fdd0d78813b2f6c627252e3451dbca6e6f8871c053a4a9ce5c7e",
+  "backgroundFile": "assets/campaigns/midnight-silver-editorial-background-v2.png",
+  "backgroundSHA256": "cc5ec4d7dc644354867f21283196d13bd0e10da1374152e6a1cd7c929522a814",
+  "method": "Built-in image generation for the empty blue-and-silver setting only. Reused the existing exact-finish approved studio cutout, uniformly resized and placed without recolouring, mirroring, redrawing, or changing product details. Live copy remains HTML.",
+  "assets": {
+    "desktop": {
+      "file": "/editorial/datejust-dm00201-editorial-blue-v2.webp",
+      "small": "/editorial/datejust-dm00201-editorial-blue-v2-1200.webp",
+      "width": 2400,
+      "height": 1200,
+      "watchBounds": {
+        "left": 365,
+        "top": 84,
+        "width": 471,
+        "height": 936
+      }
+    },
+    "mobile": {
+      "file": "/editorial/datejust-dm00201-editorial-blue-mobile-v2.webp",
+      "small": "/editorial/datejust-dm00201-editorial-blue-mobile-v2-540.webp",
+      "width": 1080,
+      "height": 1350,
+      "watchBounds": {
+        "left": 289,
+        "top": 130,
+        "width": 503,
+        "height": 1000
+      }
+    }
+  },
+  "scope": "Private Our Story image replacement only; main hero and catalogue image assignments unchanged."
+}

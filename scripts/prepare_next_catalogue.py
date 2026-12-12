@@ -5,22 +5,29 @@ import shutil
 root=Path(__file__).resolve().parents[1]
 target=root/'web/src/data/products.json';target.parent.mkdir(parents=True,exist_ok=True)
 source=json.loads((root/'config/catalogue.json').read_text('utf8'))
+audiences={row['sku']:row['gender'] for row in json.loads((root/'config/catalogue-audience-roster.json').read_text('utf8'))['rows']}
+also_unisex={row['sku'] for row in json.loads((root/'config/catalogue-audience-roster.json').read_text('utf8'))['rows'] if row.get('alsoUnisex')}
+brands={row['sku']:row['brand'] for row in json.loads((root/'config/catalogue-brand-evidence.json').read_text('utf8'))['rows']}
 source['details']=json.loads((root/'config/product-details.json').read_text('utf8'))
 sport={'timeme','sport-square','tonneau-sport','sport-round','square-sport-strap','sport-octagon'}
 sculptural={'forma','fleur','cushion-signature','serpentine-round','teardrop-cuff','serpentine-tonneau','integrated-round'}
 heritage={'rettangolo','tonneau-classic','petite-roman','oval-classic','roman-classic'}
 straps={'fleur','tonneau-sport','sport-round','square-sport-strap','colour-studio','sport-octagon'}
-women={'tonneau-sport', 'square-elegance', 'jewel-square', 'petite-round', 'tonneau-classic', 'petite-roman', 'teardrop-cuff', 'integrated-round', 'rettangolo', 'jewel-round', 'fleur', 'serpentine-round', 'serpentine-tonneau', 'colour-studio', 'cushion-signature', 'petite-square', 'oval-classic', 'forma'}
 for p in source['products']:
- p['category']='women' if p['id'] in women else 'men'
+ p['category']='review'
+ if p['id']=='timeme':p['name']='Time Me Sport Watch'
  p['collection']='Sculptural Forms' if p['id'] in sculptural else 'After Hours' if p['id'] in heritage else 'Everyday Icons'
  p['styleCategories']=['Sport' if p['id'] in sport else 'Heritage' if p['id'] in heritage else 'Classic']
  if any('gold' in v['dial'][0].lower() for v in p['variants']):p['styleCategories'].append('Gold')
- p['specs']={'movement':'Quartz' if p['id']=='sport-octagon' else None,'strapMaterial':None,'caseSizeMm':None,'bandStyle':'Cuff' if p['id']=='teardrop-cuff' else 'Strap' if p['id'] in straps else 'Bracelet'}
+ p['specs']={'movement':None,'strapMaterial':None,'caseSizeMm':None,'bandStyle':'Cuff' if p['id']=='teardrop-cuff' else 'Strap' if p['id'] in straps else 'Bracelet'}
  p['featured']=p['id'] in {'juste','forma','fleur','cushion-signature','timeme','integrated-round','rettangolo','square-sport-strap'}
  p['isNew']=p['id'] in {'integrated-round','linear-round','colour-studio','petite-square'}
  p['published']=True;p['modelImage']='model-'+p['id']
- for v in p['variants']:v.update(price=None,stock=None,active=True)
+ for v in p['variants']:
+  v.setdefault('gender',audiences.get(v['sku'],'review'))
+  v.setdefault('brand',brands.get(v['sku']))
+  if v['sku'] in also_unisex:v.setdefault('alsoUnisex',True)
+  v.setdefault('price',None);v.setdefault('stock',None);v.setdefault('active',True)
 if not target.exists():target.write_text(json.dumps(source,ensure_ascii=False,indent=2),'utf8')
 for directory in ['catalogue','editorial','fonts']:(root/'web/public'/directory).mkdir(parents=True,exist_ok=True)
 for photo in source['images'].values():shutil.copy2(root/photo['file'],root/'web/public/catalogue'/Path(photo['file']).name)
