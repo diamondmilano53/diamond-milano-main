@@ -119,3 +119,13 @@ body{font-size:15px}h1,h2,h3{font-family:var(--font-ui),Arial,sans-serif;font-we
   .mobile-store-dock > a:focus-visible { outline: 2px solid #17382a; outline-offset: -3px; }
 }
 @media(prefers-reduced-motion:reduce){.mobile-store-dock>a{transition:none}}
+
+.footer-instagram {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-block-start: 6px;
+  color: #f4f1e8;
+}
+.footer-instagram:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
