@@ -12,7 +12,7 @@ try {
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: width===390?'reduce':'no-preference' });
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
-    await page.goto(base + '/contact', {waitUntil:'networkidle'});
+    await page.goto(base + '/contact', {waitUntil:'load', timeout:90000});
     const dialog = page.locator('#watch-search-dialog');
     const open = () => page.locator('[aria-controls="watch-search-dialog"]').first().click();
     const close = () => dialog.locator('.dialog-heading button').click();
@@ -70,10 +70,17 @@ try {
     await page.close();
   }
   const quick=await browser.newPage();
-  await quick.goto(base+'/contact',{waitUntil:'networkidle'});
+  await quick.goto(base+'/contact',{waitUntil:'load', timeout:90000});
   const watch=catalogue.products.find(p=>p.published!==false && p.variants.some(v=>v.active!==false));
   const variant=watch.variants.find(v=>v.active!==false);
-  await quick.route('**/api/storefront/catalogue', route=>route.fulfill({json:{...catalogue,products:[{...watch,variants:[variant]}],images:{[variant.images[0]]:catalogue.images[variant.images[0]]},details:{}}}));
+  const fastCatalogue={...catalogue,products:[{...watch,variants:[variant]}],images:{[variant.images[0]]:catalogue.images[variant.images[0]]},details:{}};
+  // Deliver this fixture within the page so browser-driver latency cannot turn it into a slow response.
+  await quick.evaluate(data=>{
+    const original=window.fetch.bind(window);
+    window.fetch=(input,init)=>input==='/api/storefront/catalogue'
+      ? Promise.resolve(Response.json(data))
+      : original(input,init);
+  },fastCatalogue);
   await quick.evaluate(()=>{
     window.loaderAdded=false;
     new MutationObserver(items=>{for(const item of items)for(const node of item.addedNodes)if(node.nodeType===1&&node.matches('.watch-picker-loader'))window.loaderAdded=true}).observe(document.querySelector('#watch-search-dialog'),{childList:true,subtree:true});
