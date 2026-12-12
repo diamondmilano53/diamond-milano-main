@@ -16,6 +16,10 @@ test('Evolix Admin creates staff accounts with password confirmation and no pass
  assert.equal(owner.account.dashboard,'/admin/diamond-milano');assert.equal(manager.account.dashboard,'/admin/catalogue-staff');assert.equal(sales.account.dashboard,'/admin/order-staff');assert.equal(superUser.account.dashboard,'/admin/evolix');
 });
 test('Owner cannot create elevated accounts or edit Super Admin',async()=>{
+ const catalogTotals=(await call(manager,'get','/bootstrap')).body.totals;
+ const salesTotals=(await call(sales,'get','/bootstrap')).body.totals;
+ assert.deepEqual(Object.keys(catalogTotals).sort(),['products','variants']);
+ assert.deepEqual(Object.keys(salesTotals),['orders']);
  const body={username:'not-a-super',name:'Escalation',role:'SUPER_ADMIN',password:'Staff-only-password!',currentPassword:'Staff-only-password!'};
  assert.equal((await call(owner,'post','/staff',body)).status,403);assert.equal((await call(superUser,'post','/staff',{...body,currentPassword:secret})).status,403);
  assert.equal((await call(owner,'post','/staff',{...body,id:superUser.account.id,username:superUser.account.username,role:'CATALOG_MANAGER'})).status,403);

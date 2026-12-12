@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { products } = await getCatalogue();
   const finishes: MetadataRoute.Sitemap = [];
-  const paths = new Set(['/', '/our-story', '/contact', '/delivery', '/returns', '/warranty', '/privacy', '/terms', '/magazine', '/shopping-in-kuwait']);
+  const paths = new Set(['/', '/our-story', '/contact', '/delivery', '/returns', '/warranty', '/privacy', '/terms', '/magazine', '/shopping-in-kuwait', '/gallery']);
   for (const landing of availableLandings(products)) paths.add(landingPath(landing));
   for (const watch of products) {
     if (watch.published === false) continue;

@@ -1,0 +1,16 @@
+.watch-picker-region { position: relative; }
+.watch-picker-region:has(.watch-picker-loader) { min-height: 170px; }
+.watch-picker-loader {
+  --dm-face: #faf7ef;
+  --dm-metal: #dcd8c9;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: rgb(250 248 242 / 75%);
+  color: #17392c;
+}
+.watch-picker-loader svg { position: absolute; left: 50%; top: min(54%, 26dvh); transform: translate(-50%,-50%); width: clamp(112px, 12vw, 136px); filter: drop-shadow(0 3px 7px rgb(30 24 17 / 12%)); }
+.watch-picker-rotor { transform-box: view-box; transform-origin: center; transform: rotate(-16deg); animation: watch-picker-spin 1.45s linear infinite; }
+@keyframes watch-picker-spin { to { transform: rotate(344deg); } }
+@media (prefers-reduced-motion: reduce) { .watch-picker-rotor { animation: none; } }

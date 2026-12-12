@@ -11,10 +11,10 @@ router.get('/listings',access('listing-count'),async(req,res)=>res.json(await li
 router.get('/buyers',access('customers'),async(req,res)=>{
  const search='%'+String(req.query.search||'').trim().slice(0,150)+'%';
  const rows=(await db.query(`WITH contacts AS (
- SELECT 'order' kind,o.id,COALESCE(o.customer_name,'') name,COALESCE(o.customer_phone,'') phone,COALESCE(o.customer_email,'') email,o.whatsapp_details address,o.created_at occurred,o.order_number reference FROM orders o WHERE o.customer_details_deleted_at IS NULL
- UNION ALL SELECT 'account',c.id,c.name,c.phone,c.email,COALESCE((SELECT to_jsonb(a) FROM customer_addresses a WHERE a.customer_id=c.id ORDER BY a.is_default DESC,a.id DESC LIMIT 1),'{}'::jsonb),c.created_at,NULL FROM customers c
- ), identified AS (SELECT *,CASE WHEN phone<>'' THEN 'phone:'||regexp_replace(phone,'[^0-9]','','g') WHEN email<>'' THEN 'email:'||lower(email) ELSE kind||':'||id END identity FROM contacts), grouped AS (
- SELECT identity,(array_agg(name ORDER BY occurred DESC) FILTER(WHERE name<>''))[1] name,(array_agg(phone ORDER BY occurred DESC) FILTER(WHERE phone<>''))[1] phone,(array_agg(email ORDER BY occurred DESC) FILTER(WHERE email<>''))[1] email,(array_agg(address ORDER BY occurred DESC) FILTER(WHERE address IS NOT NULL AND address<>'{}'::jsonb))[1] address,COUNT(*) FILTER(WHERE kind='order')::int order_count,MAX(occurred) last_activity,MIN(occurred) created_at FROM identified GROUP BY identity)
+ SELECT 'order' kind,COALESCE('account:'||o.customer_id,'guest-order:'||o.id) identity,COALESCE(o.customer_name,'') name,COALESCE(o.customer_phone,'') phone,COALESCE(o.customer_email,'') email,o.whatsapp_details address,o.created_at occurred,o.order_number reference FROM orders o WHERE o.customer_details_deleted_at IS NULL
+ UNION ALL SELECT 'account','account:'||c.id,c.name,c.phone,c.email,COALESCE((SELECT to_jsonb(a) FROM customer_addresses a WHERE a.customer_id=c.id ORDER BY a.is_default DESC,a.id DESC LIMIT 1),'{}'::jsonb),c.created_at,NULL FROM customers c
+ ), grouped AS (
+ SELECT identity,(array_agg(name ORDER BY (kind='account') DESC,occurred DESC) FILTER(WHERE name<>''))[1] name,(array_agg(phone ORDER BY (kind='account') DESC,occurred DESC) FILTER(WHERE phone<>''))[1] phone,(array_agg(email ORDER BY (kind='account') DESC,occurred DESC) FILTER(WHERE email<>''))[1] email,(array_agg(address ORDER BY (kind='account') DESC,occurred DESC) FILTER(WHERE address IS NOT NULL AND address<>'{}'::jsonb))[1] address,COUNT(*) FILTER(WHERE kind='order')::int order_count,MAX(occurred) last_activity,MIN(occurred) created_at FROM contacts GROUP BY identity)
  SELECT *,COUNT(*) OVER()::int total FROM grouped WHERE COALESCE(name,'') ILIKE $1 OR COALESCE(phone,'') ILIKE $1 OR COALESCE(email,'') ILIKE $1 ORDER BY last_activity DESC LIMIT $2 OFFSET $3`,[search,...page(req.query)])).rows;
  res.json({buyers:rows,total:rows[0]?.total||0});
 });

@@ -4,7 +4,7 @@ const fail=message=>{throw Object.assign(new Error(message),{status:400})};
 const fils=n=>Math.round(Number(n)*require('../utils/money').scale());
 const matches=(p,target,ids)=>target==='ALL'||ids.includes(target==='PRODUCTS'?p.productId:target==='CATEGORIES'?p.category_id:p.brand_id);
 const saving=(price,d)=>Math.min(price,d.value_type==='PERCENT'?Math.round(price*Number(d.value)/100):fils(d.value));
-const customerKey=(id,phone)=>crypto.createHash('sha256').update(id?'customer:'+id:'phone:'+String(phone||'')).digest('hex');
+const customerKey=id=>id ? crypto.createHash('sha256').update('customer:'+id).digest('hex') : '';
 function calculate(d,lines,deliveryFils){
  const subtotal=lines.reduce((sum,p)=>sum+p.price_fils*p.qty,0);if(subtotal<fils(d.minimum_amount))return 0;
  if(d.type==='SHIPPING')return deliveryFils||0;

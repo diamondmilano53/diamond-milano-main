@@ -23,7 +23,9 @@ function specifications(sku, records=evidence.records) {
 }
 
 function publicProduct(product) {
- const variants=product.variants.map(variant=>({...variant,specifications:specifications(variant.sku),
+ const variants=product.variants.map(variant=>variant.active===false
+  ? {active:false,sku:'',dial:['',''],images:[],stock:0,price:null}
+  : ({...variant,specifications:specifications(variant.sku),
   ...(variant.aplus?{aplus:{...variant.aplus,description:publicPair(variant.aplus.description)}}:{})}));
  const active=variants.filter(variant=>variant.active!==false);
  const common=field=>active.length&&active.every(v=>v.specifications[field]?.[0]===active[0].specifications[field]?.[0])?active[0].specifications[field]?.[0]:null;

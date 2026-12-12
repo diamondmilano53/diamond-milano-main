@@ -12,6 +12,23 @@ test('the dashboard and protected native controls use the same real catalogue',a
  assert.equal((await call('patch','/native/settings',{general:{name:'Do not apply'}},'incorrect')).status,403);
  assert.equal((await request(app).get('/api/storefront/admin/control/buyers')).status,401);
 });
+
+test('public media follows published finishes and homepage selections',async()=>{
+ const key='unused-library-image';
+ await db.query('INSERT INTO storefront_media(key,url,metadata) VALUES($1,$2,$3)',[key,'/media/test-unassigned.webp','{}']);
+ const catalog=await request(app).get('/api/storefront/catalogue');
+ assert.equal(catalog.status,200);
+ assert.ok(!(key in catalog.body.images));
+ assert.ok(!(key in catalog.body.details));
+ const {products,images}=catalog.body;
+ for(const watch of products){
+  for(const finish of watch.variants){
+   if(finish.active)assert.ok(finish.images.length && finish.images.every(key=>images[key]),finish.sku);
+   else {assert.equal(finish.sku,'');assert.deepEqual(finish.images,[]);}
+  }
+ }
+ assert.ok((await call('get','/products')).body.images[key]);
+});
 test('counts physical stock once, including unlisted stock and a tracked zero',async()=>{
  const ids=product.variants.slice(0,3).map(v=>v.nativeId);
  try {

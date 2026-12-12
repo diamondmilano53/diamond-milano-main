@@ -20,7 +20,22 @@ async function load(admin=false,connection=db){
   for(const v of finishes)v.modelName=[identity.publicName(p.sku,p.name_en||p.name_ar,v),identity.publicName(p.sku,p.name_en||p.name_ar,v,true)];
   return {collection:'Everyday Icons',styleCategories:['Classic'],specs:{movement:null,caseSizeMm:null,strapMaterial:null,bandStyle:'Bracelet'},...meta,id:p.store_key||'product-'+p.id,nativeId:p.id,slug:p.slug,sku:p.sku,name:identity.publicName(p.sku,p.name_en||p.name_ar),description:[p.short_description_en,p.short_description_ar],category:'review',brand:finishes.every(v=>v.brand===finishes[0]?.brand)?finishes[0]?.brand:null,published:p.status==='ACTIVE',stockStatus:p.stock_status,variants:finishes};
  }).filter(p=>admin||p.variants.some(v=>v.active)).map(p=>admin?p:content.publicProduct(p));
- return {products,images:admin?images:Object.fromEntries(Object.entries(images).map(([k,v])=>[k,v.url])),details:Object.fromEntries(Object.entries(images).map(([k,v])=>[k,v.detail||{width:v.width||1000,height:v.height||1300}]))};
+ let media=Object.entries(images);
+ if(!admin){
+  const home=await require('./commerce-settings').getSettings('storefront_content',connection);
+  const publicKeys=new Set(['120',home.heroImage,home.bannerImage]);
+  for(const product of products){
+   publicKeys.add(product.modelImage || 'model-'+product.id);
+   for(const variant of product.variants){
+    if(!variant.active)continue;
+    for(const key of variant.images)publicKeys.add(key);
+    publicKeys.add(variant.wristImage);
+    for(const role of ['dialImage','braceletImage','backImage','bannerImage','detailImage'])publicKeys.add(variant.aplus?.[role]);
+   }
+  }
+  media=media.filter(([key])=>publicKeys.has(key));
+ }
+ return {products,images:admin?images:Object.fromEntries(media.map(([k,v])=>[k,v.url])),details:Object.fromEntries(media.map(([k,v])=>[k,v.detail||{width:v.width||1000,height:v.height||1300}]))};
 }
 function validate(body,images){
  if(!body||typeof body!=='object'||Array.isArray(body))fail('A watch is required.');

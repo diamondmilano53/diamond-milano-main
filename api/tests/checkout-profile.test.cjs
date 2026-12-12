@@ -15,6 +15,12 @@ test('checkout creates a private account, remembers its address and retries with
  const cookie=saved.headers['set-cookie'].find(v=>v.startsWith('ecommerce_customer='));assert.match(cookie,/HttpOnly/);assert.match(cookie,/Max-Age=2592000/);
  const profile=await agent.get('/api/account/me');assert.equal(profile.status,200);customerId=profile.body.customer.id;assert.equal(profile.body.customer.checkout_account,true);assert.equal(profile.body.customer.email,null);assert.equal(profile.body.address.street,details.street);assert.equal(profile.body.address.apartment,'3');assert.equal(profile.body.customer.contact_email,details.email);
  const retry=await headers(agent.post('/api/storefront/orders')).send(payload);assert.equal(retry.status,201,JSON.stringify(retry.body));assert.equal(retry.body.id,firstOrder.id);
+ for(const route of ['/api/account/orders/','/api/orders/']){
+  const response=await agent.get(route+firstOrder.id);
+  assert.equal(response.status,200);
+  assert.equal(response.body.order.order_number,firstOrder.id);
+  assert.equal(Object.hasOwn(response.body.order,'owner_note'),false);
+ }
  assert.equal((await agent.get('/api/account/orders')).body.length,1);
  assert.equal((await db.query('SELECT COUNT(*)::int n FROM customers WHERE id=$1',[customerId])).rows[0].n,1);
 });
