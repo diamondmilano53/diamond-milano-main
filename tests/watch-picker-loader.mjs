@@ -12,7 +12,8 @@ try {
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: width===390?'reduce':'no-preference' });
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
-    await page.goto(base + '/contact', {waitUntil:'load', timeout:90000});
+    await page.goto(base + '/collection', {waitUntil:'domcontentloaded', timeout:90000});
+    await page.locator('.collection-page[data-ready=true]').waitFor();
     const dialog = page.locator('#watch-search-dialog');
     const open = () => page.locator('[aria-controls="watch-search-dialog"]').first().click();
     const close = () => dialog.locator('.dialog-heading button').click();
