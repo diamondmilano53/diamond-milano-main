@@ -70,7 +70,8 @@ try {
     await page.close();
   }
   const quick=await browser.newPage();
-  await quick.goto(base+'/contact',{waitUntil:'load', timeout:90000});
+  await quick.goto(base+'/collection',{waitUntil:'domcontentloaded', timeout:90000});
+  await quick.locator('.collection-page[data-ready=true]').waitFor();
   const watch=catalogue.products.find(p=>p.published!==false && p.variants.some(v=>v.active!==false));
   const variant=watch.variants.find(v=>v.active!==false);
   const fastCatalogue={...catalogue,products:[{...watch,variants:[variant]}],images:{[variant.images[0]]:catalogue.images[variant.images[0]]},details:{}};
