@@ -1,1 +1,2 @@
-import {Comparison} from '@/components/bag';export const metadata={title:'Compare Watches'};export default function Page(){return <Comparison/>}
+import {privatePageRobots} from '@/lib/search-metadata';
+import {Comparison} from '@/components/bag';export const metadata={robots:privatePageRobots,title:'Compare Watches'};export default function Page(){return <Comparison/>}

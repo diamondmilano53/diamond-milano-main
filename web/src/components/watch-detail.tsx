@@ -34,13 +34,12 @@ export function WatchDetail({watch:initialWatch, initialVariant}:{watch:Watch; i
     const observer=new IntersectionObserver(([entry])=>setSticky(!entry.isIntersecting),{rootMargin:'-80px 0px 0px',threshold:0});
     observer.observe(button);return()=>observer.disconnect();
   },[]);
-  useEffect(()=>{document.title=title+' · '+finish+' · Diamond Milano'},[title,finish]);
   useEffect(()=>{
     const element=informationRoot.current;if(!element)return;
     const observer=new ResizeObserver(()=>element.style.setProperty('--information-height',element.offsetHeight+'px'));
     observer.observe(element);return()=>observer.disconnect();
   },[]);
-  function select(i:number){setIndex(i);setPhoto(0);setQuantity('1');router.replace(finishHref(watch,i),{scroll:false})}
+  function select(i:number){setIndex(i);setPhoto(0);setQuantity('1');router.replace(finishHref(watch,i,arabic),{scroll:false})}
   function showPhoto(i:number){setPhoto(i);requestAnimationFrame(()=>galleryRoot.current?.scrollIntoView({block:'start',behavior:'instant'}))}
   function add(){
     if(variant.active===false||variant.stock===0||!quantityInput.current?.reportValidity())return;
@@ -84,7 +83,7 @@ export function WatchDetail({watch:initialWatch, initialVariant}:{watch:Watch; i
       <details className="specifications" open><summary>{t('Product details','تفاصيل المنتج')}<Icon name="plus" size={16}/></summary>
         <dl>{specifications.map(([label,value])=><div key={label}><dt>{label}</dt><dd><bdi>{value}</bdi></dd></div>)}</dl>
         {missing.length>0&&<div className="product-information-gap" data-missing-specs={missing.length}><p className="small">{t('These details are not yet provided for this finish: ','لم تُقدَّم بعد المعلومات التالية لهذه النسخة: ')}{missing.map(field=>specificationLabel(field,arabic)).join(arabic?'، ':', ')}. {t('Please ask our team before ordering.','يرجى سؤال فريقنا قبل الطلب.')}</p><a className="text-link" href={primaryWhatsApp+'?text='+encodeURIComponent(t('Please send product specifications, sizing and warranty terms for ','يرجى إرسال المواصفات والمقاس وشروط الضمان لـ ')+quote)} target="_blank" rel="noreferrer">{t('Ask about this watch','اسأل عن هذه الساعة')} ↗</a></div>}
-        <a className="text-link finish-share" href={finishHref(watch,index)}>{t('Link to this finish','رابط هذا اللون')} ↗</a>
+        <a className="text-link finish-share" href={finishHref(watch,index,arabic)}>{t('Link to this finish','رابط هذا اللون')} ↗</a>
       </details>
     </div></div>
     <section className="finish-aplus product-story" data-sku={variant.sku}>

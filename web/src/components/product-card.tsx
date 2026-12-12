@@ -11,7 +11,7 @@ export function ProductCard({watch,onWrist=false,variantIndex,choices}:{watch:Wa
   const {catalog,wishlist,compare,toggleWishlist,toggleCompare,arabic,t}=useShop();
   const [chosen,setChosen]=useState<number|null>(null);
   const index=chosen!==null&&choices?.includes(chosen)?chosen:variantIndex??firstFinish(watch);
-  const variant=watch.variants[index], key=finishKey(watch,index), link=finishHref(watch,index);
+  const variant=watch.variants[index], key=finishKey(watch,index), link=finishHref(watch,index,arabic);
   const finish=variant.dial[Number(arabic)], title=productTitle(watch,variant,arabic), name=title+' · '+finish;
   const isJustDateEdition=watch.id==='juste'&&['men','women'].includes(variant.gender||'');
   const modelName=title;

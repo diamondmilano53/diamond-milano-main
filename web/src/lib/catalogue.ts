@@ -28,7 +28,7 @@ export const genderOf = (_watch: Watch, variant: Variant): Gender => variant.gen
 export const matchesAudience=(watch:Watch,variant:Variant,audience:string)=>genderOf(watch,variant)===audience||(audience==='unisex'&&variant.alsoUnisex===true);
 export const finishKey = (watch: Watch, index: number) => watch.id + ':' + watch.variants[index].sku;
 export const publicSlug=(watch:Watch)=>watch.id==='timeme'?'time-me-sport-watch':watch.slug;
-export const finishHref = (watch: Watch, index: number) => '/watches/' + publicSlug(watch) + '?sku=' + encodeURIComponent(watch.variants[index].sku);
+export const finishHref = (watch: Watch, index: number, arabic = false) => (arabic ? '/ar/watches/' : '/watches/') + publicSlug(watch) + '?sku=' + encodeURIComponent(watch.variants[index].sku);
 export function resolveFinish(watch: Watch, query: {sku?: string; variant?: string}) {
   if (query.sku!==undefined) return watch.variants.findIndex(v=>v.sku===query.sku&&v.active!==false);
   if (query.variant!==undefined) {
