@@ -57,9 +57,10 @@ function CampaignFilm({onError}:{onError:()=>void}){
   };
  },[]);
  return <>
+  <link rel="preload" as="image" href={filmPath+'.webp'} fetchPriority="high"/>
   <video ref={video} aria-hidden="true" muted playsInline loop preload="none"
     poster={filmPath+'.webp'} disablePictureInPicture>
-   <source media="(max-aspect-ratio: 1/1)" src={filmPath+'-mobile.mp4'} type="video/mp4"/>
+   <source media="(max-aspect-ratio: 1/1)" src={filmPath+'-mobile.mp4?v=2'} type="video/mp4"/>
    <source src={filmPath+'.mp4'} type="video/mp4" onError={onError}/>
   </video>
   {loading&&<WatchPickerLoader label={t('Loading the Diamond Milano film','جارٍ تحميل فيديو دايموند ميلانو')}/>}

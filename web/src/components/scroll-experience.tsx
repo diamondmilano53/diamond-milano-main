@@ -41,12 +41,16 @@ function BrandEmblem(){
 export function ScrollWatchStory(){
  const {catalog,t,arabic}=useShop(),lang=Number(arabic);
  const rows=exactFinishes(catalog,['DM-002-01','DM-002-03','DM-002-14']);
- const root=useRef<HTMLElement>(null),[chosen,setChosen]=useState(0);
+ const root=useRef<HTMLElement>(null),[chosen,setChosen]=useState(0),[warmScenes,setWarmScenes]=useState(false);
  useEffect(()=>{
   const element=root.current;if(!element)return;
   const change=(event:Event)=>setChosen((event as CustomEvent<number>).detail);
   element.addEventListener('dm:scenechange',change);
-  return()=>element.removeEventListener('dm:scenechange',change);
+  const observer=new IntersectionObserver(([entry])=>{
+   if(entry.isIntersecting){setWarmScenes(true);observer.disconnect()}
+  },{rootMargin:'900px 0px'});
+  observer.observe(element);
+  return()=>{element.removeEventListener('dm:scenechange',change);observer.disconnect()};
  },[]);
  if(!rows.length)return null;
  const current=Math.min(chosen,rows.length-1),row=rows[current];
@@ -56,11 +60,11 @@ export function ScrollWatchStory(){
    <div className="scroll-watch-copy"><p className="eyebrow">{t('The signature edit','مختارات البصمة')}</p><h2 id="signature-motion-heading"><MotionLines lines={[t('Your signature.','بصمتك.'),t('In every shade.','بكل لون.')]} /></h2><p>{t('Explore the finishes. Find the one that feels like you.','استكشف الألوان. واعثر على ما يشبهك.')}</p><BrandEmblem/><p className="motion-scroll-cue">{t('Scroll to explore · or choose a finish','مرّر للاستكشاف · أو اختر لوناً')} <span aria-hidden="true">↓</span></p></div>
    <div className="scroll-watch-gallery">
     <div className="motion-focus-frame" data-motion-effect="3d-card-zoom"><span className="focus-corner corner-start" aria-hidden="true"/><span className="focus-corner corner-end" aria-hidden="true"/>
-     <div className="motion-photo-stack">{rows.map((item,i)=><div key={item.variant.sku} className="motion-photo" data-active={i===current} aria-hidden={i!==current}><Image src={watchImage(catalog,item.watch,item.index)} alt={productTitle(item.watch,item.variant,arabic)+' · '+item.variant.dial[lang]+' · '+item.variant.sku} width={1122} height={1402} unoptimized loading="eager"/></div>)}</div>
+     <div className="motion-photo-stack">{rows.map((item,i)=><div key={item.variant.sku} className="motion-photo" data-active={i===current} aria-hidden={i!==current}><picture style={{display:'contents'}}>{catalog.details[item.variant.images[0]]?.cardImage&&<source media="(max-width:700px)" srcSet={catalog.details[item.variant.images[0]].cardImage}/>}<Image src={watchImage(catalog,item.watch,item.index)} alt={productTitle(item.watch,item.variant,arabic)+' · '+item.variant.dial[lang]+' · '+item.variant.sku} width={1122} height={1402} unoptimized loading={warmScenes?'eager':'lazy'}/></picture></div>)}</div>
      <span className="motion-scene-count" aria-hidden="true"><bdi>{String(current+1).padStart(2,'0')} / {String(rows.length).padStart(2,'0')}</bdi></span>
     </div>
     <div className="motion-watch-info" aria-live="off"><div><p className="eyebrow">{brandLabel(row.variant,arabic)}</p><h3>{productTitle(row.watch,row.variant,arabic)}</h3><p>{row.variant.dial[lang]}</p><bdi className="motion-watch-price">{priceLabel(row.variant,arabic)}</bdi></div><Link className="text-link motion-watch-link" href={finishHref(row.watch,row.index,arabic)} data-sku={row.variant.sku}>{t('Explore this watch','استكشف هذه الساعة')}<Icon name="arrow" size={18}/></Link></div>
-    <div className="motion-finish-choices" role="group" aria-label={t('Choose a finish','اختر لوناً')}>{rows.map((item,i)=><button key={item.variant.sku} type="button" aria-pressed={i===current} onClick={()=>choose(i)} aria-label={item.variant.dial[lang]+' · '+item.variant.sku}><Image src={watchImage(catalog,item.watch,item.index)} alt="" width={32} height={40} unoptimized/><span>{item.variant.dial[lang]}</span></button>)}</div>
+    <div className="motion-finish-choices" role="group" aria-label={t('Choose a finish','اختر لوناً')}>{rows.map((item,i)=><button key={item.variant.sku} type="button" aria-pressed={i===current} onClick={()=>choose(i)} aria-label={item.variant.dial[lang]+' · '+item.variant.sku}><Image src={catalog.details[item.variant.images[0]]?.cardImage||watchImage(catalog,item.watch,item.index)} alt="" width={32} height={40} unoptimized/><span>{item.variant.dial[lang]}</span></button>)}</div>
    </div>
   </div>
  </section>;

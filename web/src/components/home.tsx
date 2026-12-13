@@ -30,7 +30,7 @@ export function Home() {
     <section className="container shopping-section" id="categories" aria-labelledby="shortcuts-heading">
       <div className="section-heading"><h2 id="shortcuts-heading">{t('Find your next watch','اعثر على ساعتك القادمة')}</h2><Link className="text-link" href="/collection">{t('All watches','كل الساعات')}<Icon name="arrow" size={17}/></Link></div>
       <div className="shopping-shortcuts">{shortcuts.map(({key,label,row,href})=><Link className="shopping-shortcut" key={key} href={href} data-shortcut={key} data-sku={row.variant.sku}>
-        <div><Image src={['men','women'].includes(key)?'/editorial/category-'+key+'-portrait-v1.webp':watchImage(catalog,row.watch,row.index)} alt="" width={250} height={280} sizes="(max-width:700px) 29vw, 15vw" unoptimized/></div>
+        <div><Image src={['men','women'].includes(key)?'/editorial/category-'+key+'-portrait-v1.webp':catalog.details[row.variant.images[0]]?.cardImage||watchImage(catalog,row.watch,row.index)} alt="" width={250} height={280} sizes="(max-width:700px) 29vw, 15vw" unoptimized/></div>
         <span>{label[lang]}<Icon name="arrow" size={15}/></span>
         {startingPrice(key)}
       </Link>)}</div>
@@ -38,7 +38,7 @@ export function Home() {
     <ClientCare/>
 
 
-    {giftImageAvailable&&<aside className="container gulf-gift-banner"><div><p className="eyebrow">{t('Gift ideas','أفكار هدايا')}</p><h2>{t('A moment worth marking.','لحظة تستحق أن تُخلَّد.')}</h2><p>{t('Choose a watch with someone special in mind.','اختر ساعة لشخص له مكانة خاصة.')}</p><Link className="button" href="/collection?edit=gifts">{t('Explore gift ideas','استكشف أفكار الهدايا')}<Icon name="arrow" size={17}/></Link></div><div className="gift-banner-art"><Image src="/catalogue/aplus-r04-v02.webp" alt={t('Crash · gold and black finish · DM-003-01','كراش · لون ذهبي وأسود · DM-003-01')} width={1122} height={1402} sizes="(max-width:700px) 50vw, 28vw" unoptimized/></div></aside>}
+    {giftImageAvailable&&<aside className="container gulf-gift-banner"><div><p className="eyebrow">{t('Gift ideas','أفكار هدايا')}</p><h2>{t('A moment worth marking.','لحظة تستحق أن تُخلَّد.')}</h2><p>{t('Choose a watch with someone special in mind.','اختر ساعة لشخص له مكانة خاصة.')}</p><Link className="button" href="/collection?edit=gifts">{t('Explore gift ideas','استكشف أفكار الهدايا')}<Icon name="arrow" size={17}/></Link></div><div className="gift-banner-art"><picture style={{display:'contents'}}>{catalog.details['aplus-r04-v02']?.cardImage&&<source media="(max-width:700px)" srcSet={catalog.details['aplus-r04-v02'].cardImage}/>}<Image src="/catalogue/aplus-r04-v02.webp" alt={t('Crash · gold and black finish · DM-003-01','كراش · لون ذهبي وأسود · DM-003-01')} width={1122} height={1402} sizes="(max-width:700px) 50vw, 28vw" unoptimized/></picture></div></aside>}
 
     {featured.length>0&&<section className="section featured-section container" aria-labelledby="featured-heading">
       <div className="section-heading"><div><p className="eyebrow">{t('Selected by Diamond Milano','مختارات دايموند ميلانو')}</p><h2 id="featured-heading">{t('Featured watches','ساعات مختارة')}</h2></div><Link className="text-link" href="/collection?edit=bestsellers">{t('View the edit','اعرض المختارات')}<Icon name="arrow" size={17}/></Link></div>
