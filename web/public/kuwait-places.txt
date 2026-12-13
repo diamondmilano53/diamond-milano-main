@@ -1,0 +1,9 @@
+Kuwait location suggestions
+
+Selected and adapted from Kuwait Administrative Divisions, Open Admin Data
+https://github.com/open-admin-data/kuwait-administrative-divisions
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Normalized spelling, combined subareas, and added common names and search aliases.
+Suggestions are optional. Enter the delivery address manually if needed.

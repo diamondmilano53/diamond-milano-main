@@ -11,7 +11,8 @@ try{
   await context.route('**/api/storefront/orders',route=>{if(route.request().method()==='POST'){posts++;return route.abort()}return route.continue()});
   const fits=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow '+width+' '+locale+' '+page.url());
   await page.goto(store,{waitUntil:'networkidle'});await page.locator('html[lang="'+locale+'"]').waitFor();await fits();
-  assert.equal(await page.locator('.campaign-controls').count(),0);assert.equal(await page.locator('.gulf-campaign').getAttribute('data-campaign-sku'),'DM-002-01');
+  assert.equal(await page.locator('.campaign-controls,.hero-art video[controls]').count(),0);
+  assert.equal(await page.locator('.gulf-campaign[data-slide="film"] video[loop]').count(),1);
   const title=await page.locator('.gulf-campaign h1').boundingBox(),copy=await page.locator('.gulf-campaign .hero-copy').boundingBox();assert.ok(title.width<=copy.width,'Static hero headline fits');
   await page.locator('.gulf-campaign').screenshot({path:'output/gulf-redesign/campaign-'+width+'-'+locale+'.png',style:'.site-header,.mobile-store-dock,.gulf-whatsapp{visibility:hidden!important}'});
   if(width<=768){

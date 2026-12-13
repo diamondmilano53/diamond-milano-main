@@ -1,0 +1,115 @@
+/* The film is centred on the dial. Keep type in the shaded edge, without
+   reflecting the dial when the interface changes direction. */
+html.gulf-mode .home-hero.campaign-film {
+  --film-edge: #091722;
+  --film-flow: to right;
+  direction: inherit;
+  overflow: hidden;
+  margin: 0;
+  height: calc(100svh - 36px);
+  min-height: 440px;
+  max-height: none;
+  background: var(--film-edge);
+  color: #fffdf6;
+}
+html.gulf-mode[dir=rtl] .home-hero.campaign-film { --film-flow: to left }
+.home-hero.campaign-film .hero-art {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  background: var(--film-edge);
+}
+.campaign-film video {
+  pointer-events: none;
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 79%;
+  height: 100%;
+  object-fit: cover;
+}
+.campaign-film .watch-picker-loader {
+  background: rgb(7 21 32 / 58%);
+  backdrop-filter: blur(7px);
+  --dm-metal: #d7c6a7;
+}
+.campaign-film .watch-picker-loader svg {
+  left: 63%;
+  top: 50%;
+  width: clamp(100px, 11vw, 152px);
+  filter: drop-shadow(0 8px 24px #03121c70);
+}
+[dir=rtl] .campaign-film .watch-picker-loader svg { left: 37% }
+.campaign-film .hero-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(#040e1ddd, #07152180 10%, transparent 26%),
+    linear-gradient(var(--film-flow),var(--film-edge) 21%,#091722eb 28%,#0917229c 39%,transparent 60%),
+    linear-gradient(transparent 77%,#04131f55);
+}
+html.gulf-mode .home-hero.campaign-film .hero-copy {
+  pointer-events: none;
+  width: fit-content;
+  height: 100%;
+  margin: 0;
+  padding: 64px 0 0;
+  padding-inline-start: clamp(32px,6vw,150px);
+  justify-content: center;
+  background: transparent;
+  color: inherit;
+}
+html.gulf-mode .home-hero.campaign-film .hero-copy h1 {
+  font-size: clamp(38px,4.65vw,98px);
+  max-width: none;
+  color: inherit;
+}
+.home-hero.campaign-film .hero-copy p { color: #f2efe7 }
+.home-hero.campaign-film .hero-copy .hero-shop-button {
+  pointer-events: auto;
+  border-radius: 4px;
+  color: #10281f;
+  background: #fffdf6;
+  border-color: transparent;
+}
+.home-hero.campaign-film .hero-copy .hero-shop-button:hover { background: #e9e2d2 }
+/* Keep the logo and controls legible as the bright dial scrolls behind them. */
+html.gulf-mode:has(.campaign-film) .site-header.floating-header[data-home-overlay=true][data-hero-visible=true][data-scrolled=true] {
+  background: var(--header-surface, #091722);
+}
+@media (max-aspect-ratio: 1/1), (max-width: 700px) and (orientation: portrait) {
+  .home-hero.campaign-film .watch-picker-loader svg { left: 50%; top: 36% }
+  .campaign-film video { width: 100%; height: 77%; }
+  .campaign-film .hero-art::after {
+    background: linear-gradient(#06111ff2, #06111f66 12%, transparent 24%,transparent 41%,#09172275 55%,var(--film-edge) 76%);
+  }
+  html.gulf-mode .home-hero.campaign-film .hero-copy {
+    justify-content: flex-end;
+    padding: 0 6vw calc(106px + env(safe-area-inset-bottom));
+    width: 100%;
+  }
+  html.gulf-mode .home-hero.campaign-film .hero-copy h1 {
+    font-size: clamp(35px,min(11vw,5.6svh),68px);
+    margin-top: 10px;
+  }
+  .home-hero.campaign-film .hero-copy p:not(.eyebrow) { display: none }
+  .home-hero.campaign-film .hero-copy .hero-shop-button { margin-top: 18px }
+}
+@media (max-height: 650px) {
+  .home-hero.campaign-film .hero-copy p { display: none }
+  .home-hero.campaign-film .hero-copy .hero-shop-button { margin-top: 12px }
+}
+@media (max-height: 680px) and (orientation: portrait) {
+  .campaign-film video { height: 67% }
+  .campaign-film .hero-art::after {
+    background: linear-gradient(#06111ff2, #06111f77 13%, transparent 25%,transparent 40%,var(--film-edge) 67%);
+  }
+  html.gulf-mode .home-hero.campaign-film .hero-copy { padding-bottom: calc(88px + env(safe-area-inset-bottom)) }
+}
+@media (orientation: landscape) and (max-width: 1000px) {
+  html.gulf-mode .home-hero.campaign-film .hero-copy { padding-block: 60px }
+  .home-hero.campaign-film .hero-copy p:not(.eyebrow) { display: none }
+}

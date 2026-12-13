@@ -30,6 +30,8 @@ export function attachStorefrontScroll(){
     if(information&&!matchMedia('(min-width:701px)').matches)continue;
     const parent=element.closest<HTMLElement>(gallery?'.product-photo-stack':information?'.product-layout':story?'.scroll-watch-story':poster?'.collection-features':'.bag-layout,.checkout-layout,.account-entry');
     if(!parent||parent.offsetHeight<=element.offsetHeight+12)continue;
+    // A stacked summary would slide over the form and block taps on mobile.
+    if(element.matches('.checkout-selection,.bag-summary')&&getComputedStyle(parent).flexDirection.startsWith('column'))continue;
     const original=element.style.translate;
     const offset=()=>information?Math.min(header()+12,innerHeight-element.offsetHeight-24):header()+(gallery?12+Number(element.style.getPropertyValue('--photo-index'))*7:poster&&element.previousElementSibling?34:18);
     // Individual translate preserves the existing perspective artwork and React's DOM.

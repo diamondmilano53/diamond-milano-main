@@ -13,7 +13,7 @@ try{
   await context.route('**/api/storefront/orders',route=>route.abort());
   await page.goto(preview.store,{waitUntil:'networkidle'});await page.locator('html[lang="'+locale+'"]').waitFor();await page.waitForFunction(()=>document.documentElement.dataset.cinematicMotion);await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(250);
   assert.equal(await page.locator('.campaign-controls').count(),0);assert.equal(await page.locator('.campaign-dots').count(),0);
-  assert.equal(await page.locator('.gulf-campaign').getAttribute('data-campaign-sku'),'DM-002-01');
+  assert.equal(await page.locator('.gulf-campaign video[loop][playsinline]').count(),1);
   const arc=page.locator('.arc-watch-viewport'),section=page.locator('#watch-arc'),card=page.locator('.arc-card-shell').nth(2);
   await arc.waitFor({state:'attached'});await page.waitForFunction(()=>document.querySelector('.arc-watch-viewport').dataset.scrollDriven==='true');
   const sectionTop=await section.evaluate(el=>scrollY+el.getBoundingClientRect().top);
@@ -33,7 +33,7 @@ try{
   const reducedBefore=await arc.evaluate(el=>el.scrollLeft);await jump(sectionTop+130);assert.ok(Math.abs((await arc.evaluate(el=>el.scrollLeft))-reducedBefore)<2,'Reduced motion disables page-driven horizontal movement');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));assert.deepEqual(errors,[]);
   report.push({width,locale,scrollDown:'right',scrollUp:'left',reversible:true,buttons:true,keyboard:true,reducedMotion:true,heroControlsRemoved:true,errors});
-  if(width===768&&locale==='en'){const hero=await page.locator('.gulf-campaign').getAttribute('data-slide');await page.waitForTimeout(5300);assert.equal(await page.locator('.gulf-campaign').getAttribute('data-slide'),hero,'Hero remains still without controls')}
+  assert.equal(await page.locator('.gulf-campaign video[controls],.gulf-campaign button').count(),0);
   await context.close();console.log('PASS page-linked arc',width,locale);
  }
  await writeFile(output+'/validation.json',JSON.stringify(report,null,2));

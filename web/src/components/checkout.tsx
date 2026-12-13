@@ -4,6 +4,9 @@ import Image from 'next/image';
 import {useEffect,useRef,useState} from 'react';
 import {useShop} from './shop';
 import {Icon} from './icon';
+import type {CountryCode} from 'libphonenumber-js/min';
+import {CheckoutPhone,parseCheckoutPhone} from './checkout-phone';
+import {CheckoutPlace} from './checkout-place';
 import {brandLabel,productTitle,priceLabel,watchImage,subtotalLabel} from '@/lib/catalogue';
 
 export const checkoutFields=[
@@ -35,6 +38,7 @@ export function Checkout(){
  const [errors,setErrors]=useState<Record<string,string>>({}),[busy,setBusy]=useState(false),[complete,setComplete]=useState(false),[message,setMessage]=useState(''),[reference,setReference]=useState('');
  const requestKey=useRef(''),messageBox=useRef<HTMLTextAreaElement>(null),formRef=useRef<HTMLFormElement>(null),startedEditing=useRef(false),submitting=useRef(false);
  const [saveDetails,setSaveDetails]=useState(true);
+ const [phoneCountry,setPhoneCountry]=useState<CountryCode>('KW');
  useEffect(()=>{
   let active=true;
   async function fillProfile(){
@@ -43,7 +47,13 @@ export function Checkout(){
     const response=await fetch('/api/account/me',{credentials:'same-origin'});if(!response.ok)return;const {customer,address}=await response.json();
     if(!active||startedEditing.current||!formRef.current)return;
     const a=address||{},values={fullName:customer.name,phone:customer.phone,email:customer.contact_email||customer.email,country:a.country,city:a.region,area:a.area,block:a.block,street:a.street,building:a.building,floor:a.floor,unit:a.apartment,postal:a.postal_code,notes:a.notes};
-    for(const [key,value] of Object.entries(values)){const input=formRef.current.elements.namedItem(key);if((input instanceof HTMLInputElement||input instanceof HTMLTextAreaElement)&&typeof value==='string'&&value)input.value=value}
+    for(const [key,value] of Object.entries(values)){
+     const input=formRef.current.elements.namedItem(key);
+     if(!(input instanceof HTMLInputElement||input instanceof HTMLTextAreaElement)||typeof value!=='string'||!value)continue;
+     const parsed=key==='phone'?parseCheckoutPhone(value,'KW'):undefined;
+     if(parsed?.country){setPhoneCountry(parsed.country);input.value=parsed.nationalNumber}
+     else input.value=value;
+    }
    }catch{/* Guest checkout remains available when profile loading fails. */}
   }
   void fillProfile();return()=>{active=false};
@@ -67,7 +77,9 @@ export function Checkout(){
     const combinedNotes=[String(details.notes||''),giftMessage?t('Gift message: ','رسالة الهدية: ')+giftMessage:''].filter(Boolean).join(' | ');
     if(combinedNotes.length>300)issues.notes=t('Keep delivery notes and the gift message within 300 characters together.','اجعل ملاحظات التوصيل ورسالة الهدية في حدود 300 حرف معاً.');else details.notes=combinedNotes;
     details.consent=values.get('consent')==='on';if(!details.consent)issues.consent=t('Please agree before continuing.','يرجى الموافقة قبل المتابعة.');
-    const phone=String(details.phone).replace(/[٠-٩]/g,n=>String(n.charCodeAt(0)-1632)).replace(/[۰-۹]/g,n=>String(n.charCodeAt(0)-1776));if(!/^\+?[\d ().-]+$/.test(phone)||phone.replace(/\D/g,'').length<8||phone.replace(/\D/g,'').length>15)issues.phone=t('Enter a valid phone number.','أدخل رقم هاتف صحيحاً.');
+    const phone=parseCheckoutPhone(String(details.phone),phoneCountry);
+    if(phone)details.phone=phone.number;
+    else issues.phone=t('Check the country code and phone number.','تحقّق من رمز الدولة ورقم الهاتف.');
     setErrors(issues);if(Object.keys(issues).length){form.querySelector<HTMLInputElement>('[name="'+Object.keys(issues)[0]+'"]')?.focus();return}
     submitting.current=true;setBusy(true);try{
      requestKey.current||=crypto.randomUUID();const response=await fetch('/api/storefront/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({details,items:cart,requestKey:requestKey.current,saveDetails,profileNotes})}),order=await response.json();
@@ -79,7 +91,22 @@ export function Checkout(){
     }catch(error){setErrors({form:error instanceof Error?error.message:'Please try again.'})}finally{submitting.current=false;setBusy(false)}
    }}>
     <p className="small muted">{t('Fields marked * are required.','الحقول المميّزة بعلامة * مطلوبة.')}</p>
-    {addressGroups.map(([section,fields])=>{return <fieldset key={section} className="checkout-group"><legend>{section==='contact'?t('Contact details','بيانات التواصل'):section==='delivery'?t('Delivery address','عنوان التوصيل'):t('Additional address details (optional)','تفاصيل العنوان الإضافية (اختياري)')}</legend><div className="checkout-fields">{fields.map(([key,en,ar,autocomplete,max,required])=><label className={['notes','fullName'].includes(key)?'full-field':''} key={key} htmlFor={'checkout-'+key}>{t(en,ar)}{required?' *':''}{key==='notes'?<textarea id={'checkout-'+key} name={key} maxLength={max} autoComplete={autocomplete}/>:<input id={'checkout-'+key} name={key} dir={key==='phone'||key==='email'?'ltr':'auto'} required={required} aria-required={required} type={key==='phone'?'tel':key==='email'?'email':'text'} minLength={key==='fullName'?2:undefined} maxLength={max} autoComplete={autocomplete} defaultValue={key==='country'?'Kuwait':''} aria-invalid={Boolean(errors[key])} aria-describedby={'checkout-'+key+'-error'}/>}<span id={'checkout-'+key+'-error'} className="field-error">{errors[key]}</span></label>)}</div></fieldset>})}
+    {addressGroups.map(([section,fields])=><fieldset key={section} className="checkout-group">
+     <legend>{section==='contact'?t('Contact details','بيانات التواصل'):section==='delivery'?t('Delivery address','عنوان التوصيل'):t('Additional address details (optional)','تفاصيل العنوان الإضافية (اختياري)')}</legend>
+     <div className="checkout-fields">{fields.map(([key,en,ar,autocomplete,max,required])=>{
+      if(key==='phone')return <CheckoutPhone key={key} country={phoneCountry} onCountry={setPhoneCountry} error={errors.phone}/>;
+      if(key==='city'||key==='area')return <CheckoutPlace key={key} field={key} label={t(en,ar)} error={errors[key]}/>;
+      const id='checkout-'+key;
+      return <label className={['notes','fullName','country','email'].includes(key)?'full-field':''} key={key} htmlFor={id}>
+       {t(en,ar)}{required?' *':''}
+       {key==='notes'?<textarea id={id} name={key} maxLength={max} autoComplete={autocomplete}/>:
+        <input id={id} name={key} dir={key==='email'?'ltr':'auto'} required={required} aria-required={required}
+         type={key==='email'?'email':'text'} minLength={key==='fullName'?2:undefined} maxLength={max}
+         autoComplete={autocomplete} defaultValue={key==='country'?'Kuwait':''} aria-invalid={Boolean(errors[key])} aria-describedby={id+'-error'}/>}
+       <span id={id+'-error'} className="field-error">{errors[key]}</span>
+      </label>;
+     })}</div>
+    </fieldset>)}
     <label className="checkout-gift-message" htmlFor="checkout-giftMessage">{t('Gift message (optional)','رسالة الهدية (اختياري)')}<textarea id="checkout-giftMessage" name="giftMessage" maxLength={200} aria-describedby="checkout-giftMessage-error"/><span className="field-error" id="checkout-giftMessage-error">{errors.giftMessage}</span></label>
     <label className="checkout-save-details"><input type="checkbox" checked={saveDetails} onChange={event=>setSaveDetails(event.target.checked)}/>{t("Save my details in my account for next time on this device.","احفظ بياناتي في حسابي للطلبات القادمة على هذا الجهاز.")}</label><p className="checkout-privacy">{t('Your details are saved securely with your order so our team can arrange payment and delivery.','تُحفظ بياناتك بأمان مع طلبك ليتمكّن فريقنا من ترتيب الدفع والتوصيل.')}</p><label className="checkout-consent"><input type="checkbox" name="consent" required aria-describedby="consent-error"/>{t('I agree to share my contact and delivery details with Diamond Milano to process my order and contact me on WhatsApp.','أوافق على مشاركة بيانات التواصل والتوصيل مع دايموند ميلانو لمعالجة طلبي والتواصل معي عبر واتساب.')}</label><p id="consent-error" className="field-error">{errors.consent}</p><p className="field-error" role="alert">{errors.form}</p>
     <button className="button wide" disabled={busy} type="submit">{busy?t('Saving and opening WhatsApp…','جارٍ الحفظ وفتح واتساب…'):t('Order on WhatsApp','اطلب عبر واتساب')}<Icon name="arrow" size={18}/></button>

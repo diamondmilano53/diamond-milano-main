@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {readFile,writeFile,copyFile,mkdir} from 'node:fs/promises';
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {createHash} from 'node:crypto';
 const require=createRequire(new URL('../api/package.json',import.meta.url)),sharp=require('sharp');
@@ -12,8 +12,6 @@ const earlier=JSON.parse(await readFile('assets/campaigns/datejust-dm00201-manif
 assert.equal(earlier.sourceFileSHA256,hash(bytes));assert.equal(earlier.alteredOpaquePixels,0);
 const cutoutFile='assets/campaigns/datejust-dm00201-photo-cutout-v1.png',cutout=await readFile(cutoutFile);
 const desktopFile='assets/campaigns/signature-architecture-desktop-v3.png',mobileFile='assets/campaigns/signature-architecture-mobile-v3.png';
-await copyFile('C:/Users/Ayush/.codex/generated_images/01a25f14-418f-7000-9082-1d2ee6a3a75c/exec-64a30f4c-2975-4dab-a5d8-554ca9b79bbd.png',desktopFile);
-await copyFile('C:/Users/Ayush/.codex/generated_images/01a25f14-418f-7000-9082-1d2ee6a3a75c/exec-d19de574-cd83-4ca6-870c-e471f17eea37.png',mobileFile);
 await mkdir('web/public/editorial',{recursive:true});
 async function compose(name,background,width,height,watchHeight,cx,bottom,rtl=false){
  let base=sharp(await readFile(background));if(rtl)base=base.flop();

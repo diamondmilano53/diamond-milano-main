@@ -27,7 +27,7 @@ services:
       - key: DATABASE_SSL
         value: "true"
       - key: ALLOWED_ORIGINS
-        value: https://diamond-milano.diamondmilano53.workers.dev
+        value: https://diamond-milano.diamondmilano53.workers.dev,https://diamondmilano.com
       - key: FRONTEND_URL
         value: https://diamond-milano.diamondmilano53.workers.dev
       - key: PAYMENT_PROVIDER

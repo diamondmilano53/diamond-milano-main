@@ -35,9 +35,13 @@ try {
    await visible('.time-me-feature');
    assert.equal(await page.locator('.shopping-shortcut').count(),6);assert.equal(await page.locator('.collection-poster').count(),2);assert.equal(await page.locator('.featured-grid .product-card').count(),8);assert.equal(await page.locator('.price-band-section').count(),seed.products.some(p=>p.variants.some(v=>v.active!==false&&v.price!=null))?1:0);
    const columns=await page.locator('.featured-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);assert.equal(columns,width<=700?2:width<=1100?3:4);
-   const campaign=await page.locator('.hero-art img').evaluate(img=>({src:img.currentSrc,loaded:img.complete&&img.naturalWidth>0}));assert.ok(campaign.loaded);assert.ok(campaign.src.includes(width<=700?'campaign-mobile':'campaign-desktop'));
+   const campaign=await page.locator('.hero-art video').evaluate(async video=>{
+    const poster=new Image();poster.src=video.poster;await poster.decode();
+    return {src:video.currentSrc,portrait:matchMedia('(max-aspect-ratio: 1/1)').matches,loaded:poster.naturalWidth>0};
+   });
+   assert.ok(campaign.loaded);assert.ok(campaign.src.endsWith(campaign.portrait?'-mobile.mp4':'v6.mp4'));
    assert.equal(await page.locator('.home-hero h1').count(),1);assert.equal(await page.locator('.campaign-controls').count(),0);assert.equal(await page.locator('.country-picker-button').count(),0);
-   assert.equal(await page.locator('.gulf-campaign').getAttribute('data-campaign-sku'),'DM-002-01');assert.equal(await page.locator('.hero-shop-button').getAttribute('href'),'/collection');
+   assert.equal(await page.locator('.gulf-campaign').getAttribute('data-slide'),'film');assert.equal(await page.locator('.hero-shop-button').getAttribute('href'),'/collection');
    await page.evaluate(()=>document.activeElement?.blur());
    if(width===390||width===1440){const height=await page.evaluate(()=>document.body.scrollHeight);for(let y=0;y<height;y+=650){await page.evaluate(y=>window.scrollTo({top:y,behavior:'instant'}),y);await page.waitForTimeout(80)}await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));await page.screenshot({path:output+'/home-full-'+width+'-'+locale+'.png',fullPage:true});await page.locator('.brand-editorial').screenshot({path:output+'/editorial-'+width+'-'+locale+'.png'});await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}))}
    for (const y of [620,240,0]){

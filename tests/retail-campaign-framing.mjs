@@ -9,7 +9,11 @@ try{
  for(const width of [320,360,390,768,1440])for(const locale of ['en','ar']){
   const context=await browser.newContext({viewport:{width,height:950},reducedMotion:'reduce'});
   await context.addInitScript(locale=>localStorage.setItem('dm.shop.v2',JSON.stringify({locale})),locale);
-  const page=await context.newPage();await page.goto(preview.store,{waitUntil:'networkidle'});
+  // This manifest describes the static artwork shown if both film sources fail.
+  const page=await context.newPage();
+  await page.route('**/*.mp4',route=>route.abort());
+  await page.goto(preview.store,{waitUntil:'networkidle'});
+  await page.locator('.hero-art video').evaluate(video=>{video.preload='auto';video.load()});
   await page.locator('html[lang="'+locale+'"]').waitFor();
   const asset=manifest.assets[width<=700?'mobile':locale==='ar'?'desktopRtl':'desktop'];
   const bounds=await page.locator('.hero-art img').evaluate((img,asset)=>{

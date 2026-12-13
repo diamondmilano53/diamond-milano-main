@@ -6,7 +6,7 @@ import {Icon} from './icon';
 import {ProductCard} from './product-card';
 import {ClientCare} from './client-care';
 import {ForThemCampaigns,BrandDiscovery,TimeMeCampaign} from './campaign-merchandising';
-import {LaunchStrip} from './launch-strip';
+import {availableStartingPrices} from '@/lib/launch-pricing';
 import {CampaignHero} from './campaign-hero';
 import {HomeMotion,MotionLines,SidewaysSignature,ScrollWatchStory,ArcWatchCarousel} from './scroll-experience';
 import {productTitle,watchImage,collectionNames,sameEdition,type Pair} from '@/lib/catalogue';
@@ -16,15 +16,23 @@ export function Home() {
   const {catalog,t,arabic}=useShop(),lang=Number(arabic),content=catalog.settings?.content;
   const copy=(override:Pair|undefined,en:string,ar:string)=>override?.[lang]||t(en,ar);
   const shortcuts=shoppingShortcuts(catalog),featured=featuredFinishes(catalog.products),features=collectionFeatures(catalog),bands=actualPriceBands(catalog.products);
+  const prices=availableStartingPrices(catalog.products);
+  const number=new Intl.NumberFormat(arabic?'ar-KW':'en-KW',{maximumFractionDigits:3});
+  function startingPrice(key:string){
+    const fils=key==='men'||key==='women'?prices[key]:null;
+    if(fils===null)return null;
+    const price=number.format(fils/1000);
+    return <small className="shortcut-price">{t('From '+price+' KD','من '+price+' د.ك')}</small>;
+  }
   const giftImageAvailable=catalog.products.some(p=>p.published!==false&&p.variants.some(v=>v.sku==='DM-003-01'&&v.active!==false&&v.images.includes('aplus-r04-v02')));
   return <HomeMotion>
     <CampaignHero/>
-    <LaunchStrip/>
     <section className="container shopping-section" id="categories" aria-labelledby="shortcuts-heading">
       <div className="section-heading"><h2 id="shortcuts-heading">{t('Find your next watch','اعثر على ساعتك القادمة')}</h2><Link className="text-link" href="/collection">{t('All watches','كل الساعات')}<Icon name="arrow" size={17}/></Link></div>
       <div className="shopping-shortcuts">{shortcuts.map(({key,label,row,href})=><Link className="shopping-shortcut" key={key} href={href} data-shortcut={key} data-sku={row.variant.sku}>
         <div><Image src={['men','women'].includes(key)?'/editorial/category-'+key+'-portrait-v1.webp':watchImage(catalog,row.watch,row.index)} alt="" width={250} height={280} sizes="(max-width:700px) 29vw, 15vw" unoptimized/></div>
         <span>{label[lang]}<Icon name="arrow" size={15}/></span>
+        {startingPrice(key)}
       </Link>)}</div>
     </section>
     <ClientCare/>

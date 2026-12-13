@@ -21,7 +21,8 @@ try{
   const copy=await feature.locator('.time-me-copy').boundingBox();for(const b of bounds){assert.ok(b.left>=b.frame.left&&b.right<=b.frame.right&&b.top>=b.frame.top&&b.bottom<=b.frame.bottom,'Full watch in campaign');if(width<=700)assert.ok(copy.y+copy.height+3<b.top,'Copy clears watch on mobile');else assert.ok(locale==='ar'?copy.x>b.right+8:copy.x+copy.width+8<b.left,'Copy clears watches')}
   assert.equal(await feature.locator('a').getAttribute('href'),'/collection?brand=time-me');
   assert.equal(await page.locator('.brand-discovery-card').count(),2);for(const brand of ['diamond-milano','time-me'])assert.equal(await page.locator('.brand-discovery-card[data-brand="'+brand+'"]').getAttribute('href'),'/collection?brand='+brand);
-  assert.equal(await page.locator('.launch-strip').count(),1);await fits();
+  assert.equal(await page.locator('.launch-strip').count(),0);
+  assert.equal(await page.locator('.home-hero + #categories .shortcut-price').count(),2);await fits();
   if(width===390||width===1440){const style='.site-header,.mobile-store-dock,.gulf-whatsapp{visibility:hidden!important}';await page.locator('.for-them-section').screenshot({path:output+'/models-'+width+'-'+locale+'.png',style});await feature.screenshot({path:output+'/time-me-'+width+'-'+locale+'.png',style});await page.locator('.brand-discovery').scrollIntoViewIfNeeded();await page.locator('.brand-discovery-card img').first().evaluate(img=>img.decode());await page.locator('.brand-discovery').screenshot({path:output+'/brands-'+width+'-'+locale+'.png',style})}
   await page.goto(preview.store+'/cart',{waitUntil:'networkidle'});assert.equal(await page.locator('.empty-bag-discovery a').count(),6);await fits();assert.deepEqual(errors,[]);
   report.push({width,locale,modelPanels:2,wholeWatches:true,brandLinks:true,emptyBagChoices:6,errors});await context.close();

@@ -1,10 +1,71 @@
 'use client';
 import Image from 'next/image';
 import Link from 'next/link';
+import {useEffect,useRef,useState} from 'react';
 import {useShop} from './shop';
 import {Icon} from './icon';
+import {WatchPickerLoader} from './watch-picker-loader';
+import './campaign-film.css';
+
+const filmPath='/films/diamond-milano-motion-v6';
+
+function CampaignFilm({onError}:{onError:()=>void}){
+ const video=useRef<HTMLVideoElement>(null);
+ const {t}=useShop();
+ const [loading,setLoading]=useState(false);
+ useEffect(()=>{
+  const player=video.current;
+  if(!player)return;
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  let visible=false,attempt=0,delay=0,deadline=0;
+  const clearTimers=()=>{
+   window.clearTimeout(delay);
+   window.clearTimeout(deadline);
+  };
+  const finish=()=>{
+   clearTimers();
+   setLoading(false);
+  };
+  const sync=()=>{
+   const current=++attempt;
+   finish();
+   if(reduced.matches||!visible||document.hidden){
+    player.pause();
+    return;
+   }
+   if(player.readyState<player.HAVE_FUTURE_DATA){
+    delay=window.setTimeout(()=>setLoading(true),180);
+    // Leave the poster and shopping link usable even if the network stalls.
+    deadline=window.setTimeout(finish,10000);
+   }
+   const settled=()=>{if(attempt===current)finish()};
+   void player.play().then(settled,settled);
+  };
+  const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()});
+  observer.observe(player);
+  reduced.addEventListener('change',sync);
+  document.addEventListener('visibilitychange',sync);
+  return ()=>{
+   attempt++;
+   clearTimers();
+   observer.disconnect();
+   reduced.removeEventListener('change',sync);
+   document.removeEventListener('visibilitychange',sync);
+   player.pause();
+  };
+ },[]);
+ return <>
+  <video ref={video} aria-hidden="true" muted playsInline loop preload="none"
+    poster={filmPath+'.webp'} disablePictureInPicture>
+   <source media="(max-aspect-ratio: 1/1)" src={filmPath+'-mobile.mp4'} type="video/mp4"/>
+   <source src={filmPath+'.mp4'} type="video/mp4" onError={onError}/>
+  </video>
+  {loading&&<WatchPickerLoader label={t('Loading the Diamond Milano film','جارٍ تحميل فيديو دايموند ميلانو')}/>}
+ </>;
+}
 
 export function CampaignHero(){
+ const [filmFailed,setFilmFailed]=useState(false);
  const {catalog,t,arabic}=useShop(),lang=Number(arabic),content=catalog.settings?.content;
  const choices=[
   {id:'datejust',sku:'DM-002-01',tone:'ivory',eyebrow:['Diamond Milano · Kuwait','دايموند ميلانو · الكويت'],title:['Your time. Your signature.','وقتك. بصمتك.'],copy:['Distinctive watches. A personal choice.','ساعات مميّزة. اختيار يشبهك.'],cta:['Explore watches','استكشف الساعات'],href:'/collection',key:'aplus-r03-v02'},
@@ -19,10 +80,11 @@ export function CampaignHero(){
  const copy=active.id==='datejust'?content?.heroCopy?.[lang]||active.copy[lang]:active.copy[lang];
  const override=active.id==='datejust'?catalog.images[content?.heroImage||'']:undefined;
  const first=active.id==='datejust'&&!override;
+ const film=first&&!filmFailed;
  const desktop=arabic?'signature-campaign-desktop-rtl-v3':'signature-campaign-desktop-v3';
  const alt=active.sku+' · '+t('campaign using approved exact-finish artwork','تنسيق إعلاني بالصورة المعتمدة للون المحدّد');
- return <section className={'home-hero retail-hero gulf-campaign campaign-'+active.tone+(active.tone==='light'?' campaign-watch':'')} aria-label={t('Featured watch campaign','حملة الساعة المختارة')} data-campaign-sku={override?undefined:active.sku} data-slide={active.id} data-motion-track="parallax" data-motion-effect="layered-parallax">
-  <div className="hero-art">{first?<picture>
+ return <section className={'home-hero retail-hero gulf-campaign campaign-'+(film?'film':active.tone)+(active.tone==='light'?' campaign-watch':'')} aria-label={t('Featured watch campaign','حملة الساعة المختارة')} data-campaign-sku={override||film?undefined:active.sku} data-slide={film?'film':active.id} data-motion-track="parallax" data-motion-effect="layered-parallax">
+  <div className="hero-art">{film?<CampaignFilm onError={()=>setFilmFailed(true)}/>:first?<picture>
    <source media="(max-width:700px), (max-width:1000px) and (max-aspect-ratio:1/1)" srcSet="/editorial/signature-campaign-mobile-v3-540.webp 540w, /editorial/signature-campaign-mobile-v3.webp 1080w" sizes="100vw"/>
    <source srcSet={'/editorial/'+desktop+'-1200.webp 1200w, /editorial/'+desktop+'.webp 2400w'} sizes="100vw"/>
    <img src={'/editorial/'+desktop+'.webp'} alt={alt} width="2400" height="1100" fetchPriority="high"/>

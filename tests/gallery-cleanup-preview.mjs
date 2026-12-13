@@ -19,7 +19,8 @@ try{
   const visit=async path=>{await page.goto(preview.store+path,{waitUntil:'networkidle'});await page.locator('html[lang="'+locale+'"]').waitFor();await fits();await clean()};
   await visit('/');assert.equal(await page.locator('.campaign-controls,.campaign-dots,.gulf-ticker button').count(),0);
   assert.ok(await page.evaluate(()=>Boolean(document.querySelector('.gulf-campaign').compareDocumentPosition(document.querySelector('#categories'))&Node.DOCUMENT_POSITION_FOLLOWING)));
-  await page.locator('.hero-art img').evaluate(img=>img.decode());assert.match(await page.locator('.hero-art img').getAttribute('src'),/signature-campaign-desktop/);
+  await page.locator('.hero-art video').evaluate(async video=>{const poster=new Image();poster.src=video.poster;await poster.decode()});
+  assert.equal(await page.locator('.hero-art video').evaluate(video=>video.paused),true);
   await page.locator('.gulf-campaign').screenshot({path:output+'/hero-'+width+'-'+locale+'.png',style:'.site-header,.gulf-whatsapp{visibility:hidden!important}'});
   await visit('/watches/'+watch.slug+'?sku=DM-004-01');assert.equal(await page.locator('.product-page').getAttribute('data-selected-sku'),'DM-004-01');
   const selected=watch.variants.find(v=>v.sku==='DM-004-01'),ids=[...new Set([...selected.images,selected.aplus?.bannerImage,selected.aplus?.detailImage].filter(id=>id&&catalogue.images[id]))];

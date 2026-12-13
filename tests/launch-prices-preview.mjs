@@ -28,9 +28,13 @@ try{
   });
   const visit=async path=>{await page.goto(preview.store+path,{waitUntil:'networkidle'});await page.locator('html[lang="'+locale+'"]').waitFor();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),path)};
   const shot=async name=>page.screenshot({path:output+'/'+name+'-'+width+'-'+locale+'.png'});
-  await visit('/');const strip=page.locator('.launch-strip');await strip.scrollIntoViewIfNeeded();assert.match(await strip.innerText(),locale==='ar'?/١٠|10/:/10 KD/);assert.match(await strip.innerText(),locale==='ar'?/١٢|12/:/12 KD/);
-  assert.equal(await strip.locator('a').first().getAttribute('href'),'/collection?gender=men');assert.equal(await strip.locator('a').last().getAttribute('href'),'/collection?gender=women');
-  await strip.screenshot({path:output+'/launch-strip-'+width+'-'+locale+'.png',style:'.site-header,.mobile-store-dock,.gulf-whatsapp{visibility:hidden!important}'});
+  await visit('/');const shortcuts=page.locator('#categories');await shortcuts.scrollIntoViewIfNeeded();
+  for(const [gender,price] of [['men',locale==='ar'?/١٠|10/:/10 KD/],['women',locale==='ar'?/١٢|12/:/12 KD/]]){
+   const link=shortcuts.locator('[data-shortcut="'+gender+'"]');
+   assert.equal(await link.getAttribute('href'),'/collection?gender='+gender);
+   assert.match(await link.locator('.shortcut-price').innerText(),price);
+  }
+  await shortcuts.screenshot({path:output+'/category-prices-'+width+'-'+locale+'.png',style:'.site-header,.mobile-store-dock,.gulf-whatsapp{visibility:hidden!important}'});
   for(const sku of sample){
    const {variant}=find(sku),price='KWD '+variant.price;
    await visit('/collection?q='+sku);await page.locator('.collection-page[data-ready=true]').waitFor();const card=page.locator('.collection-grid .product-card');assert.equal(await card.count(),1);assert.equal(await card.getAttribute('data-sku'),sku);assert.equal(await card.locator('.card-pricing strong').innerText(),price);
