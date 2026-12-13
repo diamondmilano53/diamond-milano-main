@@ -1,9 +1,6 @@
 .business-page {padding-bottom:var(--dm-space-section,80px)}
 .business-page .page-heading {max-width:900px;padding-block:var(--dm-space-section,64px) 36px}
 .business-page .page-heading h1 {font-family:var(--font-display),Georgia,serif;font-size:clamp(36px,5vw,68px);font-weight:400;line-height:1.07;letter-spacing:-.025em}
-.business-shop-photo {margin:0 0 48px}
-.business-shop-photo img {display:block;width:100%;height:auto;aspect-ratio:1599/899;object-fit:contain;border-radius:4px}
-.business-shop-photo figcaption {max-width:80ch;padding-top:12px;font-size:13px;color:var(--muted);line-height:1.6}
 .business-content {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:clamp(32px,6vw,90px);align-items:start}
 .business-page:not(.business-contact):not(.business-our-story) .business-content {display:block;max-width:780px}
 .business-content .information-copy {max-width:72ch;margin:0}
@@ -33,8 +30,6 @@
 @media(max-width:768px){
  .business-content {grid-template-columns:1fr;gap:34px}
  .business-page .page-heading {padding-block:34px 28px}
- .business-shop-photo {margin-bottom:28px}
- .business-shop-photo figcaption {font-size:12px}
  .business-content .information-copy>p {font-size:15px;line-height:1.8}
  .business-visit {padding:22px}
  .business-page .information-actions .button {width:100%}

@@ -57,6 +57,6 @@ Read the [owner checklist](refinement-owner-checklist.md), [172 exact-SKU fact r
 
 All ten core specification fields remain unresolved across 172 active finishes. Policy terms, fit/adjustment, package contents and supplier verification must come from the business. Fifty-six active brand records remain marked REVIEW. A consistent canvas cannot recover unreadable dial details or turn packaging photographs into verified new angles.
 
-The storefront sign photograph and its optimized copy are retained in the private project, but are not displayed in this preview. Current ordering and care contacts remain controlled by the existing store configuration. No product photograph was regenerated, no technical claims were borrowed from luxury-brand websites, and no new reviews or sales claims were invented.
+The rejected optimized storefront sign photograph has been deleted from the project. The original user attachment is unchanged. Current ordering and care contacts remain controlled by the existing store configuration. No product photograph was regenerated, no technical claims were borrowed from luxury-brand websites, and no new reviews or sales claims were invented. See the [release cleanup record](release-cleanup.md) for removed assets and local caches.
 
 Prices, product IDs, variant IDs, existing routes, customer records, stock and WhatsApp checkout behavior are preserved. No real order or WhatsApp message was sent.
