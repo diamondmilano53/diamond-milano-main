@@ -1,14 +1,24 @@
+import {motionDisabled} from './motion-review';
 // Scroll work is scheduled once per frame and only for nearby homepage sections.
 export function attachHomeMotion(root:HTMLElement){
  const html=document.documentElement,preference=matchMedia('(prefers-reduced-motion: reduce)');
  const compact=matchMedia('(max-width:900px), (max-height:700px)');
- const targets=Array.from(root.querySelectorAll<HTMLElement>('[data-motion-track]'));
+ const targets=Array.from(root.querySelectorAll<HTMLElement>('[data-motion-track]')).filter(element=>{
+  const track=element.dataset.motionTrack;
+  if(track==='parallax')return !motionDisabled('parallax');
+  if(track==='reveal')return !motionDisabled('reveal');
+  if(track==='sideways')return !motionDisabled('sideways');
+  if(track==='arc')return !motionDisabled('arc');
+  if(track==='zoom')return !motionDisabled('zoom');
+  if(track==='pinned')return ['pinned','demo','emblem','zoom','focus'].some(key=>!motionDisabled(key as import('./motion-review').MotionEffect));
+  return true;
+ });
  const lines=new Map(targets.map(el=>[el,Array.from(el.querySelectorAll<HTMLElement>('[data-motion-line]'))]));
  const nearby=new Set(targets);
  let frame=0,disposed=false;
  const clamp=(n:number)=>Math.max(0,Math.min(1,n));
  const render=()=>{
-  frame=0;if(disposed||preference.matches)return;
+  frame=0;if(disposed||preference.matches||!targets.length)return;
   const height=innerHeight,top=(document.querySelector('.site-header')?.getBoundingClientRect().height||124)+18;
   const reads=Array.from(nearby,element=>({element,rect:element.getBoundingClientRect()}));
   for(const {element,rect} of reads){
@@ -23,8 +33,8 @@ export function attachHomeMotion(root:HTMLElement){
     line.style.setProperty('--line-reveal',clamp(reveal*1.8-index*.18).toFixed(4));
    }
    const count=Number(element.dataset.motionScenes);
-   if(count>1&&!element.dataset.motionManual){
-    const value=compact.matches?clamp((progress-.23)/.54):pinned;
+   if(count>1&&!element.dataset.motionManual&&!motionDisabled('demo')){
+    const value=compact.matches||motionDisabled('pinned')?clamp((progress-.23)/.54):pinned;
     const step=Math.min(count-1,Math.floor(value*count));
     if(element.dataset.motionStep!==String(step)){
      element.dataset.motionStep=String(step);
@@ -36,7 +46,7 @@ export function attachHomeMotion(root:HTMLElement){
  const schedule=()=>{if(!frame&&!preference.matches)frame=requestAnimationFrame(render)};
  const sync=()=>{
   cancelAnimationFrame(frame);frame=0;
-  html.dataset.cinematicMotion=preference.matches?'off':compact.matches?'compact':'full';
+  html.dataset.cinematicMotion=preference.matches||!targets.length?'off':compact.matches?'compact':'full';
   schedule();
  };
  const observer=new IntersectionObserver(entries=>{

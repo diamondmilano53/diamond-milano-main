@@ -28,7 +28,7 @@ export function PhotoViewer({ src, label, sku, width, height, studio, stack=[] }
     <div className="product-photo-stack" data-gallery-count={stack.length+1}>{[primary,...stack].map((image,index)=><div className="product-photo-card" key={image.src} style={{'--photo-index':index} as React.CSSProperties}>
       <button className={index===0?'product-main-photo':'product-stack-photo'} ref={index===0?trigger:undefined} aria-label={t('Zoom photograph of ', 'كبّر صورة ')+image.label}
         onClick={event=>{trigger.current=event.currentTarget;setActive(image);setZoomed(false);dialog.current?.showModal();frame.current?.scrollTo(0,0)}}>
-        <Image src={image.src} alt={image.label+(image.studio?t(' · approved studio artwork',' · صورة استوديو معتمدة'):'')} fill preload={index===0} sizes="(max-width:700px) 94vw, 53vw" unoptimized/>
+        <Image src={image.src} alt={image.label} fill preload={index===0} sizes="(max-width:768px) 94vw, 53vw" unoptimized/>
         <span className="zoom-hint"><Icon name="zoom" size={18}/>{t('Enlarge','تكبير')}</span>
       </button>
     </div>)}</div>

@@ -1,6 +1,7 @@
 'use client';
 import Image from 'next/image';import Link from 'next/link';import {useEffect,useRef,useState} from 'react';import {useRouter} from 'next/navigation';
 import {createPortal} from 'react-dom';
+import './product-refinement.css';
 import {brandLabel,productTitle,finishHref,firstFinish,finishKey,genderOf,sameEdition,priceLabel,watchImage,type Crop,type Watch} from '@/lib/catalogue';import {Icon} from './icon';import {useShop} from './shop';import {ProductCard} from './product-card';import {PhotoViewer} from './photo-viewer';import {ClientCare} from './client-care';import {attributeLabel,collectionNames,editorialText,modelSearchNames,missingSpecifications,specificationLabel,specificationRows} from '@/lib/catalogue';
 export function DetailPhoto({imageKey,crop,label,markers=false}:{imageKey:string;crop?:Crop;label:string;markers?:boolean}){const {catalog}=useShop(),meta=catalog.details[imageKey]||{width:1000,height:1300},w=meta.width||1000,h=meta.height||1300,size=Math.min(w,h)/(crop?.[2]||1),x=Math.max(0,Math.min(w-size,(crop?.[0]??.5)*w-size/2)),y=Math.max(0,Math.min(h-size,(crop?.[1]??.5)*h-size/2));return <svg className="detail-photo" role="img" aria-label={label} viewBox={crop?[x,y,size,size].join(' '):[0,0,w,h].join(' ')}><image href={catalog.images[imageKey]} width={w} height={h}/>{markers&&[meta.dialCrop||[.5,.5,1],meta.braceletCrop||[.5,.3,1]].map((point,i)=><g key={i}><circle cx={point[0]*w} cy={point[1]*h} r={Math.min(w,h)*.035} fill="#203c2c" stroke="white" strokeWidth="2"/><text x={point[0]*w} y={point[1]*h} fontSize={Math.min(w,h)*.035} fill="white" textAnchor="middle" dominantBaseline="central">{i+1}</text></g>)}</svg>}
 
@@ -13,6 +14,7 @@ export function WatchDetail({watch:initialWatch, initialVariant}:{watch:Watch; i
   const quantityInput=useRef<HTMLInputElement>(null), mainAction=useRef<HTMLButtonElement>(null);
   const galleryRoot=useRef<HTMLDivElement>(null);
   const informationRoot=useRef<HTMLDivElement>(null);
+  const swipeStart=useRef<{x:number;y:number}|null>(null),swiped=useRef(false);
   const variant=watch.variants[index], lang=Number(arabic), title=productTitle(watch,variant,arabic);
   const brand=brandLabel(variant,arabic), finish=variant.dial[lang], price=priceLabel(variant,arabic);
   const a=variant.aplus, key=finishKey(watch,index), group=genderOf(watch,variant);
@@ -20,6 +22,16 @@ export function WatchDetail({watch:initialWatch, initialVariant}:{watch:Watch; i
   const srcKey=gallery[photo]||variant.images[0], meta=catalog.details[srcKey];
   const studio=(imageKey:string)=>imageKey.startsWith('aplus-');
   const maxQuantity=Math.min(99,variant.stock??99);
+  const editionIndexes=watch.variants.reduce<number[]>((groups,v,i)=>{
+    if(v.active!==false&&!groups.some(j=>sameEdition(watch,v,watch.variants[j])))groups.push(i);
+    return groups;
+  },[]);
+  const editionLabel=(i:number)=>{
+    const v=watch.variants[i],audience=attributeLabel(genderOf(watch,v),arabic);
+    const label=v.edition?.[lang]||audience;
+    return v.edition&&editionIndexes.some(j=>j!==i&&watch.variants[j].edition?.[0]===v.edition?.[0])?label+' · '+audience:label;
+  };
+  const unavailable=variant.active===false||variant.stock===0||watch.stockStatus==='OUT_OF_STOCK';
   const related=catalog.products.filter(p=>p.published!==false&&p.id!==watch.id)
     .map(p=>({watch:p,index:p.variants.findIndex(v=>v.active!==false&&genderOf(p,v)===group)}))
     .filter(item=>item.index>=0).sort((a,b)=>Number(b.watch.collection===watch.collection)-Number(a.watch.collection===watch.collection)).slice(0,4);
@@ -39,28 +51,42 @@ export function WatchDetail({watch:initialWatch, initialVariant}:{watch:Watch; i
     const observer=new ResizeObserver(()=>element.style.setProperty('--information-height',element.offsetHeight+'px'));
     observer.observe(element);return()=>observer.disconnect();
   },[]);
-  function select(i:number){setIndex(i);setPhoto(0);setQuantity('1');router.replace(finishHref(watch,i,arabic),{scroll:false})}
-  function showPhoto(i:number){setPhoto(i);requestAnimationFrame(()=>galleryRoot.current?.scrollIntoView({block:'start',behavior:'instant'}))}
+  function select(i:number){if(!watch.variants[i]||watch.variants[i].active===false)return;setIndex(i);setPhoto(0);setQuantity('1');router.replace(finishHref(watch,i,arabic),{scroll:false})}
+  function showPhoto(i:number){setPhoto((i+gallery.length)%gallery.length)}
   function add(){
-    if(variant.active===false||variant.stock===0||!quantityInput.current?.reportValidity())return;
+    if(unavailable||!quantityInput.current?.reportValidity())return;
     const value=Number(quantity);
     if(!Number.isInteger(value)||value<1||value>maxQuantity){notify(t('Check the quantity for this finish.','تحقق من كمية هذا اللون.'));return}
     addCart(watch.id,index,value);
   }
-  const action=variant.stock===0?t('Currently unavailable','غير متوفّرة حالياً'):t('Add to Bag','أضف إلى الحقيبة');
+  const action=unavailable?t('Currently unavailable','غير متوفّرة حالياً'):t('Add to Bag','أضف إلى الحقيبة');
   const quote=[brand,title,finish,variant.sku].filter(Boolean).join(' · ');
   const dial=a?.dialImage, bracelet=a?.braceletImage;
-  return <div className="container product-page" data-selected-sku={variant.sku}>
+  return <div className="container product-page product-page-refined" data-selected-sku={variant.sku}>
     <nav className="breadcrumbs" aria-label={t('Breadcrumb','مسار التنقل')}><Link href="/collection">{t('All watches','كل الساعات')}</Link>{group!=='review'&&<><span>/</span><Link href={'/collection?gender='+group}>{attributeLabel(group,arabic)}</Link></>}<span>/</span><Link href={'/collection?collection='+encodeURIComponent(watch.collection)}>{collectionNames[watch.collection]?.[lang]||watch.collection}</Link></nav>
-    <div className="product-layout"><div className="product-gallery product-gallery-stack" ref={galleryRoot}>
+    <div className="product-layout">
+    <header className="product-summary">
+      <p className="eyebrow">{[brand,group==='review'?'':attributeLabel(group,arabic),variant.alsoUnisex?t('Unisex','للجنسين'):''].filter(Boolean).join(' · ')}</p><h1>{title}</h1>
+      <p className="product-price"><bdi>{price}</bdi></p>
+    </header>
+    <div className="product-gallery product-gallery-stack" ref={galleryRoot}>
+      <div className="product-gallery-main" onPointerDown={event=>{swiped.current=false;if(event.pointerType!=='mouse')swipeStart.current={x:event.clientX,y:event.clientY}}}
+        onPointerUp={event=>{const start=swipeStart.current;swipeStart.current=null;if(!start)return;const dx=event.clientX-start.x,dy=event.clientY-start.y;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.2){swiped.current=true;showPhoto(photo+(dx<0?1:-1)*(arabic?-1:1))}}}
+        onPointerCancel={()=>{swipeStart.current=null}}
+        onClickCapture={event=>{if(swiped.current){event.preventDefault();event.stopPropagation();swiped.current=false}}}>
       <PhotoViewer key={srcKey} src={catalog.images[srcKey]||watchImage(catalog,watch,index)} label={title+' · '+finish} sku={variant.sku} width={meta?.width||1200} height={meta?.height||1500} studio={studio(srcKey)} stack={gallery.filter(id=>id!==srcKey).map((id,i)=>({src:catalog.images[id],label:title+' · '+finish+' · '+t('Image ','الصورة ')+new Intl.NumberFormat(arabic?'ar':'en').format(i+2),width:catalog.details[id]?.width||1200,height:catalog.details[id]?.height||1500,studio:studio(id)}))}/>
+      </div>
+      <div className="product-gallery-navigation">
+        <button className="icon-button" type="button" disabled={gallery.length<2} aria-label={t('Previous product image','الصورة السابقة للمنتج')} onClick={()=>showPhoto(photo-1)}><Icon name="arrow" size={18} style={{transform:arabic?'none':'rotate(180deg)'}}/></button>
+        <span role="status" className="product-image-counter">{t('Image ','الصورة ')}{new Intl.NumberFormat(arabic?'ar':'en').format(photo+1)} {t('of','من')} {new Intl.NumberFormat(arabic?'ar':'en').format(gallery.length)}</span>
+        <button className="icon-button" type="button" disabled={gallery.length<2} aria-label={t('Next product image','الصورة التالية للمنتج')} onClick={()=>showPhoto(photo+1)}><Icon name="arrow" size={18} style={{transform:arabic?'rotate(180deg)':'none'}}/></button>
+      </div>
       <div className="product-thumbnails" aria-label={t('Product views','صور المنتج')}>{gallery.map((id,i)=>
-        <button key={id} aria-label={(studio(id)?t('Studio image','صورة استوديو'):t('Product image','صورة المنتج'))+' '+new Intl.NumberFormat(arabic?'ar':'en').format(i+1)} aria-pressed={i===photo} onClick={()=>showPhoto(i)}>
+        <button key={id} aria-label={t('View image ','اعرض الصورة ')+new Intl.NumberFormat(arabic?'ar':'en').format(i+1)} aria-pressed={i===photo} onClick={()=>showPhoto(i)}>
           <Image src={catalog.details[id]?.cardImage||catalog.images[id]} alt="" fill sizes="70px" unoptimized/>
         </button>)}</div>
     </div><div className="product-information" ref={informationRoot}>
-      <p className="eyebrow">{[brand||collectionNames[watch.collection]?.[lang]||watch.collection,group==='review'?'':attributeLabel(group,arabic),variant.alsoUnisex?t('Unisex','للجنسين'):''].filter(Boolean).join(' · ')}</p><h1>{title}</h1>
-      <p className="product-price"><bdi>{price}</bdi></p>
+      {editionIndexes.length>1&&<div className="product-editions"><p>{t('Choose edition','اختر النسخة')}</p><div role="group" aria-label={t('Choose watch edition','اختر نسخة الساعة')}>{editionIndexes.map(i=><button key={watch.variants[i].sku} type="button" aria-pressed={sameEdition(watch,watch.variants[i],variant)} onClick={()=>select(i)}>{editionLabel(i)}</button>)}</div></div>}
       <div className="finish-heading"><span>{t('Selected finish','اللون المختار')}</span><strong>{finish}</strong></div>
       <div className="finish-options" role="group" aria-label={t('Choose a colour finish','اختر اللون')}>{watch.variants.map((v,i)=>v.active!==false&&sameEdition(watch,v,variant)&&
         <button key={v.sku} aria-label={v.dial[lang]+' · '+v.sku} title={v.dial[lang]+' · '+v.sku} aria-pressed={index===i} onClick={()=>select(i)}>
@@ -71,8 +97,9 @@ export function WatchDetail({watch:initialWatch, initialVariant}:{watch:Watch; i
         <div className="quantity-control"><button aria-label={t('Decrease quantity','تقليل الكمية')} disabled={Number(quantity)<=1} onClick={()=>setQuantity(String(Math.max(1,Number(quantity)-1)))}><Icon name="minus" size={15}/></button>
           <input ref={quantityInput} id="watch-quantity" required type="number" inputMode="numeric" step="1" min="1" max={maxQuantity} value={quantity} onChange={e=>setQuantity(e.target.value)}/>
           <button aria-label={t('Increase quantity','زيادة الكمية')} disabled={Number(quantity)>=maxQuantity} onClick={()=>setQuantity(String(Math.min(maxQuantity,Number(quantity)+1)))}><Icon name="plus" size={15}/></button></div></div>
-        <button ref={mainAction} className="button primary-purchase" onClick={add} disabled={variant.stock===0}>{action}<Icon name="bag" size={18}/></button>
+        <button ref={mainAction} className="button primary-purchase" onClick={add} disabled={unavailable}>{action}<Icon name="bag" size={18}/></button>
       </div>
+      <div className="product-order-explanation"><p className="product-availability">{unavailable?t('This finish is currently unavailable.','هذا اللون غير متوفّر حالياً.'):t('Availability confirmed on WhatsApp.','يؤكّد المتجر التوافر عبر واتساب.')}</p><p>{t('Add this finish to your bag, then enter your delivery details at checkout. Your request is saved before WhatsApp opens. Send the message so our team can confirm availability, the total and payment.','أضف هذا اللون إلى حقيبتك، ثم أدخل عنوان التوصيل عند إتمام الطلب. يُحفظ طلبك قبل فتح واتساب. أرسل الرسالة ليؤكّد فريقنا التوافر والمبلغ وطريقة الدفع.')}</p><p>{t('Free delivery across Kuwait.','توصيل مجاني إلى جميع مناطق الكويت.')}</p></div>
       {variant.price==null&&<a className="text-link" data-testid="price-inquiry" href={primaryWhatsApp+'?text='+encodeURIComponent(t('Please confirm price and availability for ','يرجى تأكيد السعر والتوافر لـ ')+quote)} target="_blank" rel="noreferrer">{t('Check price & availability','تحقّق من السعر والتوافر')} ↗</a>}
       <div className="product-secondary-actions">
         <button className="text-link" aria-pressed={wishlist.includes(key)} onClick={()=>toggleWishlist(key)}><Icon name="heart" size={17}/>{wishlist.includes(key)?t('Saved to wishlist','في المفضّلة'):t('Save to wishlist','أضف للمفضّلة')}</button>
@@ -95,6 +122,6 @@ export function WatchDetail({watch:initialWatch, initialVariant}:{watch:Watch; i
       {variant.wristImage&&catalog.images[variant.wristImage]&&<details className="wrist-study"><summary>{t('On the wrist','على المعصم')}</summary><Image src={catalog.images[variant.wristImage]} alt={title+' · '+finish} width={960} height={640} unoptimized/></details>}
     </section>
     {related.length>0&&<section className="section related-section"><div className="section-heading"><h2>{t('Related watches','ساعات ذات صلة')}</h2></div><div className="related-grid">{related.map(item=><ProductCard key={item.watch.id} watch={item.watch} variantIndex={item.index}/>)}</div></section>}
-    {sticky&&createPortal(<aside className="sticky-purchase" aria-label={t('Purchase selected finish','شراء اللون المختار')}><div><strong>{finish}</strong><small><bdi>{price}</bdi></small></div><button className="button" onClick={add} disabled={variant.stock===0}>{action}<Icon name="bag" size={16}/></button></aside>,document.body)}
+    {sticky&&createPortal(<aside className="sticky-purchase refined-purchase" data-selected-sku={variant.sku} aria-label={t('Purchase selected finish','شراء اللون المختار')}><Image src={catalog.details[variant.images[0]]?.cardImage||watchImage(catalog,watch,index)} alt="" width={38} height={48} unoptimized/><div><strong>{finish}</strong><small><bdi>{price}</bdi>{unavailable?' · '+t('Unavailable','غير متوفّر'):''}</small></div><button className="button" onClick={add} disabled={unavailable}>{action}<Icon name="bag" size={16}/></button></aside>,document.body)}
   </div>;
 }

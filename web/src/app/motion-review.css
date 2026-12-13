@@ -1,0 +1,12 @@
+/* The approved motion mix, with optional overrides in the local review. */
+html[data-review-parallax=off] .gulf-campaign :is(.hero-art,.hero-copy,.hero-motion-orbit){translate:none!important;transform:none!important}
+html[data-review-pinned=off] .scroll-watch-story{height:auto!important;min-height:0!important}
+html[data-review-pinned=off] .scroll-watch-stage{position:relative!important;top:auto!important;height:auto!important;min-height:0!important;translate:none!important}
+html[data-review-reveal=off] [data-motion-line]{opacity:1!important;transform:none!important}
+html[data-review-zoom=off] :is(.motion-focus-frame,.collection-poster){transform:none!important}
+html[data-review-sideways=off] .sideways-signature>div{transform:none!important}
+html[data-review-emblem=off] .emblem-object{transform:none!important}
+html[data-review-stacking=off] :is(.collection-poster,.product-photo-card){position:relative!important;top:auto!important;translate:none!important;margin-bottom:24px!important}
+html[data-review-stacking=off] .collection-poster{height:auto!important;min-height:0!important;transform:none!important}
+html[data-review-focus=off] .motion-focus-frame{transform:none!important;border-color:transparent!important;box-shadow:none!important}
+html[data-review-focus=off] .focus-corner{display:none}

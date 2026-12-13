@@ -1,6 +1,7 @@
 import {gsap} from 'gsap';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
 import {ScrollSmoother} from 'gsap/ScrollSmoother';
+import {motionDisabled} from './motion-review';
 
 export {gsap,ScrollTrigger,ScrollSmoother};
 
@@ -15,7 +16,7 @@ export function attachStorefrontScroll(){
   let disposed=false,frame=0;
   html.dataset.scrollEngine='gsap';
   const formRoute=['/checkout','/account'].includes(location.pathname);
-  const smoother=ScrollSmoother.create({wrapper:'#smooth-wrapper',content,smooth:formRoute?0:.8,smoothTouch:0,effects:false,
+  const smoother=ScrollSmoother.create({wrapper:'#smooth-wrapper',content,smooth:formRoute||motionDisabled('smooth')?0:.8,smoothTouch:0,effects:false,
    onUpdate:()=>window.dispatchEvent(new Event('dm:scroll'))});
   html.dataset.scrollSmoothing=String(smoother.smooth()>0);
   let cleanSticky=()=>{};
@@ -24,8 +25,11 @@ export function attachStorefrontScroll(){
    cleanSticky();
    const cleanups:(()=>void)[]=[],header=()=>document.querySelector('.site-header')?.getBoundingClientRect().height||124;
    for(const element of content.querySelectorAll<HTMLElement>(stickySelectors)){
+    if(!element.offsetHeight)continue;
     const gallery=element.classList.contains('product-photo-card'),information=element.classList.contains('product-information');
     const story=element.classList.contains('scroll-watch-stage'),poster=element.classList.contains('collection-poster');
+    if(story&&motionDisabled('pinned'))continue;
+    if((poster||gallery)&&motionDisabled('stacking'))continue;
     if((story||poster)&&!matchMedia('(min-width:901px) and (min-height:701px)').matches)continue;
     if(information&&!matchMedia('(min-width:701px)').matches)continue;
     const parent=element.closest<HTMLElement>(gallery?'.product-photo-stack':information?'.product-layout':story?'.scroll-watch-story':poster?'.collection-features':'.bag-layout,.checkout-layout,.account-entry');

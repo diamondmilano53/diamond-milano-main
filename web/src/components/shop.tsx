@@ -1,4 +1,5 @@
 'use client';
+import {approvedMotionAttributes} from '@/lib/motion-review';
 import { createContext, useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 import {orderWhatsAppLinks} from '@/lib/order-contacts';
@@ -66,7 +67,7 @@ export function ShopProvider({catalog,children}:{catalog:Catalog;children:ReactN
     return()=>{window.removeEventListener('focus',refresh);document.removeEventListener('visibilitychange',refresh);request.current?.abort();request.current=null};
   },[refreshCatalogue]);
   return <RefreshContext.Provider value={refreshCatalogue}><LocaleContext.Provider value={locale}><CatalogContext.Provider value={currentCatalog}>
-    <html lang={locale} dir={locale==='ar'?'rtl':'ltr'} className="gulf-mode" data-scroll-behavior="smooth" suppressHydrationWarning><body>
+    <html lang={locale} dir={locale==='ar'?'rtl':'ltr'} className="gulf-mode" data-scroll-behavior="smooth" {...approvedMotionAttributes} suppressHydrationWarning><body>
       <a href="#main" className="skip-link">{locale==='ar'?'انتقل إلى المحتوى':'Skip to content'}</a>
       {children}<div className="toast" role="status" aria-live="polite">{state.notice}</div>
     </body></html>

@@ -1,0 +1,147 @@
+/* Theme surfaces change, while catalogue photographs retain their original colours. */
+html.gulf-mode[data-theme=dark] {
+ color-scheme:dark;
+ --paper:#101c18;--ink:#eeeae0;--muted:#adb8b0;--line:#35453d;--soft:#182a22;
+ --dm-cream:#182a22;--dm-green:#bed4c6;--dm-gold:#d0b37c;--accent:#bed4c6;
+ --dark-surface:#182a22;--dark-raised:#20362b;--dark-action:#24563e;
+ --dark-action-hover:#2c674b;--dark-on-action:#fffdf5;
+ background:var(--paper);color:var(--ink);
+}
+html.gulf-mode[data-theme=dark] body,
+html.gulf-mode[data-theme=dark] #smooth-content {background:var(--paper);color:var(--ink)}
+html.gulf-mode[data-theme=dark] :is(input,select,textarea) {
+ color:var(--ink);background:var(--dark-surface);border-color:#6f8a76;
+}
+html.gulf-mode[data-theme=dark] :is(input,textarea)::placeholder {color:#94a69a;opacity:1}
+html.gulf-mode[data-theme=dark] input[type=checkbox],
+html.gulf-mode[data-theme=dark] input[type=radio] {accent-color:#bed4c6}
+html.gulf-mode[data-theme=dark] .button {
+ background:var(--dark-action);color:var(--dark-on-action);border-color:#6f8a76;
+}
+html.gulf-mode[data-theme=dark] .button-outline {
+ background:transparent;color:var(--ink);border-color:#7e9b89;
+}
+html.gulf-mode[data-theme=dark] .hero-copy .hero-shop-button {
+ background:#f6f1e9;border-color:#f6f1e9;color:#17382a;
+}
+html.gulf-mode[data-theme=dark] :is(.text-link,.breadcrumbs,.section-heading>a,.home-brand-links>a) {color:var(--dm-green)}
+html.gulf-mode[data-theme=dark] :is(.page-heading,.section-heading,.product-summary) .eyebrow {color:var(--muted)}
+html.gulf-mode[data-theme=dark] :is(.field-error,[role=alert]) {color:#f4b4a4}
+html.gulf-mode[data-theme=dark] :is(.muted,.filter-note,.account-entry-card .eyebrow,.profile-fields small) {color:var(--muted)}
+html.gulf-mode[data-theme=dark] :is(.auth-help,.shortcut-price) {color:var(--dm-green)}
+html.gulf-mode[data-theme=dark] :is(.count,.finish-options span) {background:#bed4c6;color:#102219}
+html.gulf-mode[data-theme=dark] [aria-invalid=true] {border-color:#e58e79!important}
+html.gulf-mode[data-theme=dark] .skip-link {background:var(--dark-raised);color:var(--ink)}
+/* Navigation sheets and search share the same opaque, readable surface. */
+html.gulf-mode[data-theme=dark] :is(.mega-menu,.dialog-content,.filter-dialog-content,.filter-scroll,.mobile-drawer .mobile-menu-content) {
+ background:var(--dark-surface);color:var(--ink);border-color:var(--line);
+}
+html.gulf-mode[data-theme=dark] .mobile-drawer .mobile-menu-content {scrollbar-color:#597561 var(--dark-surface)}
+html.gulf-mode[data-theme=dark] :is(.mobile-menu-bottom,.mobile-brand-links>a,.support-contact-panel) {
+ background:var(--dark-raised);color:var(--ink);border-color:var(--line);
+}
+html.gulf-mode[data-theme=dark] :is(.mobile-brand-links .eyebrow,.drawer-sections svg) {color:var(--muted)}
+html.gulf-mode[data-theme=dark] :is(.mobile-drawer .dialog-heading img,.mobile-brand-links img[src*="brand.svg"],.footer-brand>img) {filter:brightness(0) invert(1)}
+html.gulf-mode[data-theme=dark] .mobile-brand-links>a:has(img[src*="time-me"]){background:#f7f4ee}
+html.gulf-mode[data-theme=dark] .mobile-brand-links img[src*="time-me"]{filter:none}
+html.gulf-mode[data-theme=dark] :is(.search-dialog input,.search-dialog select,.filter-field>select,.price-range input) {
+ background:var(--paper);color:var(--ink);border-color:#6f8a76;
+}
+html.gulf-mode[data-theme=dark] :is(.search-result,.search-suggestion,.search-shortcut) {border-color:var(--line);color:var(--ink)}
+html.gulf-mode[data-theme=dark] .mobile-store-dock {
+ background:#14241c;color:var(--muted);border-color:#52675a;box-shadow:0 -3px 14px #0003;
+}
+html.gulf-mode[data-theme=dark] .mobile-store-dock>a {color:var(--muted);background:transparent}
+html.gulf-mode[data-theme=dark] .mobile-store-dock>a[aria-current=page] {color:#fffaf0;background:transparent}
+html.gulf-mode[data-theme=dark] .mobile-store-dock>a[aria-current=page]::before {background:var(--dm-gold)}
+/* Cards use neutral white image canvases and dark text surfaces. */
+html.gulf-mode[data-theme=dark] .product-card[data-model] {color:var(--ink);background:transparent}
+html.gulf-mode[data-theme=dark] .product-card[data-model] .product-card-image {
+ background:#fff;border-color:#52675a;
+}
+html.gulf-mode[data-theme=dark] .product-card[data-model] .card-product-photo {background:#fff;mix-blend-mode:normal}
+html.gulf-mode[data-theme=dark] .product-card[data-model] .card-brand {color:#adc6b5}
+html.gulf-mode[data-theme=dark] .product-card[data-model] .card-view-link {color:var(--dm-green)}
+html.gulf-mode[data-theme=dark] .product-card[data-model] .card-wish {color:#17382a;background:#fffdf3ed;border-color:#bcc7bf}
+html.gulf-mode[data-theme=dark] .product-card[data-model] .card-wish svg {background:transparent}
+html.gulf-mode[data-theme=dark] .product-card[data-model] .card-swatches>button {background:#fff;border-color:#7c8c80}
+html.gulf-mode[data-theme=dark] .product-card[data-model] .card-swatches>button[aria-pressed=true] {border-color:#17382a;outline:2px solid var(--dm-gold);outline-offset:1px}
+html.gulf-mode[data-theme=dark] .product-card[data-model] .card-finish-select {color:var(--ink)}
+html.gulf-mode[data-theme=dark] .product-card[data-model] .card-finish-select select {background:var(--dark-raised);color:var(--ink)}
+html.gulf-mode[data-theme=dark] .card-caption {background:#14241ceb;color:var(--ink)}
+html.gulf-mode[data-theme=dark] .collection-page :is(.collection-toolbar,.collection-search) {background:var(--paper);color:var(--ink);border-color:var(--line)}
+html.gulf-mode[data-theme=dark] .collection-page .collection-search input {background:transparent;color:var(--ink)}
+html.gulf-mode[data-theme=dark] .collection-page .collection-search {border-color:#6f8a76}
+html.gulf-mode[data-theme=dark] .collection-page :is(.sort-select select,.collection-display>div,.collection-display select) {background:var(--dark-surface);color:var(--ink);border-color:var(--line)}
+html.gulf-mode[data-theme=dark] :is(.active-filters>button,.search-conflict) {background:var(--dark-raised);color:var(--ink);border-color:var(--line)}
+/* Primary photographs, thumbnails and gallery details are never inverted. */
+html.gulf-mode[data-theme=dark] .product-page-refined :is(.product-main-photo,.product-thumbnails>button,.finish-options>button) {background:#fff;border-color:#6b7e70}
+html.gulf-mode[data-theme=dark] .product-page-refined .product-thumbnails>button[aria-pressed=true],
+html.gulf-mode[data-theme=dark] .product-page-refined .finish-options>button[aria-pressed=true] {border-color:#17382a;outline:2px solid var(--dm-gold);outline-offset:1px}
+html.gulf-mode[data-theme=dark] .product-page-refined .product-editions button {background:var(--dark-surface);color:var(--ink);border-color:#5a7363}
+html.gulf-mode[data-theme=dark] .product-page-refined .product-editions button[aria-pressed=true] {background:#294f3b;color:#fffdf5;border-color:#bed4c6}
+html.gulf-mode[data-theme=dark] :is(.product-order-explanation,.business-visit,.business-questions,.purchase-care,.account-card,.account-auth) {
+ background:var(--dark-surface);color:var(--ink);border-color:var(--line);
+}
+html.gulf-mode[data-theme=dark] .product-order-explanation .product-availability {color:#c6dfc9}
+html.gulf-mode[data-theme=dark] .zoom-hint {background:#14241ceb;color:var(--ink);border:1px solid #7e9b8966}
+html.gulf-mode[data-theme=dark] :is(.sticky-purchase,.compare-bar) {background:#14241c;color:var(--ink);border-color:#52675a;box-shadow:0 -3px 14px #0003}
+html.gulf-mode[data-theme=dark] .compare-preview>button>span {background:var(--dark-raised);color:var(--ink)}
+html.gulf-mode[data-theme=dark] :is(.photo-viewer,.viewer-tools) {background:var(--dark-surface);color:var(--ink);border-color:var(--line)}
+html.gulf-mode[data-theme=dark] .viewer-scale {background:var(--dark-raised);color:var(--ink);border-color:#7e9b89}
+html.gulf-mode[data-theme=dark] .viewer-frame {background:#101511}
+html.gulf-mode[data-theme=dark] :is(.specifications dt,.specifications dd,.comparison-table th,.comparison-table td) {border-color:var(--line)}
+/* Bag, checkout and saved-address controls keep the same shopping state. */
+html.gulf-mode[data-theme=dark] .bag-page .bag-line {background:var(--dark-surface);color:var(--ink);border-color:var(--line)}
+html.gulf-mode[data-theme=dark] .bag-page .bag-summary,
+html.gulf-mode[data-theme=dark] .checkout-page .checkout-selection {background:var(--dark-surface);color:var(--ink);border-color:var(--line)}
+html.gulf-mode[data-theme=dark] .bag-page .bag-photo,
+html.gulf-mode[data-theme=dark] .checkout-page .checkout-item>img {background:#fff;border-color:#6b7e70}
+html.gulf-mode[data-theme=dark] .checkout-page .checkout-form :is(input,select,textarea),
+html.gulf-mode[data-theme=dark] :is(.profile-form input,.account-entry-card input,.account-card input,.account-auth input) {
+ background:#14241c;color:var(--ink);border-color:#6f8a76;
+}
+html.gulf-mode[data-theme=dark] .checkout-page .checkout-form input[type=checkbox] {accent-color:#bed4c6}
+html.gulf-mode[data-theme=dark] .checkout-places {background:#20362b;color:var(--ink);border-color:#6f8a76;box-shadow:0 10px 24px #0004}
+html.gulf-mode[data-theme=dark] .checkout-places li:hover,
+html.gulf-mode[data-theme=dark] .checkout-places li[aria-selected=true] {background:#365841;color:#fffdf5}
+html.gulf-mode[data-theme=dark] :is(.order-message,.account-entry,.account-entry-panel) {background:var(--dark-surface);color:var(--ink);border-color:var(--line)}
+html.gulf-mode[data-theme=dark] .account-entry-card .auth-tabs button {color:var(--muted);border-color:var(--line)}
+html.gulf-mode[data-theme=dark] .account-entry-card .auth-tabs button[aria-pressed=true] {color:var(--ink);border-bottom-color:var(--dm-gold)}
+html.gulf-mode[data-theme=dark] :is(.account-entry-card form>label,.profile-fields label,.password-input button) {color:var(--ink)}
+html.gulf-mode[data-theme=dark] .auth-tabs button[aria-pressed=true] {background:var(--dark-raised);color:var(--ink);border-color:var(--dm-gold)}
+html.gulf-mode[data-theme=dark] .account-entry-card .auth-tabs button[aria-pressed=true] {background:transparent}
+html.gulf-mode[data-theme=dark] .account-entry-card .account-message {color:#f4b4a4}
+/* Supporting content and footer retain their information hierarchy. */
+html.gulf-mode[data-theme=dark] :is(.brand-discovery,.empty-bag-discovery,.collection-poster) {background:var(--dark-surface);color:var(--ink);border-color:var(--line)}
+html.gulf-mode[data-theme=dark] :is(.brand-discovery-card,.empty-bag-discovery a) {background:var(--dark-raised);color:var(--ink);border-color:var(--line)}
+html.gulf-mode[data-theme=dark] .brand-discovery-card>div {background:#fff}
+html.gulf-mode[data-theme=dark] .site-footer {background:#0b1510;color:var(--ink);border-color:var(--line)}
+html.gulf-mode[data-theme=dark] .site-footer :is(h2,h3,a) {color:var(--ink)}
+html.gulf-mode[data-theme=dark] .site-footer :is(p,address,.footer-bottom,.checkbox-label) {color:var(--muted)}
+html.gulf-mode[data-theme=dark] .newsletter {background:transparent;border-color:var(--line)}
+html.gulf-mode[data-theme=dark] .newsletter-input {border-color:#6f8a76;color:var(--ink)}
+html.gulf-mode[data-theme=dark] .newsletter-input input {background:transparent;color:var(--ink)}
+html.gulf-mode[data-theme=dark] .newsletter-input button {color:var(--ink)}
+html.gulf-mode[data-theme=dark] .service-strip :is(svg,a),
+html.gulf-mode[data-theme=dark] .purchase-care :is(svg,a) {color:var(--dm-green)}
+html.gulf-mode[data-theme=dark] .support-contact-panel {color:var(--ink)}
+html.gulf-mode[data-theme=dark] .support-contact-panel>p {color:var(--ink)}
+/* Preserve the original scroll scenes with readable dark-theme surfaces. */
+html.gulf-mode[data-theme=dark] :is(.arc-watch-section,.arc-watch-stage,.scroll-watch-story){background:var(--paper);color:var(--ink)}
+html.gulf-mode[data-theme=dark] .arc-watch-card .product-card{background:var(--dark-surface);color:var(--ink)}
+html.gulf-mode[data-theme=dark] .sideways-signature{background:var(--dark-surface);color:var(--dm-green)}
+html.gulf-mode[data-theme=dark] :is(.motion-watch-info,.scroll-watch-copy){color:var(--ink)}
+html.gulf-mode[data-theme=dark] :is(.arc-hint,.motion-scroll-cue){color:var(--muted)}
+html.gulf-mode[data-theme=dark] :is(.gulf-gift-banner,.for-them-card,.collection-poster-copy,.price-band){background:var(--dark-surface);color:var(--ink);border-color:var(--line)}
+html.gulf-mode[data-theme=dark] .gulf-gift-banner :is(h2,.eyebrow){color:var(--ink)}
+html.gulf-mode[data-theme=dark] .gulf-gift-banner p:not(.eyebrow){color:var(--muted)}
+html.gulf-mode[data-theme=dark] .for-them-card img{mix-blend-mode:normal}
+html.gulf-mode[data-theme=dark] .for-them-card>span{background:var(--dark-surface);color:var(--ink)}
+html.gulf-mode[data-theme=dark] dialog::backdrop {background:#020a05b3;backdrop-filter:blur(5px)}
+@media(hover:hover) and (pointer:fine){
+ html.gulf-mode[data-theme=dark] .button:hover {background:var(--dark-action-hover);color:var(--dark-on-action)}
+ html.gulf-mode[data-theme=dark] .button-outline:hover {background:var(--dark-raised);color:var(--ink)}
+ html.gulf-mode[data-theme=dark] .hero-copy .hero-shop-button:hover {background:#fffdf5;color:#17382a}
+ html.gulf-mode[data-theme=dark] :is(.drawer-sections a:hover,.mobile-menu-bottom a:hover) {color:var(--dm-gold)}
+}

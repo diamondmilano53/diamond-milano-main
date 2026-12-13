@@ -4,9 +4,9 @@ import { Icon, type IconName } from './icon';
 import { useShop } from './shop';
 
 const services = [
-  { url: '/warranty', icon: 'shield', title: ['Warranty & Care', 'الضمان والعناية'], copy: ['Warranty questions and watch care.', 'أسئلة الضمان والعناية بساعتك.'] },
+  { url: '/warranty', icon: 'shield', title: ['Warranty & Care', 'الضمان والعناية'], copy: ['Ask about coverage for your selected watch.', 'اسأل عن تغطية الضمان لساعتك المختارة.'] },
   { url: '/delivery', icon: 'truck', title: ['Free delivery across Kuwait', 'توصيل مجاني إلى جميع مناطق الكويت'], copy: ['No delivery charge. We arrange a time with you.', 'بلا رسوم توصيل. ننسّق معك الموعد.'] },
-  { url: '/returns', icon: 'return', title: ['Returns & Exchanges', 'الإرجاع والاستبدال'], copy: ['Check the terms for your selection.', 'تعرّف على شروط إرجاع ساعتك.'] },
+  { url: '/returns', icon: 'return', title: ['Returns & Exchanges', 'الإرجاع والاستبدال'], copy: ['Confirm the return terms before payment.', 'تحقّق من شروط الإرجاع قبل الدفع.'] },
   { url: '/contact', icon: 'user', title: ['Personal Assistance', 'المساعدة الشخصية'], copy: ['Speak with our team on WhatsApp.', 'تواصل مع فريقنا عبر واتساب.'] },
 ] as const;
 

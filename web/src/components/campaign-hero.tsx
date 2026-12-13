@@ -5,6 +5,8 @@ import {useEffect,useRef,useState} from 'react';
 import {useShop} from './shop';
 import {Icon} from './icon';
 import {WatchPickerLoader} from './watch-picker-loader';
+import {productTitle} from '@/lib/catalogue';
+import {motionDisabled} from '@/lib/motion-review';
 import './campaign-film.css';
 
 const filmPath='/films/diamond-milano-motion-v6';
@@ -29,7 +31,7 @@ function CampaignFilm({onError}:{onError:()=>void}){
   const sync=()=>{
    const current=++attempt;
    finish();
-   if(reduced.matches||!visible||document.hidden){
+   if(reduced.matches||motionDisabled('video')||!visible||document.hidden){
     player.pause();
     return;
    }
@@ -82,7 +84,9 @@ export function CampaignHero(){
  const first=active.id==='datejust'&&!override;
  const film=first&&!filmFailed;
  const desktop=arabic?'signature-campaign-desktop-rtl-v3':'signature-campaign-desktop-v3';
- const alt=active.sku+' · '+t('campaign using approved exact-finish artwork','تنسيق إعلاني بالصورة المعتمدة للون المحدّد');
+ const sourceWatch=catalog.products.find(w=>w.variants.some(v=>v.sku===active.sku));
+ const sourceVariant=sourceWatch?.variants.find(v=>v.sku===active.sku);
+ const alt=sourceWatch&&sourceVariant?productTitle(sourceWatch,sourceVariant,arabic)+' · '+sourceVariant.dial[lang]:active.eyebrow[lang];
  return <section className={'home-hero retail-hero gulf-campaign campaign-'+(film?'film':active.tone)+(active.tone==='light'?' campaign-watch':'')} aria-label={t('Featured watch campaign','حملة الساعة المختارة')} data-campaign-sku={override||film?undefined:active.sku} data-slide={film?'film':active.id} data-motion-track="parallax" data-motion-effect="layered-parallax">
   <div className="hero-art">{film?<CampaignFilm onError={()=>setFilmFailed(true)}/>:first?<picture>
    <source media="(max-width:700px), (max-width:1000px) and (max-aspect-ratio:1/1)" srcSet="/editorial/signature-campaign-mobile-v3-540.webp 540w, /editorial/signature-campaign-mobile-v3.webp 1080w" sizes="100vw"/>

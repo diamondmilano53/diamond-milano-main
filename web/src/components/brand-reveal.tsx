@@ -1,6 +1,7 @@
 'use client';
 import Image from 'next/image';
 import {useEffect, useId, useRef} from 'react';
+import {motionDisabled} from '@/lib/motion-review';
 
 const sessionKey = 'dm.brand-reveal.v1';
 
@@ -15,7 +16,7 @@ export function BrandReveal({skipLabel}: {skipLabel: string}) {
   useEffect(() => {
     const element = root.current, mark = aperture.current, shade = cover.current, logo = signature.current;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (!element || !mark || !shade || !logo || motion.matches) return;
+    if (!element || !mark || !shade || !logo || motion.matches || motionDisabled('logo')) return;
     try { if (sessionStorage.getItem(sessionKey)) return; } catch {}
 
     element.showModal();

@@ -1,6 +1,16 @@
 import {brandLabel,genderOf,matchesAudience,productTitle,modelSearchNames,specificationValue,type Watch,type Variant,type Finish} from './catalogue';
 export type Filters={q:string;gender:string;brand:string;collection:string;category:string;movement:string;colour:string;strap:string;material:string;size:string;min:string;max:string;edit:string;sort:string};
 export const emptyFilters:Filters={q:'',gender:'',brand:'',collection:'',category:'',movement:'',colour:'',strap:'',material:'',size:'',min:'',max:'',edit:'',sort:'featured'};
+// Model browsing follows canonical product identities, independent of edition,
+// audience or finish. All filtered variants remain selectable within that card.
+export function groupModels(rows:Finish[]):Finish[][] {
+  const groups=new Map<string,Finish[]>();
+  for(const row of rows){
+    const group=groups.get(row.watch.id);
+    if(group)group.push(row);else groups.set(row.watch.id,[row]);
+  }
+  return [...groups.values()];
+}
 export function shoppingFilters(filters:Filters) {
   const result={...filters};
   for(const key of ['movement','material','size','strap'] as const)if(/^(unconfirmed|unknown|review|to confirm|confirm with store|material to confirm|size to confirm)$/i.test(result[key].trim()))result[key]='';

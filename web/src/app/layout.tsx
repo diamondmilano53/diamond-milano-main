@@ -2,5 +2,9 @@ import {VisitCounter} from '@/components/visit-counter';import type {Metadata} f
 import {GulfWhatsApp} from '@/components/gulf-utilities';
 import {StorefrontMotion} from '@/components/storefront-motion';
 import {siteOrigin} from '@/lib/search-metadata';
+import '@/components/commerce-refinement.css';
+import './refinement.css';
+import './dark-mode.css';
+import './motion-review.css';
 export const metadata:Metadata={metadataBase:siteOrigin,title:{default:'Diamond Milano | Watches in Kuwait',template:'%s · Diamond Milano'},description:'Shop men’s and women’s watches in Kuwait. Explore each finish, see prices in KWD and order with free delivery across Kuwait.',icons:{icon:'/brand.svg'}};
 export default async function RootLayout({children}:{children:React.ReactNode}){const catalog=await getCatalogue();return <ShopProvider catalog={catalog}><StorefrontMotion/><VisitCounter enabled={catalog.settings?.analyticsEnabled===true}/><Header/><div id="smooth-wrapper"><div id="smooth-content"><div className="smooth-header-space" aria-hidden="true"/><main id="main" tabIndex={-1}>{children}</main><Footer year={new Date().getFullYear()}/></div></div><CompareBar/><GulfWhatsApp/></ShopProvider>}

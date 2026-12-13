@@ -6,6 +6,7 @@ import {useShop} from './shop';
 import {Icon} from './icon';
 import {ProductCard} from './product-card';
 import {attachHomeMotion} from '@/lib/home-motion';
+import {motionDisabled} from '@/lib/motion-review';
 import {gsap,ScrollTrigger} from '@/lib/storefront-scroll';
 import {brandLabel,finishHref,productTitle,priceLabel,watchImage,type Catalog,type Finish} from '@/lib/catalogue';
 
@@ -29,7 +30,7 @@ export function MotionLines({lines}:{lines:string[]}){
 }
 export function SidewaysSignature(){
  const {t}=useShop();
- return <div className="sideways-signature" data-motion-track="sideways" data-motion-effect="sideways-text" aria-hidden="true"><div>{[0,1].map(i=><span key={i}>{t('YOUR TIME. YOUR SIGNATURE.','وقتك. بصمتك.')} <i>✦</i> DIAMOND MILANO <i>✦</i> </span>)}</div></div>;
+ return <div id="sideways-signature" className="sideways-signature" data-motion-track="sideways" data-motion-effect="sideways-text" aria-hidden="true"><div>{[0,1].map(i=><span key={i}>{t('YOUR TIME. YOUR SIGNATURE.','وقتك. بصمتك.')} <i>✦</i> DIAMOND MILANO <i>✦</i> </span>)}</div></div>;
 }
 
 const monogramPaths=['M54.7 74 V45.05 H67.85 L77.97 58.10 L86.23 45.1','M60.1 61.65 V50.35 H66.52 L78.15 65.98 L87.28 54.06 V72.3','M93.26 45.05 V72.40','M61.4 67.65 Q65.35 67.18 69.45 64.6','M61.52 73.68 Q67.8 73.27 72.42 69.87'];
@@ -76,7 +77,7 @@ export function ArcWatchCarousel(){
   const draw=()=>{
    frame=0;const bounds=element.getBoundingClientRect(),center=bounds.left+bounds.width/2;
    const positions=cards.map(card=>({card,offset:Math.max(-1.6,Math.min(1.6,(card.getBoundingClientRect().left+card.clientWidth/2-center)/Math.max(1,element.clientWidth*.5)))}));
-   for(const {card,offset} of positions){card.style.setProperty('--arc-angle',motion.matches?'0deg':(offset*6).toFixed(2)+'deg');card.style.setProperty('--arc-drop',motion.matches?'0px':(offset*offset*10).toFixed(2)+'px')}
+   for(const {card,offset} of positions){card.style.setProperty('--arc-angle',motion.matches||motionDisabled('arc')?'0deg':(offset*6).toFixed(2)+'deg');card.style.setProperty('--arc-drop',motion.matches||motionDisabled('arc')?'0px':(offset*offset*10).toFixed(2)+'px')}
   };
   const schedule=()=>{if(!frame)frame=requestAnimationFrame(draw)};
   const manual=()=>{
@@ -90,7 +91,7 @@ export function ArcWatchCarousel(){
   const clear=()=>{context?.revert();context=undefined;manualOffset=0;delete section.dataset.scrollDriven;element.dataset.scrollDriven='false'};
   const setup=()=>{
    clear();
-   if(motion.matches||innerHeight<600||document.documentElement.dataset.scrollEngine!=='gsap'){schedule();return}
+   if(motion.matches||motionDisabled('arc')||innerHeight<600||document.documentElement.dataset.scrollEngine!=='gsap'){schedule();return}
    section.dataset.scrollDriven='true';element.dataset.scrollDriven='true';
    const travel=()=>Math.max(1,element.scrollWidth-element.clientWidth);
    const size=()=>section.style.setProperty('--arc-travel',travel()+'px');size();

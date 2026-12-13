@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Diamond Milano · Private animation review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#17382a;background:#f4f1e8;font:14px/1.55 system-ui,sans-serif}button,select,input,textarea{font:inherit}button,select{min-height:42px;border:1px solid #c7cdbf;border-radius:5px;background:#fffdf8;color:#17382a;padding:8px 12px;cursor:pointer}button:hover{background:#e9eee5}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #9a7636;outline-offset:3px}header{padding:18px 26px;background:#17382a;color:#f5f0e6;display:flex;align-items:center;justify-content:space-between;gap:20px}header h1{font:400 27px/1.15 Georgia,serif;margin:0}header p{margin:6px 0 0;font-size:12px;color:#d4dfd3}header a{color:inherit;text-underline-offset:4px}main{display:grid;grid-template-columns:310px minmax(0,1fr);height:calc(100dvh - 98px)}aside{overflow:auto;padding:20px 18px;border-inline-end:1px solid #d7d8cc;background:#fbfaf5}h2{font:400 24px/1.2 Georgia,serif;margin:0 0 10px}.intro{font-size:13px;color:#536251}.presets{display:flex;flex-wrap:wrap;gap:6px;padding:12px 0}.presets button{font-size:12px;min-height:38px;padding:7px 9px}.effect{border-top:1px solid #dcded3;padding:12px 0;display:grid;grid-template-columns:1fr 48px;gap:8px}.effect label{display:flex;align-items:start;gap:10px;cursor:pointer}.effect input{margin:4px 0 0;width:18px;height:18px;accent-color:#17382a;flex-shrink:0}.effect strong{font-weight:600;display:block;font-size:13px}.effect small{display:block;font-size:11px;color:#5a6859;margin-top:3px}.effect button{padding:5px;font-size:11px;align-self:center;min-height:38px}.save{width:100%;background:#17382a;color:#fff;margin:14px 0 8px}.save:hover{background:#254e36}.selection{font-size:12px;white-space:pre-wrap;color:#536251;min-height:38px}.stage{min-width:0;display:flex;flex-direction:column;background:#dcded5}.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid #c6cdbe;background:#f7f5ee}.tools label{display:flex;align-items:center;gap:6px;font-size:12px}.tools select{font-size:12px}.status{font-size:12px;margin-inline-start:auto;color:#536251}.frame-space{flex:1;min-height:0;overflow:auto;padding:16px;display:flex;align-items:flex-start;justify-content:flex-start}iframe{border:0;background:#fff;flex-shrink:0;margin-inline:auto;box-shadow:0 4px 18px #17382a17;min-height:550px}.hint{font-size:11px;color:#5d695d;padding-top:10px}.mobile-options{display:none}#summary{min-height:22px}
+@media(max-width:800px){header{padding:15px 18px}header h1{font-size:23px}header>a{display:none}main{display:block;height:auto}aside{max-height:43dvh;border-bottom:1px solid #ccc}.stage{height:80dvh}.tools{padding:8px}.frame-space{padding:8px}.status{width:100%;margin:0}.intro{margin-block:5px}.effect{padding:8px 0}}
+</style></head><body>
+<header><div><h1>Diamond Milano · Animation review</h1><p>PRIVATE PREVIEW · Switch effects on and off, then scroll to compare.</p></div><a href="http://127.0.0.1:54958/" target="_blank">Open full storefront ↗</a></header>
+<main><aside><h2>Choose the motion</h2><p class="intro">Every switch changes this local preview. Try the pinned sections, carousel and stacking effects first when comparing scroll responsiveness.</p>
+<div class="presets"><button id="all">All on</button><button id="calm">Calmer mix</button><button id="none">All off</button></div>
+<div id="effects"></div><button class="save" id="save">Save my choices</button><div id="summary" role="status"></div><p class="hint">Choices stay on this browser. Product data and the public website are unchanged. Reduced-motion device settings still take priority.</p>
+</aside><section class="stage" aria-label="Interactive storefront preview">
+<div class="tools"><label>Page <select id="route"><option value="/">Homepage</option><option value="/watches/justdate?sku=DM-002-01">Product gallery</option></select></label><label>Width <select id="width"><option value="fit">Fit window</option><option value="390">390 · Mobile</option><option value="768">768 · Tablet</option><option value="1150">1150 · Laptop</option><option value="1440">1440 · Desktop</option></select></label><button id="reload">Restart preview</button><button id="logo">Replay logo</button><span id="status" class="status" role="status">Loading…</span></div>
+<div class="frame-space"><iframe id="preview" title="Diamond Milano animation preview"></iframe></div>
+</section></main>
+<script>
+const effects=[
+ ['smooth','Smooth scrolling','Softens desktop scrolling. Touch scrolling stays native.','main'],
+ ['logo','Opening logo reveal','The one-time animation when the store opens.','main'],
+ ['video','Video hero','Play the hero film or compare its still poster.','main'],
+ ['parallax','Layered parallax','The hero artwork and copy move at different speeds.','main'],
+ ['pinned','Pinned watch story','The signature story stays in place as you scroll.','signature-in-motion'],
+ ['reveal','Line-by-line text reveal','Headings appear as their section comes into view.','signature-in-motion'],
+ ['zoom','Card zoom','Subtle scale and perspective on the editorial cards.','collection-features'],
+ ['sideways','Sideways text','The wide signature text travels horizontally.','sideways-signature'],
+ ['arc','Moving watch carousel','Scroll down to move the curved cards right. Also supports swiping.','watch-arc'],
+ ['emblem','Rotating 3D emblem','The layered Diamond Milano emblem turns with scrolling.','signature-in-motion'],
+ ['stacking','Stacking cards and photos','Collection cards and desktop product photos stack while scrolling.','collection-features'],
+ ['focus','Focus-frame treatment','Perspective and framing around the featured watch.','signature-in-motion'],
+ ['demo','Scroll-driven finish changes','The watch story changes finish as you scroll. Manual choices still work.','signature-in-motion']
+];
+const keys=effects.map(x=>x[0]),base='http://127.0.0.1:54958',frame=document.querySelector('#preview'),status=document.querySelector('#status'),route=document.querySelector('#route');
+let off=new Set(),lastTarget='main',timer;
+try{off=new Set(JSON.parse(localStorage.getItem('dm.animation-review.off')||'[]').filter(x=>keys.includes(x)))}catch{}
+const rows=document.querySelector('#effects');
+for(const [key,label,copy,target] of effects){
+ const div=document.createElement('div');div.className='effect';
+ const box=document.createElement('input');box.type='checkbox';box.checked=!off.has(key);box.dataset.effect=key;box.id='effect-'+key;
+ const text=document.createElement('span'),strong=document.createElement('strong'),small=document.createElement('small');strong.textContent=label;small.textContent=copy;text.append(strong,small);
+ const lab=document.createElement('label');lab.htmlFor=box.id;lab.append(box,text);
+ const show=document.createElement('button');show.type='button';show.textContent='Show';show.setAttribute('aria-label','Show '+label);
+ show.onclick=()=>apply(target);
+ box.onchange=()=>{if(box.checked)off.delete(key);else off.add(key);persist();apply(target)};
+ div.append(lab,show);rows.append(div);
+}
+function persist(){try{localStorage.setItem('dm.animation-review.off',JSON.stringify([...off]))}catch{}document.querySelector('#summary').textContent=(keys.length-off.size)+' of '+keys.length+' effects on.'}
+function targetFor(target){return route.value==='/'?target:'main'}
+function apply(target='main',replay=false){
+ lastTarget=target;clearTimeout(timer);status.textContent='Updating preview…';
+ timer=setTimeout(()=>{
+  const url=new URL(route.value,base);url.searchParams.set('animation-review','1');url.searchParams.set('motion-off',[...off].join(','));url.searchParams.set('motion-focus',targetFor(target));
+  if(replay)url.searchParams.set('motion-replay','1');
+  url.searchParams.set('review-v',Date.now());frame.src=url.href;
+ },120);
+}
+function preset(values){off=new Set(values);for(const box of rows.querySelectorAll('input'))box.checked=!off.has(box.dataset.effect);persist();apply()}
+document.querySelector('#all').onclick=()=>preset([]);
+document.querySelector('#none').onclick=()=>preset(keys);
+document.querySelector('#calm').onclick=()=>preset(['pinned','arc','emblem','stacking','demo']);
+document.querySelector('#save').onclick=()=>{persist();document.querySelector('#summary').textContent='Saved on this browser. Off: '+(effects.filter(x=>off.has(x[0])).map(x=>x[1]).join(', ')||'None')};
+document.querySelector('#reload').onclick=()=>apply(lastTarget);
+document.querySelector('#logo').onclick=()=>{off.delete('logo');rows.querySelector('[data-effect="logo"]').checked=true;persist();apply('main',true)};
+route.onchange=()=>apply('main');
+document.querySelector('#width').onchange=event=>{frame.style.width=event.target.value==='fit'?'100%':event.target.value+'px';frame.style.height=event.target.value==='390'?'844px':'100%';frame.style.minHeight='700px';apply(lastTarget)};
+frame.onload=()=>{status.textContent='Ready · scroll inside the preview';if(matchMedia('(prefers-reduced-motion: reduce)').matches)status.textContent='Ready · device reduced-motion setting is active'};
+frame.style.width='100%';frame.style.height='100%';persist();apply();
+</script></body></html>
