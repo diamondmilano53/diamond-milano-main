@@ -1,25 +1,39 @@
 import type { MetadataRoute } from 'next';
 import { getCatalogue } from '@/lib/catalogue-server';
-import { absoluteUrl, availableLandings, landingPath, finishLanguages } from '@/lib/search-metadata';
+import { availableLandings, landingPath } from '@/lib/search-metadata';
+import { finishHref } from '@/lib/catalogue';
 
 export const dynamic = 'force-dynamic';
 
+const publicUrl=(path:string)=>new URL(path,'https://diamondmilano.com').href;
+
+function modificationDate(value:unknown):string|undefined {
+  if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}(?:T.*)?$/.test(value))return;
+  const time=Date.parse(value);
+  return Number.isFinite(time)&&time<=Date.now()?new Date(time).toISOString():undefined;
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { products } = await getCatalogue();
-  const finishes: MetadataRoute.Sitemap = [];
+  const entries=new Map<string,MetadataRoute.Sitemap[number]>();
   const paths = new Set(['/', '/our-story', '/contact', '/delivery', '/returns', '/warranty', '/privacy', '/terms', '/magazine', '/shopping-in-kuwait', '/gallery']);
   for (const landing of availableLandings(products)) paths.add(landingPath(landing));
   for (const watch of products) {
     if (watch.published === false) continue;
+    // The current catalogue has no edit timestamps. Omit unknown dates rather
+    // than reporting the request/build time as a product-content change.
+    const dated=watch as typeof watch&{updatedAt?:unknown;updated_at?:unknown};
+    const lastModified=modificationDate(dated.updatedAt??dated.updated_at);
     watch.variants.forEach((variant, index) => {
       if (variant.active !== false) {
         paths.add('/magazine/' + watch.slug);
-        const languages = finishLanguages(watch, index);
+        const english=publicUrl(finishHref(watch,index));
+        const languages={'en-KW':english,'ar-KW':publicUrl(finishHref(watch,index,true)),'x-default':english};
         for (const url of [languages['en-KW'], languages['ar-KW']]) {
-          finishes.push({ url, alternates: { languages } });
+          entries.set(url,{url,alternates:{languages},...(lastModified?{lastModified}:{})});
         }
       }
     });
   }
-  return [...Array.from(paths, path => ({ url: absoluteUrl(path) })), ...finishes];
+  return [...Array.from(paths,path=>({url:publicUrl(path)})),...entries.values()];
 }

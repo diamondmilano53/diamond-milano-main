@@ -12,3 +12,17 @@
 .bulk-select{display:flex;align-items:center;justify-content:center;width:28px;height:28px}.bulk-select input{width:17px!important;min-height:17px;flex:none}@media(max-width:900px){.bulk-select{width:44px;height:44px}}
 
 .order-watch-list{list-style:none;padding:0}.order-watch-list li{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid #ddd8cc}.order-watch-list img{object-fit:contain;background:#fff}.order-watch-list a{display:inline-block;padding-block:8px}.editor-actions [hidden]{display:none}
+
+/* Use the official wordmark once, with a compact mark for the collapsed rail. */
+body.commerce-admin .admin-brand{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:5px 12px 24px;padding:0;min-height:87px;text-decoration:none}
+body.commerce-admin .admin-brand .admin-brand-logo{display:block;width:168px;max-width:100%;height:auto;border-radius:0;filter:brightness(0) invert(1)}
+body.commerce-admin .admin-brand .admin-brand-mark{display:none;width:36px;height:36px;flex:none;filter:none;border-radius:6px}
+body.commerce-admin .admin-brand .admin-brand-context{display:block;margin:0;color:#b5c3b9;font-size:9px;line-height:1.4;letter-spacing:.18em}
+body.commerce-admin.sidebar-collapsed .admin-brand{align-items:center;justify-content:center;margin:0 5px 24px;min-height:44px}
+body.commerce-admin.sidebar-collapsed .admin-brand .admin-brand-logo,body.commerce-admin.sidebar-collapsed .admin-brand .admin-brand-context{display:none}
+body.commerce-admin.sidebar-collapsed .admin-brand .admin-brand-mark{display:block}
+@media(max-width:900px){
+ body.commerce-admin.sidebar-collapsed .admin-brand{align-items:flex-start;justify-content:flex-start;margin:5px 12px 24px;min-height:87px}
+ body.commerce-admin.sidebar-collapsed .admin-brand .admin-brand-logo,body.commerce-admin.sidebar-collapsed .admin-brand .admin-brand-context{display:block}
+ body.commerce-admin.sidebar-collapsed .admin-brand .admin-brand-mark{display:none}
+}
