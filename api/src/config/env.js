@@ -10,6 +10,8 @@ function validate({databaseOnly=false}={}){
  const decimals=Number(process.env.CURRENCY_DECIMALS??3);if(!Number.isInteger(decimals)||decimals<0||decimals>3)throw Error('CURRENCY_DECIMALS must be 0–3.');
  if(!/^[A-Z]{3}$/.test(process.env.STORE_CURRENCY||'KWD'))throw Error('STORE_CURRENCY must be a three-letter code.');
  if(databaseOnly)return;
+ const evolixLogin=process.env.EVOLIX_ADMIN_LOGIN_EMAIL;
+ if(evolixLogin&&(evolixLogin.trim().length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(evolixLogin.trim())))throw Error('EVOLIX_ADMIN_LOGIN_EMAIL must be a valid email address.');
  const origins=String(process.env.ALLOWED_ORIGINS||process.env.FRONTEND_URL||'').split(',').filter(Boolean);for(const origin of origins){const u=new URL(origin.trim());if(!['http:','https:'].includes(u.protocol)||u.origin!==origin.trim()||u.username||u.password)throw Error('Use exact frontend origins without paths or wildcards.');}if(process.env.NODE_ENV==='production'&&!origins.length)throw Error('Production requires configured frontend origins.');
  if(!['cloudinary','mock','local','r2'].includes(process.env.MEDIA_PROVIDER||'cloudinary'))throw Error('Media adapter is not installed.');if(process.env.NODE_ENV==='production'&&process.env.MEDIA_PROVIDER==='mock')throw Error('Mock media cannot run in production.');
  if(process.env.MEDIA_PROVIDER==='r2')require('../storage/providers/r2').configuration();

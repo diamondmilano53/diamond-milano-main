@@ -16,7 +16,7 @@ async function start() {
     await provision(db, null, {
       evolix: process.env.INITIAL_EVOLIX_PASSWORD,
       diamondmilano: process.env.INITIAL_MILANO_PASSWORD,
-    });
+    }, process.env.EVOLIX_ADMIN_LOGIN_EMAIL || undefined);
   } finally {
     try { await lock.query('SELECT pg_advisory_unlock(5091003)'); }
     finally { lock.release(); }
