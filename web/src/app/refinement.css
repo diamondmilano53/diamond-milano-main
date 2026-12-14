@@ -29,7 +29,7 @@ html.gulf-mode .site-header.floating-header {
  border-bottom:1px solid #17382a14;backdrop-filter:none;isolation:isolate;pointer-events:auto;
 }
 html.gulf-mode .site-header.floating-header[data-home-overlay=true][data-hero-visible=true] {
- background:linear-gradient(#091722cf,#09172230);border-color:transparent;
+ background:linear-gradient(#091722d9,#091722b3);border-color:transparent;
 }
 html.gulf-mode .site-header.floating-header:not([data-hero-visible=true]){
  box-shadow:0 3px 14px #122d2110;
@@ -51,10 +51,10 @@ html.gulf-mode .site-header.floating-header .header-tools{grid-column:3;grid-row
 html.gulf-mode .site-header.floating-header .language-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
 html.gulf-mode .site-header.floating-header .primary-nav {
  grid-column:1/-1;grid-row:2;display:flex;justify-self:center;gap:20px;
- height:47px;width:auto;background:transparent;isolation:isolate;
+ height:47px;width:auto;background:transparent;isolation:isolate;color:var(--header-ink,var(--dm-green));mix-blend-mode:normal;
 }
 html.gulf-mode .site-header.floating-header .primary-nav>:is(a,button){min-height:44px;height:47px;font-size:13px;padding-inline:12px;color:inherit}
-html.gulf-mode .site-header.floating-header :is(.header-tools>.icon-button,.language-button,.header-inner>.mobile-only,.primary-nav>a,.primary-nav>button){color:inherit;mix-blend-mode:normal}
+html.gulf-mode .site-header.floating-header :is(.header-tools>.icon-button,.language-button,.header-inner>.mobile-only,.primary-nav>a,.primary-nav>button){color:var(--header-ink,var(--dm-green));mix-blend-mode:normal}
 html.gulf-mode .site-header.floating-header .primary-nav :is(.is-current,[aria-expanded=true])::after{background:var(--dm-gold)}
 html.gulf-mode .site-header.floating-header .header-inner>.mobile-only{display:none}
 html.gulf-mode .site-header .mega-menu{top:100%;background:var(--dm-cream);box-shadow:0 12px 20px #122d2115;max-height:calc(100dvh - var(--header) - max(0px,calc(36px - var(--page-scroll,0px))));overflow-y:auto}
