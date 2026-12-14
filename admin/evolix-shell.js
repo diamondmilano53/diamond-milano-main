@@ -121,6 +121,9 @@
       });
       for (const view of key === 'overview' ? ['dashboard', 'workspace'] : views) {
         const link = links.get(view); if (!link) continue;
+        // Settings/staff links also come from the legacy footer. Navigation
+        // owns their presentation; do not retain standalone button styling.
+        link.classList.remove('button', 'secondary');
         link.classList.add('dmux-nav-link'); link.title = pageLabel(view);
         if (!link.querySelector('svg')) { const glyph = make('span'); glyph.append(icon('info')); link.prepend(glyph); }
         if (!link.querySelector('.nav-label')) { link.replaceChildren(make('span', 'nav-label', pageLabel(view))); const glyph = make('span'); glyph.append(icon('info')); link.prepend(glyph); }
