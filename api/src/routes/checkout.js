@@ -19,6 +19,7 @@ router.post('/',require('../middleware/rate-limit')(15,60000),async(req,res,next
  const email=String(customer.email||'').trim().toLowerCase();if(email&&(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>254))fail('Invalid email.');
  const items=normalizeItems(b.items),method=b.payment_method;
  const payments=await getSettings('payments');
+ if(payments.provider==='whatsapp')fail('Use the storefront WhatsApp order request to place this order.',409);
  if(method==='COD'){if(!payments.cod_enabled)fail('Cash on delivery is unavailable.',409);}
  else if(method!=='ONLINE'||!payments.enabled)fail('This payment method is not connected.',409);
  const fingerprint=sha(JSON.stringify({items,name,phone:customerPhone,address:deliveryAddress,email,method,code:String(b.discount_code||'').trim().toUpperCase(),customer_id:req.customer?.id||null}));

@@ -10,7 +10,7 @@ test('cookie owner writes require CSRF; prices and unlisting update the native A
 test('WhatsApp requests are canonical, idempotent and remain unpaid',async()=>{const details={fullName:'Storefront Test',phone:'+965 99999999',country:'Kuwait',city:'City',area:'Area',block:'1',street:'Street',building:'10',consent:true};const body={details,requestKey:crypto.randomUUID(),items:[{productId:'fleur',variant:0,quantity:2,price:'0.001'}]};const send=()=>headers(request(app).post('/api/storefront/orders')).send(body);const result=await send();assert.equal(result.status,201,JSON.stringify(result.body));assert.equal(result.body.items[0].name,'Sweet Alhambra');assert.equal(result.body.total,'39.500');assert.equal((await send()).body.id,result.body.id);assert.equal((await db.query("SELECT COUNT(*)::int n FROM orders WHERE payment_method='WHATSAPP'")).rows[0].n,1);assert.equal((await db.query('SELECT COUNT(*)::int n FROM payments')).rows[0].n,0);body.details.street='Updated Street';const edited=await send();assert.equal(edited.status,201,JSON.stringify(edited.body));assert.equal(edited.body.id,result.body.id);assert.equal((await owner('post','/orders/'+result.body.id,{status:'confirmed',note:'Owner review'})).status,200);assert.equal((await db.query('SELECT status FROM orders WHERE order_number=$1',[result.body.id])).rows[0].status,'PENDING_PAYMENT');assert.equal((await owner('delete','/orders/'+result.body.id)).status,200);assert.equal((await owner('get','/orders')).body.orders.length,0)});
 test('newsletter requires explicit consent and has no duplicate subscriptions',async()=>{const subscribe=body=>headers(request(app).post('/api/storefront/newsletter')).send(body);assert.equal((await subscribe({email:'test@example.invalid',consent:false})).status,400);assert.equal((await subscribe({email:'test@example.invalid',consent:true})).status,200);assert.equal((await subscribe({email:'test@example.invalid',consent:true})).status,200);assert.equal((await db.query('SELECT COUNT(*)::int n FROM storefront_subscribers')).rows[0].n,1)});
 
-test('manual payment requires a quote and reserves stock exactly once',async()=>{
+test('manual payment requires a quote and delivery deducts stock exactly once',async()=>{
  const p=structuredClone(products.find(p=>p.id==='integrated-round'));p.variants[0].stock=3;p.variants[0].price=null;
  assert.equal((await owner('post','/products',p)).status,200);
  const saved=await headers(request(app).post('/api/storefront/orders')).send({details:{fullName:'Payment Test',phone:'+965 99999999',country:'Kuwait',city:'City',area:'Area',block:'1',street:'Street',building:'1',consent:true},requestKey:crypto.randomUUID(),items:[{productId:p.id,variant:0,quantity:2}]});
@@ -20,10 +20,13 @@ test('manual payment requires a quote and reserves stock exactly once',async()=>
  assert.equal((await owner('post',url,{status:'paid'})).status,400);
  assert.equal((await owner('post',url,{status:'paid',quotedTotal:'27.250'})).status,200);
  assert.equal((await owner('post',url,{status:'paid',quotedTotal:'27.250'})).status,200);
- assert.equal((await db.query('SELECT inventory_quantity FROM product_variants WHERE id=$1',[p.variants[0].nativeId])).rows[0].inventory_quantity,1);
+ assert.equal((await db.query('SELECT inventory_quantity FROM product_variants WHERE id=$1',[p.variants[0].nativeId])).rows[0].inventory_quantity,3);
  assert.equal((await db.query("SELECT COUNT(*)::int n FROM payments WHERE provider='whatsapp'")).rows[0].n,1);
  assert.equal((await owner('post',url,{status:'paid',quotedTotal:'0.001'})).status,409);
  assert.equal((await owner('post',url,{status:'fulfilled',quotedTotal:'27.250'})).status,200);
+ assert.equal((await db.query('SELECT inventory_quantity FROM product_variants WHERE id=$1',[p.variants[0].nativeId])).rows[0].inventory_quantity,1);
+ assert.equal((await owner('post',url,{status:'fulfilled',quotedTotal:'27.250'})).status,200);
+ assert.equal((await db.query('SELECT inventory_quantity FROM product_variants WHERE id=$1',[p.variants[0].nativeId])).rows[0].inventory_quantity,1);
 });
 
 test('image uploads are decoded, deduplicated, served and assignable to A+ galleries',async()=>{
@@ -34,7 +37,7 @@ test('image uploads are decoded, deduplicated, served and assignable to A+ galle
   const png=await require('sharp')({create:{width:32,height:48,channels:3,background:'#203c2c'}}).png().toBuffer();
   const upload=()=>headers(request(app).post('/api/storefront/admin/media?filename=test.png')).set('Cookie',cookie).set('X-CSRF-Token',csrf).set('Content-Type','image/png').send(png);
   const first=await upload();assert.equal(first.status,201,JSON.stringify(first.body));
-  assert.equal((await upload()).body.key,first.body.key);assert.equal((await fs.readdir(directory)).length,1);
+  assert.equal((await upload()).body.key,first.body.key);assert.equal((await fs.readdir(directory)).filter(name=>name.endsWith('.webp')).length,1);assert.equal((await fs.readdir(path.join(directory,'originals'))).length,1);assert.equal(first.body.originalAvailable,true);
   assert.equal((await request(app).get(first.body.url)).status,200);
   const p=structuredClone(products.find(p=>p.id==='forma'));p.variants[0].images=[first.body.key];p.variants[0].aplus={backImage:first.body.key};
   const saved=await owner('post','/products',p);assert.equal(saved.status,200,JSON.stringify(saved.body));assert.equal(saved.body.variants[0].aplus.backImage,first.body.key);

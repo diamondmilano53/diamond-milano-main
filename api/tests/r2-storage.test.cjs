@@ -24,3 +24,12 @@ test('R2 uploads and cleanup authenticate to the storefront service and restrict
     assert.equal(requests.length,2);
   } finally {mock.restoreAll();}
 });
+
+test('R2 source originals use private authenticated keys and reject untrusted key paths',async()=>{
+ Object.assign(process.env,{FRONTEND_URL:'https://store.example.invalid',R2_GATEWAY_SECRET:'a'.repeat(48)});const requests=[],body=Buffer.from('verified source bytes');
+ mock.method(globalThis,'fetch',async(url,options)=>{requests.push({url,options});return options.method==='GET'?new Response(body,{headers:{'Content-Length':String(body.length)}}):new Response(null,{status:204})});
+ try{
+  const provider=new R2(),saved=await provider.archiveOriginal(body,'fixture-source','png'),key=createHash('sha256').update('original:fixture-source').digest('hex')+'.png';assert.equal(saved.key,key);assert.equal(requests[0].url,'https://store.example.invalid/__media/object/private/media-originals/'+key);assert.equal(requests[0].options.headers.Authorization,'Bearer '+'a'.repeat(48));assert.deepEqual(await provider.readOriginal(key),body);assert.equal(requests[1].options.method,'GET');await provider.deleteOriginal(key);assert.equal(requests[2].options.method,'DELETE');
+  for(const value of ['../secret.png','a'.repeat(64)+'.svg','a'.repeat(64)+'.png?private=1']){await assert.rejects(provider.readOriginal(value));await assert.rejects(provider.deleteOriginal(value))}assert.equal(requests.length,3);
+ }finally{mock.restoreAll()}
+});

@@ -21,6 +21,21 @@ async function gateway(route, options = {}) {
 }
 
 class R2 extends MediaProvider {
+  async archiveOriginal(bytes,id,format) {
+    if(!['jpeg','png','webp'].includes(format))throw Error('Invalid original format.');
+    const key=createHash('sha256').update('original:'+id).digest('hex')+'.'+format;
+    try{await gateway('object/private/media-originals/'+key,{method:'PUT',body:bytes})}catch(error){await this.deleteOriginal(key).catch(()=>{});throw error}
+    return {key,created:true};
+  }
+
+  async readOriginal(key) {
+    originalKey(key);
+    const response=await gateway('object/private/media-originals/'+key,{method:'GET'});
+    if(Number(response.headers.get('Content-Length'))>4*1024*1024)throw Error('Original image is too large.');
+    const bytes=Buffer.from(await response.arrayBuffer());if(bytes.length>4*1024*1024)throw Error('Original image is too large.');return bytes;
+  }
+
+  async deleteOriginal(key) {originalKey(key);await gateway('object/private/media-originals/'+key,{method:'DELETE'});}
   async upload(bytes, id) {
     // Each upload owns its key, including concurrent uploads of identical images.
     const publicId = createHash('sha256').update(id).digest('hex');
@@ -33,6 +48,7 @@ class R2 extends MediaProvider {
     await gateway('object/media/uploads/'+id+'.webp',{method:'DELETE'});
   }
 }
+function originalKey(key){if(!/^[a-f0-9]{64}\.(jpeg|png|webp)$/.test(key))throw Error('Invalid original asset.');}
 
 module.exports = R2;
 module.exports.configuration = configuration;

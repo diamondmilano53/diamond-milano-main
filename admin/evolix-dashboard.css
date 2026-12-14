@@ -1,0 +1,75 @@
+.dmux-shell .dmdash-workspace{min-width:0;color:var(--admin-text);font-variant-numeric:tabular-nums}
+.dmux-shell .dmdash-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.dmux-shell .dmdash-dates{display:flex;align-items:flex-end;flex-wrap:wrap;gap:10px;margin:0}
+.dmux-shell .dmdash-field{display:grid;gap:5px;font-size:11px;color:var(--admin-muted)}
+.dmux-shell .dmdash-dates select,.dmux-shell .dmdash-dates input[type=date]{font-size:12px;min-height:40px;padding:8px 10px;width:auto;max-width:180px}
+.dmux-shell .dmdash-compare{display:flex;align-items:center;gap:7px;min-height:40px;font-size:12px;font-weight:400;white-space:nowrap}
+.dmux-shell .dmdash-compare input{min-height:18px;width:18px;margin:0}
+.dmux-shell .dmdash-source,.dmux-shell .dmdash-muted{font-size:12px;line-height:1.7;color:var(--admin-muted);margin:0 0 12px;overflow-wrap:anywhere}
+.dmux-shell .dmdash-source{font-size:11px;margin-bottom:18px}
+.dmux-shell .dmdash-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border-radius:5px;font-size:10px;font-weight:600;background:var(--dmux-positive-bg);color:var(--dmux-positive);line-height:1.5}
+.dmux-shell .dmdash-chip.warning{background:var(--dmux-warning-bg);color:var(--dmux-warning)}
+.dmux-shell .dmdash-chip.muted,.dmux-shell .dmdash-chip.prior{background:var(--admin-hover);color:var(--admin-muted)}
+.dmux-shell .dmdash-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.dmux-shell .dmdash-metric{display:flex;flex-direction:column;align-items:flex-start;text-align:start;gap:8px;min-height:164px;min-width:0;padding:20px;border:1px solid var(--admin-border);border-radius:10px;background:var(--admin-panel);color:var(--admin-text);box-shadow:var(--admin-shadow);font:inherit}
+.dmux-shell button.dmdash-metric{cursor:pointer}
+.dmux-shell button.dmdash-metric:hover{border-color:var(--dmux-focus);background:var(--admin-hover)}
+.dmux-shell .dmdash-metric-label{font-size:12px;font-weight:500;color:var(--admin-muted)}
+.dmux-shell .dmdash-metric-value{font-size:clamp(22px,2.1vw,32px);font-weight:600;letter-spacing:-.04em;line-height:1.15;overflow-wrap:anywhere;direction:ltr;unicode-bidi:isolate}
+.dmux-shell .dmdash-metric-detail{font-size:10px;color:var(--admin-muted);font-weight:400;line-height:1.6}
+.dmux-shell .dmdash-comparison{font-size:10px;color:var(--dmux-positive);font-weight:500;margin-top:auto}
+.dmux-shell .dmdash-metric-accent{border-top:3px solid var(--dmux-accent);padding-top:18px}
+.dmux-shell .dmdash-split{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(250px,1fr);gap:20px;align-items:start;margin-bottom:20px}
+.dmux-shell .dmdash-panel{min-width:0;border:1px solid var(--admin-border);border-radius:10px;background:var(--admin-panel);padding:22px;box-shadow:var(--admin-shadow)}
+.dmux-shell .dmdash-panel h2{font-size:14px;font-weight:650;margin:0 0 14px;letter-spacing:-.015em}
+.dmux-shell .dmdash-panel h3{font-size:13px;font-weight:600;margin:14px 0 8px}
+.dmux-shell .dmdash-panel>.button{margin:10px 6px 0 0}
+.dmux-shell .dmdash-aside{display:grid;gap:16px}
+.dmux-shell .dmdash-queue{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;width:100%;margin:0;padding:11px 0;border:0;border-bottom:1px solid var(--admin-border);border-radius:0;background:transparent;color:var(--admin-text);font:inherit;font-size:12px;text-align:start}
+.dmux-shell .dmdash-queue:hover{color:var(--dmux-accent);background:var(--admin-hover)}
+.dmux-shell .dmdash-queue strong{font-weight:600;background:var(--admin-hover);border-radius:5px;min-width:26px;text-align:center;padding:2px 7px}
+.dmux-shell .dmdash-chart-tabs{display:flex;gap:6px;overflow:auto;padding:0 0 12px;margin:0 0 8px;scrollbar-width:thin}
+.dmux-shell .dmdash-chart-tab{background:var(--admin-panel);color:var(--admin-muted);border:1px solid var(--admin-border);border-radius:6px;padding:8px 10px;font-size:11px;font-weight:500;white-space:nowrap;min-height:38px}
+.dmux-shell .dmdash-chart-tab[aria-selected=true]{background:var(--dmux-positive-bg);border-color:var(--dmux-focus);color:var(--dmux-positive)}
+.dmux-shell .dmdash-chart-title{margin:12px 0 8px}
+.dmux-shell svg.dmdash-chart{width:100%;height:auto;max-height:300px;display:block;overflow:visible;fill:none;stroke:none;margin:22px 0 4px;direction:ltr}
+.dmux-shell .dmdash-chart-grid{stroke:var(--admin-border);stroke-width:1;stroke-dasharray:3 5;fill:none}
+.dmux-shell .dmdash-chart-line{stroke:var(--dmux-accent);stroke-width:3;fill:none;stroke-linejoin:round}
+.dmux-shell .dmdash-chart-prior{stroke:var(--admin-muted);stroke-width:2;stroke-dasharray:6 6;fill:none;opacity:.7}
+.dmux-shell .dmdash-chart-bar{fill:var(--dmux-accent);stroke:none}
+.dmux-shell .dmdash-chart-point{fill:var(--dmux-accent);fill-opacity:.02;stroke:var(--dmux-accent);stroke-width:2;stroke-opacity:.3;cursor:pointer}
+.dmux-shell .dmdash-chart-point:hover,.dmux-shell .dmdash-chart-point:focus{fill:var(--dmux-accent);fill-opacity:.2;stroke-opacity:1;stroke-width:3;outline:none}
+.dmux-shell .dmdash-axis-label{fill:var(--admin-muted);stroke:none;font-size:11px;font-family:inherit}
+.dmux-shell .dmdash-chart-read{font-size:12px;line-height:1.7;min-height:44px;padding:10px 12px;background:var(--admin-hover);border-radius:7px;margin:12px 0;color:var(--admin-text)}
+.dmux-shell .dmdash-chart-legend{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.dmux-shell .dmdash-chip.prior:before{content:"";display:block;width:16px;border-top:2px dashed var(--admin-muted)}
+.dmux-shell .dmdash-chart-data>summary,.dmux-shell .dmdash-coverage-row summary{cursor:pointer;font-size:12px;color:var(--dmux-accent);min-height:36px;padding:8px 0}
+.dmux-shell .dmdash-table-wrap{overflow-x:auto;min-width:0;overscroll-behavior-inline:contain}
+.dmux-shell .dmdash-table{width:100%;border-collapse:collapse;min-width:420px;font-size:12px}
+.dmux-shell .dmdash-table caption{color:var(--admin-muted);font-size:11px;text-align:start;padding:10px 0}
+.dmux-shell .dmdash-table th,.dmux-shell .dmdash-table td{padding:10px 12px;font-size:12px}
+.dmux-shell .dmdash-table td .button{font-size:11px;min-height:38px;padding:8px 10px;white-space:nowrap}
+.dmux-shell .dmdash-coverage-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;padding:11px 0;border-top:1px solid var(--admin-border)}
+.dmux-shell .dmdash-coverage-row>strong{font-size:11px;font-weight:500}
+.dmux-shell .dmdash-coverage-row details{grid-column:1/-1;font-size:11px}
+.dmux-shell .dmdash-coverage-row details p{font-size:11px;line-height:1.75}
+.dmux-shell .dmdash-lower{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:20px 0}
+.dmux-shell .dmdash-stock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0}
+.dmux-shell .dmdash-stock-item{display:grid;gap:6px;padding:12px 8px;background:var(--admin-hover);border:1px solid var(--admin-border);border-radius:7px;color:var(--admin-muted);font-size:10px;min-height:72px;text-align:start}
+.dmux-shell .dmdash-stock-item strong{color:var(--admin-text);font-size:22px;font-weight:600}
+.dmux-shell .dmdash-unavailable-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
+.dmux-shell .dmdash-unavailable{border:1px dashed var(--admin-border);border-radius:9px;padding:18px;background:var(--admin-bg)}
+.dmux-shell .dmdash-unavailable h3{font-size:13px;margin:10px 0 8px}
+.dmux-shell .dmdash-unavailable p{margin:0;font-size:12px}
+.dmux-shell .dmdash-export{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:18px 0}
+.dmux-shell .dmdash-export p{margin:0;flex:1;min-width:200px}
+.dmux-shell .dmdash-refresh-error{padding:16px;border:1px solid var(--dmux-danger);background:var(--dmux-danger-bg);border-radius:9px;margin-bottom:16px;color:var(--dmux-danger)}
+.dmux-shell .dmdash-refresh-error p{margin:0 0 8px}
+.dmux-shell .dmdash-skeleton{min-height:210px;padding:28px;border:1px solid var(--admin-border);border-radius:10px;background:linear-gradient(110deg,var(--admin-panel) 20%,var(--admin-hover) 45%,var(--admin-panel) 70%);background-size:200% 100%;color:var(--admin-muted);animation:dmdash-loading 1.8s ease-in-out infinite}
+.dmux-shell .dmdash-refreshing{opacity:.8}
+.dmux-shell .dmdash-notice{padding:12px;border-radius:7px;color:var(--dmux-warning);background:var(--dmux-warning-bg);font-size:12px}
+@keyframes dmdash-loading{to{background-position:-200% 0}}
+@media(min-width:1500px){.dmux-shell .dmdash-metric-value{font-size:32px}}
+@media(max-width:1200px){.dmux-shell .dmdash-split{grid-template-columns:minmax(0,1fr)}.dmux-shell .dmdash-aside{grid-template-columns:repeat(2,minmax(0,1fr))}.dmux-shell .dmdash-metric{padding:16px}.dmux-shell .dmdash-kpis{gap:10px}}
+@media(max-width:680px){.dmux-shell .dmdash-toolbar{align-items:flex-start}.dmux-shell .dmdash-dates{width:100%}.dmux-shell .dmdash-dates .dmdash-field{flex:1;min-width:125px}.dmux-shell .dmdash-dates select,.dmux-shell .dmdash-dates input[type=date]{width:100%;max-width:none;min-height:44px}.dmux-shell .dmdash-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dmux-shell .dmdash-metric{min-height:176px;padding:14px}.dmux-shell .dmdash-metric-value{font-size:23px}.dmux-shell .dmdash-metric-detail{font-size:10px}.dmux-shell .dmdash-split{gap:14px}.dmux-shell .dmdash-aside,.dmux-shell .dmdash-lower,.dmux-shell .dmdash-unavailable-grid{grid-template-columns:minmax(0,1fr)}.dmux-shell .dmdash-panel{padding:16px}.dmux-shell .dmdash-chart-tab{min-height:44px}.dmux-shell svg.dmdash-chart{margin-top:18px}.dmux-shell .dmdash-stock{gap:5px}.dmux-shell .dmdash-stock-item{font-size:9px;padding:10px 6px}.dmux-shell .dmdash-stock-item strong{font-size:20px}.dmux-shell .dmdash-table td .button{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.dmux-shell .dmdash-skeleton{animation:none}}

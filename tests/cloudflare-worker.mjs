@@ -81,4 +81,15 @@ assert.equal((await fetch('/__media/object/store/brand.svg',{method:'DELETE',hea
 assert.equal((await fetch('/__media/object/private/customer.json',{method:'PUT',headers:auth,body:'data'})).status,404);
 assert.equal((await fetch(media,{method:'PUT',headers:auth,body:''})).status,413);
 assert.equal((await fetch(media,{method:'PUT',headers:{...auth,'Content-Length':String(9*1024*1024)},body:'image'})).status,413);
+const original='/__media/object/private/media-originals/'+'c'.repeat(64)+'.png';
+assert.equal((await fetch(original,{method:'PUT',body:'png'})).status,403);
+assert.equal((await fetch(original,{method:'GET'})).status,403);
+assert.equal((await fetch(original,{method:'PUT',headers:auth,body:'png'})).status,204);
+assert.equal(requests.at(-1).key,'private/media-originals/'+'c'.repeat(64)+'.png');
+assert.equal(requests.at(-1).options.httpMetadata.contentType,'image/png');
+const sourceDownload=await fetch(original,{headers:auth});assert.equal(sourceDownload.status,200);assert.equal(sourceDownload.headers.get('Cache-Control'),'private,no-store');assert.equal(sourceDownload.headers.get('Content-Type'),'image/png');
+assert.equal((await fetch(original,{method:'PUT',headers:{...auth,'Content-Length':String(4*1024*1024+1)},body:'png'})).status,413);
+assert.equal((await fetch(original,{method:'DELETE',headers:auth})).status,204);
+assert.equal((await fetch(original.replace('.png','.svg'),{method:'PUT',headers:auth,body:'svg'})).status,404);
+const beforePublicRead=requests.length;assert.equal(await(await fetch('/private/media-originals/'+'c'.repeat(64)+'.png')).text(),'storefront');assert.equal(requests.length,beforePublicRead);
 console.log('Cloudflare image routing, conditional requests, checkout proxy and secure-cookie checks passed.');

@@ -1,0 +1,219 @@
+/* Shared Diamond Milano admin design system. Load after the existing admin styles. */
+:root {
+  --admin-bg:#f5f6f3; --admin-panel:#fff; --admin-text:#182620; --admin-muted:#52635a;
+  --admin-border:#d9e1db; --admin-hover:#f0f4f0; --admin-shadow:0 2px 8px #142a2005;
+  --dmux-accent:#175841; --dmux-accent-hover:#104530; --dmux-accent-ink:#fff;
+  --dmux-nav:#172b22; --dmux-nav-ink:#e9f0eb; --dmux-nav-muted:#afc4b7; --dmux-nav-hover:#294738;
+  --dmux-positive:#17543b; --dmux-positive-bg:#e7f2e9; --dmux-warning:#715218; --dmux-warning-bg:#f6eedc;
+  --dmux-danger:#a0332c; --dmux-danger-bg:#fff0ed; --dmux-brass:#a18449; --dmux-focus:#44795c;
+  --dmux-radius:10px; --dmux-space:8px; --dmux-header-height:88px;
+  --dmux-font:Inter,"Noto Sans Arabic",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  --muted:var(--admin-muted); --line:var(--admin-border); --border:var(--admin-border);
+}
+html[data-admin-theme=dark] {
+  --admin-bg:#111b16; --admin-panel:#1b2821; --admin-text:#ecf1ec; --admin-muted:#b1c0b5;
+  --admin-border:#3a4c40; --admin-hover:#26372d; --admin-shadow:none;
+  --dmux-accent:#8fd0ab; --dmux-accent-hover:#addfc1; --dmux-accent-ink:#11271c;
+  --dmux-nav:#0c1711; --dmux-nav-ink:#e9f0eb; --dmux-nav-muted:#afc4b7; --dmux-nav-hover:#263d30;
+  --dmux-positive:#b0dfbe; --dmux-positive-bg:#233d2e; --dmux-warning:#e9d29a; --dmux-warning-bg:#3c3321;
+  --dmux-danger:#ffbab0; --dmux-danger-bg:#432a26; --dmux-brass:#c1a96c; --dmux-focus:#98d0ae;
+}
+body.commerce-admin.dmux-shell {font-family:var(--dmux-font);font-size:14px;line-height:1.55;background:var(--admin-bg);color:var(--admin-text);font-variant-numeric:tabular-nums;accent-color:var(--dmux-accent)}
+.dmux-shell :is(button,input,select,textarea,.button) {font-family:var(--dmux-font)}
+.dmux-shell :is(button,a,input,select,textarea,summary):focus-visible {outline:3px solid var(--dmux-focus);outline-offset:3px}
+.dmux-shell :is(h1,h2,h3) {color:var(--admin-text);text-wrap:balance}
+.commerce-admin.dmux-shell .admin-layout {grid-template-columns:252px minmax(0,1fr);min-height:100dvh}
+.commerce-admin.dmux-shell .admin-sidebar {background:var(--dmux-nav);color:var(--dmux-nav-ink);padding:24px 14px 16px;border-inline-end:1px solid #ffffff0a;overflow:hidden}
+body.commerce-admin.dmux-shell .admin-brand {align-items:flex-start;margin:0 12px 24px;min-height:86px;gap:8px}
+body.commerce-admin.dmux-shell .admin-brand .admin-brand-logo {width:164px;height:auto;filter:brightness(0) invert(1)}
+body.commerce-admin.dmux-shell .admin-brand .admin-brand-context {font-size:9px;line-height:1.4;letter-spacing:.14em;color:var(--dmux-nav-muted)}
+.dmux-shell .admin-search-trigger {background:#ffffff09!important;border:1px solid #ffffff20!important;margin:0 0 16px!important;padding:10px 12px!important;color:var(--dmux-nav-ink)!important;font-size:13px!important;min-height:42px}
+.dmux-shell .admin-search-trigger kbd {font-family:var(--dmux-font);font-size:10px;margin-inline-start:auto;margin-left:0;border:1px solid #ffffff24;border-radius:4px;padding:1px 4px;opacity:1;color:var(--dmux-nav-muted)}
+.commerce-admin.dmux-shell .admin-sidebar nav {flex:1;overflow-y:auto;overflow-x:hidden;min-height:0;padding-inline-end:2px;scrollbar-width:thin;scrollbar-color:#527060 transparent}
+.dmux-shell .dmux-nav-group {margin:0 0 14px}
+.commerce-admin.dmux-shell .admin-sidebar .dmux-group-toggle {display:flex;align-items:center;justify-content:space-between;gap:4px;margin:0 0 4px;padding:6px 10px;min-height:32px;width:100%;border-radius:6px;background:transparent;color:var(--dmux-nav-muted);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-align:start}
+.dmux-shell .dmux-group-toggle .dmux-group-chevron {width:12px;height:12px;transform:rotate(90deg);opacity:.8}
+.dmux-shell .dmux-group-toggle[aria-expanded=false] .dmux-group-chevron {transform:rotate(0)}
+.commerce-admin.dmux-shell .admin-sidebar nav .dmux-nav-link {position:relative;display:flex;align-items:center;gap:11px;padding:9px 11px;margin:2px 0;min-height:40px;font-size:13px;font-weight:450;border-radius:7px;color:var(--dmux-nav-ink);text-align:start;line-height:1.45}
+.dmux-shell .dmux-nav-link .nav-label {white-space:normal}
+.dmux-shell .dmux-nav-link>span:first-child {display:flex;align-items:center;flex:none}
+.dmux-shell .dmux-nav-link svg {width:17px;height:17px;opacity:.85}
+.commerce-admin.dmux-shell .admin-sidebar nav .dmux-nav-link:hover {background:#ffffff0a;color:#fff}
+.commerce-admin.dmux-shell .admin-sidebar nav .dmux-nav-link[aria-current=page] {background:var(--dmux-nav-hover);color:#fff;font-weight:600;box-shadow:inset 3px 0 0 var(--dmux-brass)}
+.dmux-shell .sidebar-bottom {margin-top:12px;padding-top:12px;border-top:1px solid #ffffff1c}
+.dmux-shell .sidebar-profile {border:0;padding:0 9px;font-size:12px}
+.dmux-shell .sidebar-profile>strong {display:none}
+.dmux-shell .sidebar-profile p {font-size:11px;color:var(--dmux-nav-muted);line-height:1.5;margin:0 0 5px}
+.dmux-shell .sidebar-profile>a {font-size:12px;color:var(--dmux-nav-ink);margin:0 0 4px;min-height:30px}
+.dmux-shell .sidebar-bottom #logout {min-height:38px;font-size:12px;padding:8px 11px;margin:2px 0}
+.dmux-shell .admin-sidebar .dmux-sidebar-close {display:none}
+.commerce-admin.dmux-shell .admin-main {padding:0 32px 64px;min-width:0}
+.dmux-shell .admin-topbar {display:flex;align-items:center;flex-wrap:nowrap;gap:14px;position:sticky;top:0;z-index:25;margin:0 -32px 24px;padding:16px 32px;min-height:var(--dmux-header-height);height:auto;background:var(--admin-panel);border-bottom:1px solid var(--admin-border);box-shadow:0 1px 0 #142a2003}
+.dmux-shell .admin-topbar #toggle-nav {flex:none;border-color:transparent;background:transparent;width:38px;height:38px;min-width:38px;min-height:38px}
+.dmux-shell .admin-topbar #toggle-nav:hover {background:var(--admin-hover);border-color:var(--admin-border)}
+.dmux-shell .dmux-heading {min-width:0;flex:1}
+.dmux-shell .dmux-breadcrumb {font-size:10px;font-weight:550;line-height:1.4;color:var(--admin-muted);margin:0 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.015em}
+.commerce-admin.dmux-shell .admin-topbar h1 {font-size:23px;font-weight:650;line-height:1.15;letter-spacing:-.04em;margin:0;overflow-wrap:anywhere}
+.dmux-shell .dmux-page-summary {color:var(--admin-muted);font-size:13px;line-height:1.65;margin:0 0 24px;max-width:850px}
+.dmux-shell .admin-topbar .topbar-right {display:flex;align-items:center;flex-wrap:nowrap;width:auto;margin-inline-start:auto;margin-left:0;gap:8px!important;padding:0}
+.dmux-shell .admin-icon {display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:38px;min-height:38px;width:38px;height:38px;padding:8px;border:1px solid var(--admin-border);border-radius:8px;background:var(--admin-panel);color:var(--admin-text);box-shadow:none}
+.dmux-shell svg {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dmux-shell .admin-icon:hover,.dmux-shell .dmux-header-search:hover,.dmux-shell .dmux-account-toggle:hover {background:var(--admin-hover)}
+.dmux-shell .dmux-header-search {display:flex;align-items:center;gap:9px;height:38px;padding:8px 10px;border:1px solid var(--admin-border);border-radius:8px;background:var(--admin-panel);color:var(--admin-muted);font-size:12px;font-weight:450}
+.dmux-shell .dmux-header-search kbd {font-family:var(--dmux-font);font-size:10px;border:1px solid var(--admin-border);border-radius:4px;padding:0 4px;margin-inline-start:8px;color:var(--admin-muted)}
+.dmux-shell #notifications {position:relative}
+.dmux-shell #notification-count:not(:empty) {position:absolute;top:-6px;inset-inline-end:-5px;background:var(--dmux-positive-bg);color:var(--dmux-positive);font-size:10px;line-height:18px;min-width:18px;border:1px solid var(--admin-panel);padding:0 4px}
+.dmux-shell .dmux-account-menu {position:relative;flex:none}
+.dmux-shell .dmux-account-toggle {list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;min-width:38px;min-height:38px;width:38px;border:1px solid var(--admin-border);border-radius:50%;background:var(--admin-hover);color:var(--dmux-accent)}
+.dmux-shell .dmux-account-toggle::-webkit-details-marker {display:none}
+.dmux-shell .dmux-account-trigger-label {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.dmux-shell .dmux-account-popover {position:absolute;inset-inline-end:0;top:calc(100% + 12px);z-index:40;width:260px;max-width:calc(100vw - 32px);padding:8px;background:var(--admin-panel);color:var(--admin-text);border:1px solid var(--admin-border);border-radius:12px;box-shadow:0 12px 32px #071a201c}
+.dmux-shell .dmux-account-menu:not([open]) .dmux-account-popover {display:none}
+.dmux-shell .dmux-account-identity {display:grid;gap:3px;padding:10px 10px 14px;margin-bottom:5px;border-bottom:1px solid var(--admin-border);overflow-wrap:anywhere}
+.dmux-shell .dmux-account-identity strong {font-size:13px;font-weight:650}
+.dmux-shell .dmux-account-identity small {font-size:11px;color:var(--admin-muted)}
+.dmux-shell .dmux-account-popover :is(button,a) {display:block;text-align:start;width:100%;min-height:40px;margin:0;padding:10px;border:0;border-radius:7px;background:transparent;color:var(--admin-text);font-size:12px;font-weight:450;box-shadow:none;white-space:normal}
+.dmux-shell .dmux-account-popover :is(button,a):hover {background:var(--admin-hover)}
+.dmux-shell .dmux-account-popover .store-link {display:block}
+.dmux-shell .dmux-account-popover .dmux-menu-signout {border-top:1px solid var(--admin-border);border-radius:0;margin-top:5px;color:var(--dmux-danger)}
+.dmux-shell .admin-page-actions {margin:0 0 20px;gap:8px}
+.commerce-admin.dmux-shell .panel,.dmux-shell :is(.settings-card,.editor,.order) {border-radius:var(--dmux-radius);padding:24px;border:1px solid var(--admin-border);background:var(--admin-panel);box-shadow:var(--admin-shadow);margin-bottom:20px}
+.commerce-admin.dmux-shell .panel h2,.dmux-shell :is(.editor,.settings-card,.order) h2 {font-size:15px;font-weight:650;letter-spacing:-.015em;margin-bottom:16px}
+.commerce-admin.dmux-shell .panel p {font-size:13px;line-height:1.75}
+.commerce-admin.dmux-shell .catalog-panel {padding:0}
+.commerce-admin.dmux-shell .stats-grid {gap:16px}
+.commerce-admin.dmux-shell .stats-grid .panel {padding:20px;margin:0 0 4px;min-height:120px}
+.commerce-admin.dmux-shell .stats-grid h2 {font-size:12px;color:var(--admin-muted);font-weight:500;letter-spacing:0}
+.commerce-admin.dmux-shell .stat {font-size:30px;line-height:1.15;font-weight:600;letter-spacing:-.05em}
+.dmux-shell .muted,.dmux-shell .helper,.dmux-shell .eyebrow {color:var(--admin-muted)}
+.commerce-admin.dmux-shell .button {font-family:var(--dmux-font);font-size:12px;font-weight:600;line-height:1.5;background:var(--dmux-accent);color:var(--dmux-accent-ink);border:1px solid var(--dmux-accent);border-radius:8px;min-height:40px;padding:9px 14px;box-shadow:none}
+.commerce-admin.dmux-shell .button:hover {background:var(--dmux-accent-hover);border-color:var(--dmux-accent-hover)}
+.commerce-admin.dmux-shell .button.secondary {background:var(--admin-panel);color:var(--admin-text);border-color:var(--admin-border)}
+.commerce-admin.dmux-shell .button.secondary:hover {background:var(--admin-hover);border-color:var(--dmux-focus)}
+.dmux-shell .button.danger {background:var(--dmux-danger-bg)!important;color:var(--dmux-danger)!important;border-color:var(--dmux-danger)!important}
+.commerce-admin.dmux-shell :is(input,select,textarea) {font-family:var(--dmux-font);font-size:14px;line-height:1.5;min-height:44px;padding:10px 12px;border-radius:8px;background:var(--admin-panel);color:var(--admin-text);border:1px solid var(--admin-border)}
+.dmux-shell input::placeholder,.dmux-shell textarea::placeholder {color:var(--admin-muted);opacity:1}
+.dmux-shell input[type=checkbox] {min-height:18px;width:18px;accent-color:var(--dmux-accent)}
+.dmux-shell :is(label,.field) {font-size:12px;font-weight:550;line-height:1.5;gap:7px;color:var(--admin-text)}
+.dmux-shell label input,.dmux-shell label select,.dmux-shell label textarea {font-weight:400}
+.commerce-admin.dmux-shell th {font-size:11px;font-weight:600;text-transform:none;color:var(--admin-muted);background:var(--admin-hover);padding:13px 16px;border-bottom:1px solid var(--admin-border);text-align:start}
+.commerce-admin.dmux-shell td {font-size:13px;line-height:1.6;padding:14px 16px;text-align:start;border-bottom:1px solid var(--admin-border)}
+.dmux-shell table {font-variant-numeric:tabular-nums}
+.dmux-shell tbody tr:last-child td {border-bottom:0}
+.commerce-admin.dmux-shell tr:hover td {background:var(--admin-hover)}
+.dmux-shell .table-wrap {overscroll-behavior-inline:contain;scrollbar-width:thin}
+.dmux-shell .table-product img,.dmux-shell .library-card img,.dmux-shell .gallery-item img,.dmux-shell .image-preview-button {background:#fff;filter:none}
+.dmux-shell .badge,.dmux-shell .status-badge,.dmux-shell .status-badge.active {color:var(--dmux-positive);background:var(--dmux-positive-bg);border-radius:5px;padding:3px 8px;font-size:11px;font-weight:550}
+.dmux-shell .badge.off,.dmux-shell .status-badge.warning {color:var(--dmux-warning);background:var(--dmux-warning-bg)}
+.dmux-shell .table-pagination {font-size:12px;color:var(--admin-muted);padding:14px 16px;line-height:1.6}
+.dmux-shell .empty-state {font-size:13px;color:var(--admin-muted);padding:40px 20px!important;text-align:center!important}
+.dmux-shell .dmux-loading {display:flex;align-items:center;gap:10px;margin-bottom:20px;padding:14px 16px;color:var(--admin-muted);font-size:13px;background:var(--admin-panel);border:1px solid var(--admin-border);border-radius:10px}
+.dmux-shell .dmux-loading::before {content:"";width:14px;height:14px;border:2px solid var(--admin-border);border-top-color:var(--dmux-accent);border-radius:50%}
+.dmux-shell .dmux-state {display:grid;justify-items:center;gap:12px;text-align:center;padding:44px 24px;border:1px solid var(--admin-border);border-radius:12px;background:var(--admin-panel)}
+.dmux-shell .dmux-state svg {width:28px;height:28px;color:var(--admin-muted)}
+.dmux-shell .dmux-state h2,.dmux-shell .dmux-state p {margin:0;max-width:520px}
+.dmux-shell .dmux-state-error svg,.dmux-shell .dmux-inline-error {color:var(--dmux-danger)}
+.dmux-shell dialog {border:1px solid var(--admin-border);border-radius:12px;background:var(--admin-panel);color:var(--admin-text);box-shadow:0 24px 64px #06150e33}
+.dmux-shell dialog::backdrop {background:#0c1c146e;backdrop-filter:blur(2px)}
+.dmux-shell .control-dialog {padding:28px;width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 40px)}
+.dmux-shell .dmux-drawer {position:fixed;inset-block:0;inset-inline-start:auto;inset-inline-end:0;margin:0;width:min(560px,100vw);max-width:none;height:100dvh;max-height:100dvh;border:0;border-inline-start:1px solid var(--admin-border);border-radius:0;padding:28px;overflow-y:auto}
+.dmux-shell .dmux-drawer-head {display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px}
+.dmux-shell .dmux-drawer-head h2 {font-size:22px;line-height:1.3;margin:4px 0 0;min-width:0;overflow-wrap:anywhere}
+.dmux-shell .dmux-drawer-head .admin-icon {flex:none}
+.dmux-shell .dmux-drawer-body {min-width:0}
+.dmux-shell .dmux-confirm {inset:0;margin:auto;width:min(480px,calc(100vw - 32px));height:auto;max-height:calc(100dvh - 32px);border:1px solid var(--admin-border);border-radius:12px}
+.dmux-shell .dmux-dialog-actions {display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:24px}
+.dmux-shell .dmux-inline-error {font-size:13px;line-height:1.6;padding:12px;background:var(--dmux-danger-bg);border:1px solid var(--dmux-danger);border-radius:8px}
+.dmux-shell .toast {background:var(--dmux-nav);color:var(--dmux-nav-ink);border:1px solid #ffffff1c;border-radius:10px;font-size:13px;max-width:min(440px,calc(100vw - 32px));inset-inline-end:24px;right:auto;bottom:24px;box-shadow:0 12px 32px #071a2022}
+.dmux-shell .toast.error {background:var(--dmux-danger-bg)!important;color:var(--dmux-danger)!important;border-color:var(--dmux-danger)}
+.dmux-shell .search-result {font-size:13px;min-height:44px;text-align:start;border-radius:6px}
+.dmux-shell .search-result:focus-visible {position:relative;z-index:1;outline-offset:-3px}
+.dmux-shell .admin-save-bar {background:var(--admin-panel);border-color:var(--admin-border);box-shadow:0 6px 24px #071a2015}
+.dmux-shell .settings-nav button[aria-pressed=true],.dmux-shell .settings-nav a.active {background:var(--dmux-accent);color:var(--dmux-accent-ink)}
+html[dir=rtl] .dmux-shell .admin-sidebar nav .dmux-nav-link[aria-current=page] {box-shadow:inset -3px 0 0 var(--dmux-brass)}
+html[dir=rtl] .dmux-shell .dmux-group-toggle .dmux-group-chevron {transform:rotate(90deg)}
+html[dir=rtl] .dmux-shell .dmux-group-toggle[aria-expanded=false] .dmux-group-chevron {transform:rotate(180deg)}
+html[dir=rtl] .dmux-shell :is(input[dir=ltr],textarea[dir=ltr]) {text-align:start}
+@media(min-width:901px) {
+ .commerce-admin.dmux-shell.sidebar-collapsed .admin-layout {grid-template-columns:76px minmax(0,1fr)}
+ .commerce-admin.dmux-shell.sidebar-collapsed .admin-sidebar {padding:24px 10px 16px}
+ body.commerce-admin.dmux-shell.sidebar-collapsed .admin-brand {min-height:44px;align-items:center;margin:0 4px 22px}
+ body.commerce-admin.dmux-shell.sidebar-collapsed .admin-brand .admin-brand-mark {display:block;width:36px;height:36px}
+ body.commerce-admin.dmux-shell.sidebar-collapsed .admin-brand :is(.admin-brand-logo,.admin-brand-context) {display:none}
+ .dmux-shell.sidebar-collapsed .dmux-group-toggle {display:none!important}
+ .dmux-shell.sidebar-collapsed .dmux-nav-group {margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #ffffff16}
+ .dmux-shell.sidebar-collapsed .dmux-nav-group:last-child {border:0}
+ .commerce-admin.dmux-shell.sidebar-collapsed .admin-sidebar nav .dmux-nav-link {justify-content:center;padding:10px;min-height:40px}
+ .dmux-shell.sidebar-collapsed .admin-search-trigger {justify-content:center;padding:10px!important}
+ .dmux-shell.sidebar-collapsed #logout {justify-content:center;padding:10px}
+}
+@media(max-width:1160px) and (min-width:901px) {
+ .commerce-admin.dmux-shell .admin-layout {grid-template-columns:230px minmax(0,1fr)}
+ .commerce-admin.dmux-shell .admin-main {padding-inline:24px}
+ .dmux-shell .admin-topbar {margin-inline:-24px;padding-inline:24px}
+ .dmux-shell .dmux-header-search kbd {display:none}
+}
+@media(max-width:900px) {
+ :root {--dmux-header-height:78px}
+ .commerce-admin.dmux-shell .admin-layout {display:block}
+ .commerce-admin.dmux-shell .admin-main {padding:0 20px 48px}
+ .dmux-shell .admin-topbar {margin:0 -20px 20px;padding:14px 20px;gap:10px;flex-wrap:nowrap}
+ .dmux-shell .admin-topbar h1 {font-size:21px}
+ .dmux-shell .admin-topbar .topbar-right {width:auto;margin-inline-start:auto;flex-wrap:nowrap;gap:6px!important}
+ .dmux-shell .dmux-header-search {min-height:42px;width:42px;justify-content:center;padding:10px;flex:none}
+ .dmux-shell .dmux-header-search span,.dmux-shell .dmux-header-search kbd {display:none}
+ .dmux-shell .admin-icon,.dmux-shell .dmux-account-toggle {width:42px;height:42px;min-width:42px;min-height:42px}
+ .dmux-shell .admin-topbar #toggle-nav {width:42px;height:42px;min-width:42px;min-height:42px}
+ .commerce-admin.dmux-shell .admin-sidebar {position:fixed;inset-inline-start:0;inset-inline-end:auto;top:0;width:288px!important;max-width:85vw;height:100dvh;padding:28px 16px max(16px,env(safe-area-inset-bottom));transform:translateX(-100%)}
+ html[dir=rtl] .commerce-admin.dmux-shell .admin-sidebar {left:auto;transform:translateX(100%)}
+ .commerce-admin.dmux-shell.sidebar-open .admin-sidebar,html[dir=rtl] .commerce-admin.dmux-shell.sidebar-open .admin-sidebar {transform:translateX(0)}
+ .dmux-shell .admin-sidebar .dmux-sidebar-close {display:flex;position:absolute;top:13px;inset-inline-end:8px;border:0;background:transparent;color:var(--dmux-nav-ink);width:44px;height:44px;min-width:44px;min-height:44px;padding:12px!important}
+ body.commerce-admin.dmux-shell .admin-brand,body.commerce-admin.dmux-shell.sidebar-collapsed .admin-brand {margin:0 8px 24px;align-items:flex-start;min-height:86px}
+ body.commerce-admin.dmux-shell.sidebar-collapsed .admin-brand :is(.admin-brand-logo,.admin-brand-context) {display:block}
+ body.commerce-admin.dmux-shell.sidebar-collapsed .admin-brand .admin-brand-mark {display:none}
+ .commerce-admin.dmux-shell .admin-sidebar nav .dmux-nav-link {min-height:44px;font-size:14px}
+ .commerce-admin.dmux-shell .admin-sidebar .dmux-group-toggle {min-height:44px;font-size:10px}
+ .dmux-shell .sidebar-bottom #logout {min-height:44px}
+ .dmux-shell .sidebar-profile>a {min-height:44px;display:flex;align-items:center}
+ .dmux-shell .dmux-account-popover :is(button,a) {min-height:44px;font-size:13px}
+ .dmux-shell .dmux-page-summary {font-size:13px;margin-bottom:20px}
+ .commerce-admin.dmux-shell :is(.panel,.settings-card,.editor,.order) {padding:20px}
+ .commerce-admin.dmux-shell .catalog-panel {padding:0}
+ .commerce-admin.dmux-shell :is(input,select,textarea) {font-size:16px}
+ .commerce-admin.dmux-shell .button {min-height:44px;font-size:13px}
+ .dmux-shell .form-grid {grid-template-columns:1fr}
+ .dmux-shell .control-dialog {padding:22px}
+ .dmux-shell .dmux-drawer {padding:24px 20px max(24px,env(safe-area-inset-bottom))}
+}
+@media(max-width:520px) {
+ .commerce-admin.dmux-shell .admin-main {padding-inline:16px}
+ .dmux-shell .admin-topbar {padding:12px 12px;margin-inline:-16px;gap:6px;min-height:78px}
+ .dmux-shell .dmux-breadcrumb {font-size:9px;max-width:100px}
+ .commerce-admin.dmux-shell .admin-topbar h1 {font-size:19px;letter-spacing:-.035em}
+ .dmux-shell .admin-topbar .topbar-right {gap:3px!important;flex:none}
+ .dmux-shell .admin-icon,.dmux-shell .dmux-account-toggle,.dmux-shell .dmux-header-search {width:44px;height:44px;min-width:44px;min-height:44px;border-color:transparent;background:transparent;border-radius:7px;padding:12px}
+ .dmux-shell .admin-topbar #toggle-nav {width:44px;height:44px;min-width:44px;min-height:44px;padding:12px}
+ .dmux-shell .dmux-header-search {width:44px}
+ .dmux-shell .dmux-account-toggle {width:44px}
+ .dmux-shell .dmux-account-popover {inset-inline-end:0}
+ .commerce-admin.dmux-shell .stats-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}
+ .commerce-admin.dmux-shell .stats-grid .panel {padding:16px;min-height:115px}
+ .commerce-admin.dmux-shell .stat {font-size:26px}
+ .commerce-admin.dmux-shell :is(.panel,.settings-card,.editor,.order) {padding:18px}
+ .commerce-admin.dmux-shell .catalog-panel {padding:0}
+ .dmux-shell .heading-row,.dmux-shell .editor-top {align-items:flex-start;gap:12px;flex-wrap:wrap}
+ .dmux-shell .dmux-drawer-head {flex-wrap:nowrap}
+ .dmux-shell .toast {inset-inline:16px;bottom:16px;max-width:none}
+ .dmux-shell .traffic-stats {grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:no-preference) {
+ .dmux-shell :is(button,.button,.dmux-nav-link,.dmux-account-toggle) {transition:background-color .14s ease,border-color .14s ease,color .14s ease}
+ .dmux-shell .dmux-loading::before {animation:dmux-spin 1s linear infinite}
+ @keyframes dmux-spin {to{transform:rotate(360deg)}}
+}
+@media(prefers-reduced-motion:reduce) {.dmux-shell * {scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media print {
+ .dmux-shell .admin-sidebar,.dmux-shell .admin-topbar,.dmux-shell .dmux-page-summary,.dmux-shell .dmux-loading {display:none!important}
+ .commerce-admin.dmux-shell .admin-layout {display:block}
+ .commerce-admin.dmux-shell .admin-main {padding:0}
+}

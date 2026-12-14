@@ -17,18 +17,24 @@ async function mediaService(request, env) {
   if (!route.startsWith('object/')) return new Response(null,{status:404});
   const key = route.slice('object/'.length);
   const upload = /^media\/uploads\/[a-f0-9]{64}\.webp$/.test(key);
+  const original = /^private\/media-originals\/[a-f0-9]{64}\.(?:jpeg|png|webp)$/.test(key);
   const approved = /^store\/(?:catalogue|editorial)\/[a-zA-Z0-9_-]+\.webp$/.test(key) ||
     ['store/brand.svg','store/hero.jpg','store/hero-studio-v2.webp'].includes(key);
-  if (!upload && !approved) return new Response(null,{status:404});
-  if (upload && request.method === 'DELETE') {
+  if (!upload && !approved && !original) return new Response(null,{status:404});
+  if ((upload || original) && request.method === 'DELETE') {
     await env.WATCH_IMAGES.delete(key);
     return new Response(null,{status:204});
   }
+  if(original && request.method === 'GET') {
+    const object=await env.WATCH_IMAGES.get(key);if(!object)return new Response(null,{status:404});
+    return new Response(object.body,{headers:{'Content-Type':key.endsWith('.jpeg')?'image/jpeg':key.endsWith('.png')?'image/png':'image/webp','Content-Length':String(object.size),'Cache-Control':'private,no-store','X-Content-Type-Options':'nosniff'}});
+  }
   if (request.method !== 'PUT') return new Response(null,{status:405});
-  if (Number(request.headers.get('Content-Length')) > 8*1024*1024) return new Response(null,{status:413});
+  const maximum=(original?4:8)*1024*1024;
+  if (Number(request.headers.get('Content-Length')) > maximum) return new Response(null,{status:413});
   const bytes = await request.arrayBuffer();
-  if (!bytes.byteLength || bytes.byteLength > 8*1024*1024) return new Response(null,{status:413});
-  const type = key.endsWith('.svg')?'image/svg+xml':key.endsWith('.jpg')?'image/jpeg':'image/webp';
+  if (!bytes.byteLength || bytes.byteLength > maximum) return new Response(null,{status:413});
+  const type = key.endsWith('.svg')?'image/svg+xml':key.endsWith('.jpg')||key.endsWith('.jpeg')?'image/jpeg':key.endsWith('.png')?'image/png':'image/webp';
   await env.WATCH_IMAGES.put(key,bytes,{httpMetadata:{contentType:type}});
   return new Response(null,{status:204});
 }

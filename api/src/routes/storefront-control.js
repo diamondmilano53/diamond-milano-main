@@ -2,6 +2,9 @@ const router=require('express').Router(),db=require('../db'),{fail,page}=require
 const {listingInventory,totals}=require('../services/storefront-inventory');
 const tabs=req=>require('../services/storefront-staff').account(req.admin).tabs;
 const access=tab=>(req,res,next)=>tabs(req).includes(tab)?next():next(Object.assign(Error('Permission denied.'),{status:403}));
+router.use(require('./admin-reporting'));
+router.use(require('./admin-operations'));
+router.use('/catalogue-workspace',require('./catalogue-workspace'));
 router.get('/overview',access('dashboard'),async(req,res)=>{
  const products=totals(await listingInventory());
  const orders=(await db.query("SELECT COUNT(*)::int total,COUNT(*) FILTER(WHERE whatsapp_status IN ('awaiting-whatsapp','awaiting-payment'))::int pending,COALESCE(SUM(COALESCE(quoted_total,CASE WHEN NOT pricing_pending THEN total_amount END)) FILTER(WHERE status<>'CANCELLED'),0) value FROM orders WHERE customer_details_deleted_at IS NULL")).rows[0];

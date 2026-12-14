@@ -1,4 +1,5 @@
 const { pool } = require('../db');
+const { fail } = require('../utils/http');
 
 const VALID_TRANSITIONS = {
   PENDING_PAYMENT: ['CONFIRMED', 'CANCELLED'],
@@ -31,6 +32,9 @@ async function changeOrderStatus(orderNumber, newStatus, reason, adminId) {
     }
 
     const order = rows[0];
+    if (order.payment_method === 'WHATSAPP') {
+      fail('Use the WhatsApp order controls to record payment or confirm delivery.', 409);
+    }
     const currentStatus = order.status;
 
     if (currentStatus === newStatus) {

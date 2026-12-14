@@ -70,6 +70,8 @@ test('page counts are off by default and never accept query strings or personal 
  assert.equal((await call('put','/control/traffic',{enabled:true})).status,200);
  assert.equal((await visit({...body,path:'/account?email=private@example.invalid'})).status,400);assert.equal((await visit(body,{DNT:'1'})).status,204);assert.equal((await visit(body,{'Sec-GPC':'1'})).status,204);
  assert.equal((await visit(body)).status,204);const report=await call('get','/control/traffic');assert.equal(report.body.summary.views,1);assert.equal(report.body.summary.visitors,1);assert.equal(report.body.pages[0].path,'/collection');
+ for(const path of ['/gallery','/shopping-in-kuwait','/ar/watches/justdate'])assert.equal((await visit({...body,path})).status,204);
+ for(const path of ['/ar/watches/justdate?email=private@example.invalid','/admin/evolix','/ar/watches/../../account'])assert.equal((await visit({...body,path})).status,400);
 });
 test('catalogue staff cannot view customer data or change settings through either API',async()=>{
  const user=(await db.query("INSERT INTO admin_users(name,email,password_hash,role) VALUES('Catalogue staff','control-staff@example.invalid',$1,'CATALOG_MANAGER') RETURNING *",[await require('../src/services/passwords').hash('s')])).rows[0];
