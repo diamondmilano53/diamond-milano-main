@@ -136,6 +136,7 @@ html.gulf-mode[data-theme=dark] :is(.arc-hint,.motion-scroll-cue){color:var(--mu
 html.gulf-mode[data-theme=dark] :is(.gulf-gift-banner,.for-them-card,.collection-poster-copy,.price-band){background:var(--dark-surface);color:var(--ink);border-color:var(--line)}
 html.gulf-mode[data-theme=dark] .gulf-gift-banner :is(h2,.eyebrow){color:var(--ink)}
 html.gulf-mode[data-theme=dark] .gulf-gift-banner p:not(.eyebrow){color:var(--muted)}
+html.gulf-mode[data-theme=dark] :is(.gift-banner-art img,.shopping-shortcut img){mix-blend-mode:normal}
 html.gulf-mode[data-theme=dark] .for-them-card img{mix-blend-mode:normal}
 html.gulf-mode[data-theme=dark] .for-them-card>span{background:var(--dark-surface);color:var(--ink)}
 html.gulf-mode[data-theme=dark] dialog::backdrop {background:#020a05b3;backdrop-filter:blur(5px)}
