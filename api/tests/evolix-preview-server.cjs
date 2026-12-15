@@ -44,7 +44,7 @@ async function fixtures(){
  const seeded=await db.query("UPDATE product_variants SET inventory_quantity=100,stock_status='IN_STOCK' WHERE status='ACTIVE' RETURNING id");
  if(seeded.rows.length!==172)throw Error('The disposable catalogue did not reconcile.');
  for(const [key,role,name] of identities){
-  const hash=await passwords.hash(crypto.randomBytes(36).toString('base64url'));
+  const hash=await passwords.hash(process.env.EVOLIX_PREVIEW_LOGIN_PASSWORD||crypto.randomBytes(36).toString('base64url'));
   const user=(await db.query('INSERT INTO admin_users(name,email,password_hash,role) VALUES($1,$2,$3,$4) RETURNING *',[name,'preview-'+key+'@example.invalid',hash,role])).rows[0];users.set(key,user);
  }
  const registered=[];

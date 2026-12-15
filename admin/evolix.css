@@ -218,3 +218,7 @@ html[dir=rtl] .dmux-shell :is(input[dir=ltr],textarea[dir=ltr]) {text-align:star
  .commerce-admin.dmux-shell .admin-layout {display:block}
  .commerce-admin.dmux-shell .admin-main {padding:0}
 }
+/* Optional per-device reminder. Browser permission still requires an Enable click. */
+.commerce-admin .dm-order-alert-prompt{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-block:20px}
+.dm-order-alert-prompt>div:first-child{flex:1;min-width:240px}.dm-order-alert-prompt h3{font-size:15px;margin:0 0 7px}.dm-order-alert-prompt p{margin:0;max-width:680px;color:var(--admin-muted);font-size:13px}.dm-order-alert-prompt>.helper{width:100%}.dm-order-alert-prompt>.helper:empty{display:none}
+@media(max-width:600px){.commerce-admin .dm-order-alert-prompt{gap:14px;padding:18px}.dm-order-alert-prompt>.dmops-actions{width:100%;flex-wrap:wrap}.dm-order-alert-prompt button{min-height:44px}}
