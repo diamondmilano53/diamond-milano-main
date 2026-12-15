@@ -23,7 +23,7 @@ export function attachStorefrontScroll(){
   const rebuild=()=>{
    frame=0;if(disposed)return;
    cleanSticky();
-   const cleanups:(()=>void)[]=[],header=()=>document.querySelector('.site-header')?.getBoundingClientRect().height||124;
+   const cleanups:(()=>void)[]=[],header=()=>document.querySelector('.site-header')?.getBoundingClientRect().bottom||124;
    for(const element of content.querySelectorAll<HTMLElement>(stickySelectors)){
     if(!element.offsetHeight)continue;
     const gallery=element.classList.contains('product-photo-card'),information=element.classList.contains('product-information');

@@ -21,8 +21,10 @@ function useHeroVisibility(){
 
 export function GulfTicker(){
  const {t}=useShop();
+ const [paused,setPaused]=useState(false);
  const message=t('Free delivery across Kuwait · The launch sale is live','توصيل مجاني إلى جميع مناطق الكويت · عروض الإطلاق متاحة الآن');
- return <aside className="gulf-ticker" aria-label={t('Store information','معلومات المتجر')}><div className="gulf-ticker-window"><div className="gulf-ticker-track">{[0,1].map(copy=><div key={copy} aria-hidden={copy===1?true:undefined}>{[0,1,2].map(index=><span key={index} aria-hidden={index>0?true:undefined}>{message}</span>)}</div>)}</div></div></aside>
+ const control=paused?t('Resume announcement','استئناف الشريط'):t('Pause announcement','إيقاف الشريط مؤقتًا');
+ return <aside className="gulf-ticker" data-paused={paused} aria-label={t('Store information','معلومات المتجر')}><div className="gulf-ticker-window"><div id="store-announcement-track" className="gulf-ticker-track">{[0,1].map(copy=><div key={copy} aria-hidden={copy===1?true:undefined}>{[0,1,2].map(index=><span key={index} aria-hidden={index>0?true:undefined}>{message}</span>)}</div>)}</div></div><button className="gulf-ticker-toggle" type="button" aria-label={control} title={control} aria-pressed={paused} aria-controls="store-announcement-track" onClick={()=>setPaused(value=>!value)}><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="currentColor">{paused?<path d="M4 2.5 13 8l-9 5.5Z"/>:<path d="M4 2h3v12H4Zm5 0h3v12H9Z"/>}</svg></button></aside>
 }
 export function GulfWhatsApp(){
  const {t}=useShop(),pathname=usePathname(),heroVisible=useHeroVisibility();

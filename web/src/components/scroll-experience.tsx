@@ -107,7 +107,7 @@ export function ArcWatchCarousel(){
    };
    context=gsap.context(()=>{
     ScrollTrigger.create({id:'watch-arc',trigger:section,pin:stage,pinType:'transform',pinSpacing:false,
-     start:()=> 'top top+=' + ((document.querySelector('.site-header')?.getBoundingClientRect().height||124)+12),
+     start:()=> 'top top+=' + ((document.querySelector('.site-header')?.getBoundingClientRect().bottom||124)+12),
      end:()=> '+='+travel(),anticipatePin:1,invalidateOnRefresh:true,onRefreshInit:size,onUpdate:update,onRefresh:update});
    },section);
    ScrollTrigger.refresh();schedule();
