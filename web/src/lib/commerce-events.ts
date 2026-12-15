@@ -10,8 +10,6 @@ export type AnalyticsItem={item_id:string;quantity:number;price?:number};
 export type Consent='granted'|'denied'|null;
 const events=new Set<CommerceEvent>(['view_item','add_to_cart','remove_from_cart','view_cart','begin_checkout','share']);
 const methods=new Set(['native','whatsapp','facebook','x','email','copy']);
-const campaignKeys=['utm_source','utm_medium','utm_campaign','utm_term','utm_content'] as const;
-type Campaign=Partial<Record<typeof campaignKeys[number],string>>;
 type TagWindow=Window & {dataLayer?:unknown[];gtag?:(...args:unknown[])=>void};
 let memoryConsent:Consent|undefined;
 
@@ -32,25 +30,6 @@ export function cleanAnalyticsPath(pathname:string){
  return /^\/(?:|collection|cart|checkout|wishlist|compare|gallery|our-story|contact|delivery|returns|warranty|privacy|terms|shopping-in-kuwait|magazine(?:\/[a-z0-9-]+)?|(?:ar\/)?watches\/[a-z0-9-]+)$/.test(pathname)?pathname:'';
 }
 export function cleanAnalyticsUrl(){return location.origin+cleanAnalyticsPath(location.pathname)}
-function campaignValue(value:unknown){
- return typeof value==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9 _.\-]{0,63}$/.test(value)&&!/\d{7,}/.test(value)?value:undefined;
-}
-export function captureCampaign():Campaign{
- if(readMarketingConsent()!=='granted')return {};
- const values:Campaign={};
- try{
-  const previous=JSON.parse(sessionStorage.getItem(campaignStorageKey)||'{}');
-  for(const key of campaignKeys){const value=campaignValue(previous[key]);if(value)values[key]=value}
-  const query=new URLSearchParams(location.search);
-  for(const key of campaignKeys){const value=campaignValue(query.get(key));if(value)values[key]=value}
-  if(Object.keys(values).length)sessionStorage.setItem(campaignStorageKey,JSON.stringify(values));
- }catch{/* Campaign data is optional and never blocks shopping. */}
- return values;
-}
-export function campaignParameters(){
- const campaign=captureCampaign();
- return Object.fromEntries(Object.entries(campaign).map(([key,value])=>[key==='utm_campaign'?'campaign_name':key.replace('utm_','campaign_'),value]));
-}
 export function selection(watch:Watch,variant:Variant,quantity=1):CommerceSelection|undefined{
  return watch.published!==false&&variant.active!==false&&/^[A-Z0-9][A-Z0-9_-]{1,39}$/i.test(variant.sku)&&Number.isInteger(quantity)&&quantity>0&&quantity<=99?{sku:variant.sku,quantity}:undefined;
 }
@@ -91,6 +70,8 @@ function createClient(id:string){
    // The Google tag's documented queue uses an arguments object.
    // eslint-disable-next-line prefer-rest-params
    win.gtag??=function(){win.dataLayer?.push(arguments)};
+   // Apply defaults before Google's container initialization, including its own tags.
+   tag('set',{send_page_view:false,page_location:cleanAnalyticsUrl(),page_referrer:'',allow_google_signals:false,allow_ad_personalization_signals:false,ads_data_redaction:true});
    tag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
    tag('js',new Date());
    tag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
@@ -107,7 +88,7 @@ function createClient(id:string){
   },
   send(name:CommerceEvent|'page_view',params:Record<string,unknown>){
    if(!active||privacyBlocked()||readMarketingConsent()!=='granted'||!cleanAnalyticsPath(location.pathname))return;
-   tag('event',name,{...params,...campaignParameters(),send_to:id,page_location:cleanAnalyticsUrl(),page_referrer:''});
+   tag('event',name,{...params,send_to:id,page_location:cleanAnalyticsUrl(),page_referrer:''});
   }
  };
 }

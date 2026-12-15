@@ -22,14 +22,14 @@ assert.equal(api.commercePayload({...detail,name:'share',method:'cancelled'},cat
 assert.equal(api.commercePayload({...detail,name:'share',method:'copy'},catalog).params.method,'copy');
 const unpriced=api.commercePayload(detail,{products:[{...watch,variants:[{...variant,price:null}]}]});assert.ok(!Object.hasOwn(unpriced.params,'value'));assert.ok(!Object.hasOwn(unpriced.params.items[0],'price'));
 let emitted;target.addEventListener(api.commerceEventName,event=>{emitted=event.detail});api.emitCommerceEvent('share',[{sku:'DM-002-01',quantity:1,email:'private@example.invalid'}],'copy');assert.ok(emitted);assert.ok(!JSON.stringify(emitted).includes('private'));assert.deepEqual(Object.keys(emitted.items[0]),['sku','quantity']);
-assert.deepEqual(Object.keys(api.captureCampaign()),[]);assert.equal(session.size,0);
+assert.equal(api.captureCampaign,undefined);assert.equal(session.size,0);
 const client=api.analyticsClient('G-ABCD12345');client.activate();assert.equal(scripts.size,0);
 api.saveMarketingConsent('granted');client.activate();assert.equal(scripts.size,1);assert.equal(scripts.get('dm-ga4-script').referrerPolicy,'no-referrer');
-const campaign=api.captureCampaign();assert.equal(campaign.utm_source,'launch');assert.equal(campaign.utm_campaign,'Summer');assert.ok(!campaign.utm_term&&!campaign.utm_content&&!campaign.email);
-client.send('add_to_cart',payload.params);const commands=Array.from(context.window.dataLayer,row=>Array.from(row)),event=commands.find(row=>row[0]==='event');assert.equal(event[2].page_location,'https://diamondmilano.com/watches/justdate');assert.equal(event[2].page_referrer,'');assert.ok(!JSON.stringify(event).includes('private'));
+session.set(api.campaignStorageKey,'legacy campaign data');
+client.send('add_to_cart',payload.params);const commands=Array.from(context.window.dataLayer,row=>Array.from(row)),event=commands.find(row=>row[0]==='event');assert.equal(event[2].page_location,'https://diamondmilano.com/watches/justdate');assert.equal(event[2].page_referrer,'');assert.ok(!JSON.stringify(event).includes('private'));assert.ok(!JSON.stringify(event).includes('campaign'));const defaults=commands.find(row=>row[0]==='set');assert.equal(defaults[1].send_page_view,false);assert.equal(defaults[1].page_location,'https://diamondmilano.com/watches/justdate');assert.equal(commands[0][0],'set');
 storage.set(api.marketingConsentKey,'denied');assert.equal(api.readMarketingConsent(true),'denied');client.revoke();assert.equal(session.size,0);assert.equal(scripts.size,0);assert.equal(context.window['ga-disable-G-ABCD12345'],true);
 const count=context.window.dataLayer.length;client.send('add_to_cart',payload.params);assert.equal(context.window.dataLayer.length,count);
 context.navigator.doNotTrack='1';api.saveMarketingConsent('granted');assert.equal(api.readMarketingConsent(),'denied');client.activate();assert.equal(scripts.size,0);
 context.navigator.doNotTrack='0';context.navigator.globalPrivacyControl=true;assert.equal(api.readMarketingConsent(),'denied');context.navigator.globalPrivacyControl=false;
 storageBlocked=true;api.saveMarketingConsent('granted');assert.equal(api.readMarketingConsent(true),'granted');api.saveMarketingConsent('denied');assert.equal(api.readMarketingConsent(true),'denied');
-console.log('PASS: canonical exact-SKU KWD events, unpriced values, invalid events, consent gating/revocation, DNT/GPC, storage failure and sanitized session attribution. No vendor network transport was executed.');
+console.log('PASS: canonical exact-SKU KWD events, unpriced values, consent gating/revocation, DNT/GPC, storage failure, global initialization defaults and exclusion of URL/campaign text. No vendor network transport was executed.');

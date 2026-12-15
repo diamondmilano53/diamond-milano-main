@@ -27,7 +27,7 @@ When configured, English/Arabic controls require explicit opt-in before loading 
 
 Supported manual events are `view_item`, `add_to_cart`, `remove_from_cart`, `view_cart`, `begin_checkout` and `share`, with canonical exact SKU IDs, quantities and numeric KWD values. Missing prices are omitted. Events exclude contact details, arbitrary URLs, query strings, search text and full referrers. Private account/admin paths are excluded. Cart hydration, component rerenders and repeated event IDs do not create duplicate cart actions. Opting in records the current page/finish, not a backlog of past actions.
 
-Only the five `utm_source`, `utm_medium`, `utm_campaign`, `utm_term` and `utm_content` values are considered after opt-in. Values are length/character checked, long numeric sequences are excluded and the result is stored in session storage. Click IDs, arbitrary parameters and full referrers are ignored. Withdrawal clears session attribution. Campaign names must never contain personal information.
+URL parameters, including all UTM campaign text and click IDs, are excluded. The adapter does not capture campaign attribution. It applies global sanitized page-location and manual-page-view defaults before Google's container initializes, then sets the same values on each intended event. Withdrawal also clears any legacy preview campaign storage.
 
 `dm:commerce` is a local sanitized event bridge. Product sharing uses `dm:product-share` with an approved method and exact SKU; its raw URL is not forwarded to analytics. The implementation follows Google's [ecommerce event format](https://developers.google.com/analytics/devguides/collection/ga4/ecommerce?client_type=gtag) and [privacy controls](https://developers.google.com/tag-platform/security/guides/privacy).
 
