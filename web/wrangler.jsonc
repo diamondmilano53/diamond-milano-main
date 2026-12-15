@@ -4,12 +4,29 @@
   "account_id": "c414f5259750820ea72f87bc06226024",
   "main": "worker.mjs",
   "compatibility_date": "2026-12-01",
-  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
   "keep_vars": true,
-  "ai": {"binding":"AI"},
+  "ai": {
+    "binding": "AI"
+  },
   "workers_dev": true,
   "preview_urls": false,
-  "vars": {"RETAIL_API_ORIGIN": "https://diamond-milano-api.onrender.com"},
-  "assets": {"directory": ".open-next/assets", "binding": "ASSETS"},
-  "r2_buckets": [{"binding": "WATCH_IMAGES", "bucket_name": "diamond-milano-images"}]
+  "vars": {
+    "RETAIL_API_ORIGIN": "https://diamond-milano-api.onrender.com",
+    "GA4_MEASUREMENT_ID": "G-RKXD3E7PDJ",
+    "GA4_MANUAL_COLLECTION_READY": "true"
+  },
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "r2_buckets": [
+    {
+      "binding": "WATCH_IMAGES",
+      "bucket_name": "diamond-milano-images"
+    }
+  ]
 }
