@@ -1,0 +1,3 @@
+.footer-bottom .footer-credit{display:inline-flex;align-items:center;gap:6px;min-height:32px;max-width:100%;font-size:12px;line-height:1.4;color:inherit;white-space:nowrap}
+.footer-credit>img{width:18px;height:18px;object-fit:contain;flex:none;border-radius:2px}
+.footer-credit:hover{text-decoration:underline;text-underline-offset:3px}
