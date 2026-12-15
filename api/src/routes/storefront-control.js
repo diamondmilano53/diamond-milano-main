@@ -5,6 +5,7 @@ const access=tab=>(req,res,next)=>tabs(req).includes(tab)?next():next(Object.ass
 router.use(require('./admin-reporting'));
 router.use(require('./admin-translation'));
 router.use(require('./admin-order-push'));
+router.use(require('./storefront-editor'));
 router.use(require('./admin-operations'));
 router.use('/catalogue-workspace',require('./catalogue-workspace'));
 router.get('/overview',access('dashboard'),async(req,res)=>{
@@ -23,13 +24,8 @@ router.get('/buyers',access('customers'),async(req,res)=>{
  SELECT *,COUNT(*) OVER()::int total FROM grouped WHERE COALESCE(name,'') ILIKE $1 OR COALESCE(phone,'') ILIKE $1 OR COALESCE(email,'') ILIKE $1 ORDER BY last_activity DESC LIMIT $2 OFFSET $3`,[search,...page(req.query)])).rows;
  res.json({buyers:rows,total:rows[0]?.total||0});
 });
-router.get('/content',access('content'),async(req,res)=>res.json(await settings.getSettings('storefront_content')));
-router.put('/content',access('content'),async(req,res)=>{
- const result={},catalog=require('../services/storefront-catalogue'),library=await catalog.library();
- for(const key of ['heroImage','bannerImage']){const value=req.body[key]||'';if(typeof value!=='string'||value&&!library[value])fail('Choose an image from your image library.');result[key]=value}
- for(const key of ['heroTitle','heroAccent','heroCopy','storyCopy']){const value=req.body[key]||['',''];if(!Array.isArray(value)||value.length!==2||value.some(v=>typeof v!=='string'||v.length>1000))fail('Use valid English and Arabic text.');result[key]=value.map(v=>v.trim())}
- await settings.setSettings('storefront_content',result);await settings.audit(req.admin.id,'storefront.content.update','home');res.json(result);
-});
+router.get('/content',access('content'),async(req,res)=>res.json(await require('../services/storefront-editor').content()));
+router.put('/content',access('content'),async(req,res)=>res.json(await require('../services/storefront-editor').saveContent(req.body,req.admin.id)));
 router.get('/traffic',access('page-visits'),async(req,res)=>res.json({enabled:(await settings.getSettings('storefront_analytics')).enabled===true,summary:(await db.query("SELECT COUNT(*)::int views,COUNT(DISTINCT session_id)::int visitors FROM storefront_visits WHERE created_at>=NOW()-INTERVAL '30 days'")).rows[0],pages:(await db.query("SELECT path,COUNT(*)::int views,COUNT(DISTINCT session_id)::int visitors FROM storefront_visits WHERE created_at>=NOW()-INTERVAL '30 days' GROUP BY path ORDER BY views DESC LIMIT 100")).rows}));
 router.put('/traffic',access('page-visits'),async(req,res)=>{if(typeof req.body.enabled!=='boolean')fail('Choose whether page counts are enabled.');await settings.setSettings('storefront_analytics',{enabled:req.body.enabled});await settings.audit(req.admin.id,'storefront.analytics.update','store',{enabled:req.body.enabled});res.json({enabled:req.body.enabled})});
 module.exports=router;

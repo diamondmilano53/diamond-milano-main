@@ -60,7 +60,7 @@ test('Confirmed Super Admin backup downloads are audited and temporary files are
  }finally{stub.mock.restore();await fs.unlink(file).catch(()=>{});await fs.rmdir(directory).catch(()=>{})}
 });
 test('Manager and Sales get distinct dashboards and server-enforced permissions',async()=>{
- const catalogue=await call(manager,'get','/bootstrap');assert.equal(catalogue.status,200);assert.equal(catalogue.body.products.length,28);assert.deepEqual(catalogue.body.account.tabs,['products','listing-count','categories','brands','images','account']);
+ const catalogue=await call(manager,'get','/bootstrap');assert.equal(catalogue.status,200);assert.equal(catalogue.body.products.length,28);assert.deepEqual(catalogue.body.account.tabs,['products','listing-count','categories','brands','images','account','storefront-editor']);
  assert.equal((await call(manager,'get','/orders')).status,403);assert.equal((await call(manager,'post','/settings',{})).status,403);assert.equal((await call(manager,'get','/staff')).status,403);
  const orders=await call(sales,'get','/bootstrap');assert.equal(orders.status,200);assert.equal(orders.body.products.length,0);assert.deepEqual(orders.body.account.tabs,['orders','customers','returns','account']);
  assert.equal((await call(sales,'get','/orders')).status,200);assert.equal((await call(sales,'get','/products')).status,403);assert.equal((await call(sales,'post','/products',{})).status,403);assert.equal((await call(sales,'delete','/orders/DM-000001')).status,403);assert.equal((await call(sales,'get','/export')).status,403);

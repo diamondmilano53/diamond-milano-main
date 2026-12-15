@@ -17,6 +17,7 @@ async function snapshot(){
 async function updateSku(productId,variantId,body,actor){
  return transaction(async client=>{
   const p=await model(client,productId);revision(p,body.expectedProductUpdatedAt);
+  if(p.status==='ARCHIVED')fail('Restore this archived model before editing a colour.',409);
   const v=(await client.query('SELECT *, '+revisionSql+' updated_revision FROM product_variants WHERE id=$1 AND product_id=$2 FOR UPDATE',[id(variantId),p.id])).rows[0];if(!v)fail('Colour SKU not found.',404);revision(v,body.expectedVariantUpdatedAt);
   // Delivery currently changes physical stock without changing updated_at.
   // Guard that observed value too, so a count opened before delivery cannot replace its deduction.
@@ -35,6 +36,13 @@ async function updateSku(productId,variantId,body,actor){
 async function updateModel(productId,body,actor){
  return transaction(async client=>{
   const p=await model(client,productId);revision(p,body.expectedUpdatedAt);const note=reason(body.reason);
+  if(body.archived!==undefined){
+   if(typeof body.archived!=='boolean'||body.published!==undefined||body.stockStatus!==undefined)fail('Archive is a separate visibility action.');
+   if(!body.archived&&p.status!=='ARCHIVED')fail('This model is not archived.',409);
+   await client.query('UPDATE products SET status=$2,updated_at=clock_timestamp() WHERE id=$1',[p.id,body.archived?'ARCHIVED':'INACTIVE']);
+   await require('./commerce-settings').audit(actor,body.archived?'catalogue.model.archived':'catalogue.model.restored',p.id,{reason:note,previousStatus:p.status,status:body.archived?'ARCHIVED':'INACTIVE'},client);return {success:true};
+  }
+  if(p.status==='ARCHIVED')fail('Restore this model as unlisted before editing its visibility.',409);
   if(body.published!==undefined&&typeof body.published!=='boolean')fail('Choose a valid model listing status.');
   if(body.stockStatus!==undefined&&!['IN_STOCK','OUT_OF_STOCK'].includes(body.stockStatus))fail('Choose a valid model availability.');
   if(body.published===undefined&&body.stockStatus===undefined)fail('Choose a change to apply.');

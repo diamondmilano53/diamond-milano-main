@@ -8,7 +8,7 @@
  const canView=(view,account=state.account)=>Boolean(account?.tabs&&(view==='workspace'||view==='inventory'&&account.tabs.includes('listing-count')||account.tabs.includes(view)));
  window.DMAdminCanView=canView;
  const originalPrepare=prepareAccess;
- prepareAccess=function(){const wanted=tab;originalPrepare();tab=canView(wanted)?wanted:(state.account.tabs.includes('dashboard')?'dashboard':'workspace');for(const item of document.querySelectorAll('[data-tab]'))item.hidden=!canView(item.dataset.tab);window.DMAdminUX?.sync({view:tab,account:state.account});};
+ prepareAccess=function(){const wanted=tab;originalPrepare();tab=canView(wanted)?wanted:(state.account.tabs.includes('dashboard')?'dashboard':state.account.role==='CONTENT_MANAGER'?'content':'workspace');for(const item of document.querySelectorAll('[data-tab]'))item.hidden=!canView(item.dataset.tab);window.DMAdminUX?.sync({view:tab,account:state.account});};
  window.DMAdminNavigate=async function(view,params={}){
   if(!canView(view)){notice('This workspace is not available for your role.',true);return false;}
   if(dirty){const discard=await window.DMAdminUX.confirm({title:'Unsaved changes',description:'Discard this unsaved edit and open another workspace?',confirmLabel:'Discard changes',destructive:true});if(!discard)return false;}
@@ -22,7 +22,7 @@
  let epoch=0,settledUrl=location.href;
  render=function(){
   if(!state.account)return;const current=++epoch;
-  if(!canView(tab))tab=state.account.tabs.includes('dashboard')?'dashboard':'workspace';
+  if(!canView(tab))tab=state.account.tabs.includes('dashboard')?'dashboard':state.account.role==='CONTENT_MANAGER'?'content':'workspace';
   el('page-title').textContent=controlTitles[tab]||({workspace:'Your workspace',inventory:'Inventory'})[tab]||'Store management';
   el('new-product').hidden=tab!=='products';el('stats').hidden=true;el('page-intro').hidden=true;
   for(const item of document.querySelectorAll('[data-tab]')){const selected=item.dataset.tab===tab;item.setAttribute('aria-current',selected?'page':'false');item.classList.toggle('active',selected);item.hidden=!canView(item.dataset.tab);}

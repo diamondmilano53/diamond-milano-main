@@ -1,7 +1,7 @@
 'use strict';
 const el=id=>document.getElementById(id);
 const node=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
-let state={},catalogue={products:[],images:{},settings:{}},tab=new URLSearchParams(location.search).get('view')||'dashboard',draft=null,selectedVariant=0,dirty=false;
+let state={},catalogue={products:[],images:{},settings:{}},tab=location.pathname==='/api/storefront/admin/editor'?'storefront-editor':new URLSearchParams(location.search).get('view')||'dashboard',draft=null,selectedVariant=0,dirty=false;
 let noticeTimer;
 function notice(message,error=false){el('notice').textContent=message;el('notice').classList.toggle('error',error);clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>el('notice').textContent='',7000)}
 async function api(path,body,options={}){const response=await fetch(path,{credentials:'same-origin',...options,method:options.method||(body===undefined?'GET':'POST'),headers:{...(body===undefined?{}:{'Content-Type':'application/json'}),'X-CSRF-Token':state.csrf||'',...options.headers},body:body===undefined?undefined:JSON.stringify(body)});const result=await response.json();if(!response.ok){if(response.status===401&&state.authenticated){state.authenticated=false;showAuth()}throw new Error(typeof result.error==='string'?result.error:result.error?.message||'The request failed.')}return result}

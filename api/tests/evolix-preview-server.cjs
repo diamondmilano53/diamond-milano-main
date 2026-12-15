@@ -21,7 +21,7 @@ Object.assign(process.env,{
 const db=require('../src/db'),passwords=require('../src/services/passwords'),settings=require('../src/services/commerce-settings');
 const catalogue=require('../src/services/storefront-catalogue'),orders=require('../src/services/whatsapp-orders');
 const preview={synthetic:true,label:'Isolated preview · synthetic data',database:'PGlite memory',production:false};
-const identities=[['super','SUPER_ADMIN','Synthetic system administrator'],['owner','ADMIN','Synthetic owner'],['catalogue','CATALOG_MANAGER','Synthetic catalogue staff'],['orders','ORDER_MANAGER','Synthetic order staff']];
+const identities=[['super','SUPER_ADMIN','Synthetic system administrator'],['owner','ADMIN','Synthetic owner'],['catalogue','CATALOG_MANAGER','Synthetic catalogue staff'],['orders','ORDER_MANAGER','Synthetic order staff'],['content','CONTENT_MANAGER','Synthetic content staff']];
 const users=new Map();
 const fixtureDetails=(index,name)=>({
  consent:true,fullName:name||'Synthetic guest buyer '+String(index).padStart(2,'0'),phone:'+96500000000',email:'synthetic-buyer-'+index+'@example.invalid',
@@ -123,7 +123,7 @@ async function main(){
   next();
  });
  previewApp.use(require('../src/app'));
- const server=previewApp.listen(port,'127.0.0.1',()=>console.log(JSON.stringify({ready:true,url:origin+'/__preview/admin?role=owner',roles:['super','owner','catalogue','orders'],frontend:frontend.origin,...preview,counts},null,2)));
+ const server=previewApp.listen(port,'127.0.0.1',()=>console.log(JSON.stringify({ready:true,url:origin+'/__preview/admin?role=owner',roles:['super','owner','catalogue','orders','content'],frontend:frontend.origin,...preview,counts},null,2)));
  server.on('error',error=>{console.error('Isolated preview failed: '+error.message);db.pool.end().finally(()=>process.exit(1));});
  for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>server.close(async()=>{await db.pool.end();process.exit(0);}));
 }

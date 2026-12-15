@@ -27,7 +27,7 @@
  async function persist(list){
   if(saving)return;await window.DMArabicAssist.flush();const form=document.querySelector('.dml-editor');
   if(form&&!form.reportValidity())return;
-  const issue=!draft.name.trim()?t('Enter the watch name.','أدخل اسم الساعة.'):draft.variants.some(v=>!v.images.length)?t('Add a photo for every colour.','أضف صورة لكل لون.'):draft.variants.some(v=>!v.dial[0].trim())?t('Enter each colour name.','أدخل اسم كل لون.'):draft.variants.some(v=>!['men','women','unisex'].includes(v.gender))?t('Choose Men, Women or Unisex for each colour.','اختر رجال أو نساء أو للجنسين لكل لون.'):null;
+  const issue=!draft.name.trim()?t('Enter the watch name.','أدخل اسم الساعة.'):draft.variants.some(v=>!v.images.length)?t('Add a photo for every colour.','أضف صورة لكل لون.'):draft.variants.some(v=>!v.dial[0].trim())?t('Enter each colour name.','أدخل اسم كل لون.'):draft.variants.some(v=>v.active!==false&&!['men','women','unisex'].includes(v.gender))?t('Choose Men, Women or Unisex for each colour.','اختر رجال أو نساء أو للجنسين لكل لون.'):null;
   if(issue){notice(issue,true);return;}
   if(draft.variants.some(v=>{const image=catalogue.images[v.images[0]];return image?.kind==='styling'||image?.adminWorkspace?.assetType==='ai-styling';})){notice(t('Choose an exact watch photograph as the main photo. AI styling belongs in the optional editorial fields.','اختر صورة الساعة المحددة كصورة رئيسية. صور الذكاء الاصطناعي مخصصة للحقول التحريرية الاختيارية.'),true);return;}
   const wasPublished=draft.published;

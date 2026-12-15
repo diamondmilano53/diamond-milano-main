@@ -5,7 +5,7 @@
     ['overview', 'Overview', 'نظرة عامة', ['dashboard']],
     ['sales', 'Sales', 'المبيعات', ['orders', 'returns', 'customers']],
     ['catalogue', 'Catalogue', 'الكتالوج', ['products', 'inventory', 'listing-count', 'categories', 'brands', 'images']],
-    ['storefront', 'Storefront & marketing', 'المتجر والتسويق', ['growth', 'discounts', 'content', 'banners', 'online-store', 'markets', 'translations']],
+    ['storefront', 'Storefront & marketing', 'المتجر والتسويق', ['storefront-editor', 'growth', 'discounts', 'content', 'banners', 'online-store', 'markets', 'translations']],
     ['insights', 'Insights', 'التقارير', ['analytics', 'page-visits']],
     ['administration', 'Administration', 'الإدارة', ['settings', 'integrations', 'staff', 'audit', 'backup']]
   ];
@@ -14,7 +14,7 @@
     products: ['Products', 'المنتجات'], inventory: ['Inventory', 'المخزون'], 'listing-count': ['Listing health', 'اكتمال القوائم'],
     categories: ['Categories', 'الفئات'], brands: ['Brands', 'العلامات التجارية'], images: ['Image library', 'مكتبة الصور'],
     growth: ['Growth', 'التسويق'], discounts: ['Discounts', 'الخصومات'], content: ['Content', 'المحتوى'], banners: ['Banners', 'اللافتات'],
-    'online-store': ['Online store', 'المتجر الإلكتروني'], markets: ['Markets', 'الأسواق'], translations: ['Translations', 'الترجمات'],
+    'storefront-editor':['Storefront editor','محرر واجهة المتجر'], 'online-store': ['Online store', 'المتجر الإلكتروني'], markets: ['Markets', 'الأسواق'], translations: ['Translations', 'الترجمات'],
     analytics: ['Analytics', 'التحليلات'], 'page-visits': ['Page visits', 'زيارات الصفحات'], settings: ['Settings', 'الإعدادات'],
     integrations: ['Integrations', 'التكاملات'], staff: ['Users & staff', 'المستخدمون والموظفون'], audit: ['Activity log', 'سجل النشاط'],
     backup: ['Backups', 'النسخ الاحتياطية'], account: ['My account', 'حسابي']
