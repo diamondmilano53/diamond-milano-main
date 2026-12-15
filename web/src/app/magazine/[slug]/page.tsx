@@ -13,7 +13,8 @@ async function selection(params:Props['params']) {
 export async function generateMetadata({params}:Props) {
   const {watch,catalog}=await selection(params),variant=watch.variants[firstFinish(watch)];
   const title=productTitle(watch,variant)+' · The Watch Journal',description=modelStory(watch);
-  return {title,description,openGraph:{title,description,images:[{url:catalog.images[variant.images.find(id=>!id.startsWith('aplus-'))||variant.images[0]],alt:productTitle(watch,variant)+' · '+variant.dial[0]}]}};
+  const canonical='/magazine/'+watch.slug;
+  return {title,description,alternates:{canonical},openGraph:{title,description,url:canonical,images:[{url:catalog.images[variant.images.find(id=>!id.startsWith('aplus-'))||variant.images[0]],alt:productTitle(watch,variant)+' · '+variant.dial[0]}]}};
 }
 export default async function Page({params}:Props) {
   const {watch}=await selection(params);

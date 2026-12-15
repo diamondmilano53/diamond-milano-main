@@ -1,1 +1,1 @@
-import {Magazine} from '@/components/information';export const metadata={title:'The Magazine'};export default function Page(){return <Magazine/>}
+import {Magazine} from '@/components/information';export const metadata={title:'The Magazine',alternates:{canonical:'/magazine'}};export default function Page(){return <Magazine/>}
