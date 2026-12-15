@@ -1,0 +1,9 @@
+# Cookie preferences presentation
+
+There is no persistent floating privacy control. New shoppers receive a compact, in-flow Cookie preferences banner: below the homepage hero, or below the header on other pages. It uses equally prominent Accept analytics and Reject optional cookies buttons. Both choices hide it immediately and preserve the existing consent key. Saved choices are read before showing the banner, avoiding a repeat prompt on reload.
+
+A plain Cookie settings link in both public footers reopens the preferences in the footer and focuses that section. It appears only when the configured analytics UI is available and hydrated. Shoppers can withdraw or change their choice. The in-flow panel does not sit over shopping or WhatsApp controls. English and Arabic RTL copy, narrow layouts and browser privacy flags are retained.
+
+The measurement ID, existing consent storage, manual GA4 initialization, event allowlist, safe product/SKU/KWD parameters and privacy exclusions are unchanged. No automatic outbound-link, form, advertising or purchase tracking was added. Reject/withdraw keeps Google off; native DNT/GPC still override permission. The privacy notice names the footer control.
+
+Verification uses the real Google tag with collection requests intercepted: English/Arabic at 390px and 1440px; zero Google requests before consent, after rejection/rejected reload and after withdrawal/navigation; exactly one page_view, view_item and add_to_cart after opt-in; no URL/search text or purchase event. Separate 320px Arabic homepage tests cover saved acceptance/rejection, no repeat prompt, fresh inline notice, uncovered buttons, footer reopening/focus and persistent withdrawal. TypeScript, scoped lint, the existing commerce-events checks and a production build are required before publication. No orders are submitted.

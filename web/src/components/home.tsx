@@ -27,6 +27,7 @@ export function Home() {
   const giftImageAvailable=catalog.products.some(p=>p.published!==false&&p.variants.some(v=>v.sku==='DM-003-01'&&v.active!==false&&v.images.includes('aplus-r04-v02')));
   return <HomeMotion>
     <CampaignHero/>
+    <div id="cookie-preferences-home"/>
     <section className="container shopping-section" id="categories" aria-labelledby="shortcuts-heading">
       <div className="section-heading"><h2 id="shortcuts-heading">{t('Find your next watch','اعثر على ساعتك القادمة')}</h2><Link className="text-link" href="/collection">{t('All watches','كل الساعات')}<Icon name="arrow" size={17}/></Link></div>
       <div className="shopping-shortcuts">{shortcuts.map(({key,label,row,href})=><Link className="shopping-shortcut" key={key} href={href} data-shortcut={key} data-sku={row.variant.sku}>

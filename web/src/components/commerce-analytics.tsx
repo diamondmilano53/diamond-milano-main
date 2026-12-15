@@ -1,5 +1,6 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
+import {createPortal} from 'react-dom';
 import {usePathname} from 'next/navigation';
 import Link from 'next/link';
 import {useShop} from './shop';
@@ -12,10 +13,11 @@ export function CommerceAnalytics({ga4Id}:{ga4Id?:string}){
 }
 function ConfiguredAnalytics({id}:{id:string}){
  const {ready,cart,catalog,t}=useShop(),pathname=usePathname();
- const [consent,setConsent]=useState<Consent>(null),[settings,setSettings]=useState(false),[blocked,setBlocked]=useState(false);
+ const [consent,setConsent]=useState<Consent>(null),[settings,setSettings]=useState(false),[blocked,setBlocked]=useState(false),[preferencesReady,setPreferencesReady]=useState(false),[mount,setMount]=useState<HTMLElement|null>(null);
+ const notice=useRef<HTMLElement>(null);
  const cartBefore=useRef<CommerceSelection[]|null>(null),lastRoute=useRef(''),seen=useRef(new Set<string>()),consentRef=useRef<Consent>(null);
  useEffect(()=>{
-  const sync=(event?:Event)=>{const choice=readMarketingConsent(event?.type==='storage'||event?.type==='focus');consentRef.current=choice;setConsent(choice);setBlocked(privacyBlocked());if(choice==='granted'&&cleanAnalyticsPath(pathname))analyticsClient(id).activate();else analyticsClient(id).revoke()};
+  const sync=(event?:Event)=>{const choice=readMarketingConsent(event?.type==='storage'||event?.type==='focus');consentRef.current=choice;setConsent(choice);setBlocked(privacyBlocked());setPreferencesReady(true);if(choice==='granted'&&cleanAnalyticsPath(pathname))analyticsClient(id).activate();else analyticsClient(id).revoke()};
   sync();window.addEventListener('dm:analytics-consent',sync);window.addEventListener('storage',sync);window.addEventListener('focus',sync);
   const receive=(event:Event)=>{
    if(consentRef.current!=='granted'||privacyBlocked())return;
@@ -30,6 +32,12 @@ function ConfiguredAnalytics({id}:{id:string}){
   window.addEventListener(commerceEventName,receive);window.addEventListener('dm:product-share',share);
   return()=>{window.removeEventListener('dm:analytics-consent',sync);window.removeEventListener('storage',sync);window.removeEventListener('focus',sync);window.removeEventListener(commerceEventName,receive);window.removeEventListener('dm:product-share',share)};
  },[id,catalog,pathname]);
+ useEffect(()=>{
+  const defaultMount=()=>document.getElementById(pathname==='/'?'cookie-preferences-home':'cookie-preferences-default');
+  const sync=()=>{setMount(defaultMount());setSettings(false)};sync();
+  const reopen=()=>{setMount(document.getElementById('cookie-preferences-footer')||defaultMount());setSettings(true)};
+  window.addEventListener('dm:cookie-settings',reopen);return()=>window.removeEventListener('dm:cookie-settings',reopen);
+ },[pathname]);
  useEffect(()=>{
   if(!ready)return;
   const next=cart.flatMap(line=>{const watch=catalog.products.find(p=>p.id===line.productId),variant=watch?.variants[line.variant],item=watch&&variant?selection(watch,variant,line.quantity):undefined;return item?[item]:[]});
@@ -49,14 +57,18 @@ function ConfiguredAnalytics({id}:{id:string}){
   }
  },[consent,ready,pathname,cart,catalog,id]);
  const choose=(choice:'granted'|'denied')=>{saveMarketingConsent(choice);consentRef.current=privacyBlocked()?'denied':choice;setConsent(consentRef.current);setSettings(false)};
- const open=consent===null||settings;
- return <aside className="commerce-privacy" aria-label={t('Analytics privacy','خصوصية الإحصاءات')}>
-  {open?<section className="commerce-consent" role="region" aria-label={t('Optional analytics choice','اختيار الإحصاءات الاختيارية')}>
-   <h2>{t('Your privacy choices','خيارات الخصوصية')}</h2>
-   <p>{blocked?t('Your browser privacy preference keeps optional analytics off.','تُبقي تفضيلات الخصوصية في متصفحك الإحصاءات الاختيارية معطّلة.'):t('May we use optional Google Analytics to understand watch views and shopping activity? Contact details and search text are excluded.','هل تسمح باستخدام إحصاءات Google الاختيارية لفهم مشاهدة الساعات والتسوّق؟ لا نُرسل بيانات التواصل أو نصوص البحث.')}</p>
-   <div>{!blocked&&<button type="button" className="button" onClick={()=>choose('granted')}>{t('Allow analytics','السماح بالإحصاءات')}</button>}<button type="button" className="button button-outline" onClick={()=>choose('denied')}>{t('Essential only','الأساسية فقط')}</button><Link className="text-link" href="/privacy">{t('Privacy notice','إشعار الخصوصية')}</Link></div>
-  </section>:<button type="button" className="commerce-privacy-control" onClick={()=>setSettings(true)}>{t('Privacy settings','إعدادات الخصوصية')}</button>}
- </aside>;
+ const open=preferencesReady&&(consent===null||settings);
+ useEffect(()=>{const frame=requestAnimationFrame(()=>{window.dispatchEvent(new Event('resize'));if(open&&settings){notice.current?.scrollIntoView({block:'center'});notice.current?.focus({preventScroll:true})}});return()=>cancelAnimationFrame(frame)},[open,settings,mount]);
+ return open&&mount?createPortal(<aside className="commerce-privacy" aria-label={t('Cookie preferences','تفضيلات ملفات تعريف الارتباط')}>
+  <section id="cookie-preferences" ref={notice} tabIndex={-1} className="commerce-consent" role="region" aria-label={t('Cookie preferences','تفضيلات ملفات تعريف الارتباط')}>
+   <div className="commerce-consent-copy"><h2>{t('Cookie preferences','تفضيلات ملفات تعريف الارتباط')}</h2><p>{blocked?t('Your browser privacy preference keeps optional analytics cookies off.','تُبقي تفضيلات الخصوصية في متصفحك ملفات تعريف الارتباط للإحصاءات الاختيارية معطّلة.'):t('Optional analytics cookies help us understand shopping activity. You can accept or reject them and keep shopping.','تساعدنا ملفات تعريف الارتباط الاختيارية للإحصاءات على فهم نشاط التسوق. يمكنك قبولها أو رفضها ومتابعة التسوق.')}</p></div>
+   <div className="commerce-consent-actions"><button type="button" className="button button-outline" disabled={blocked} onClick={()=>choose('granted')}>{t('Accept analytics','قبول الإحصاءات')}</button><button type="button" className="button button-outline" onClick={()=>choose('denied')}>{t('Reject optional cookies','رفض الملفات الاختيارية')}</button><Link className="text-link" href="/privacy">{t('Privacy notice','إشعار الخصوصية')}</Link></div>
+  </section>
+ </aside>,mount):null;
+}
+
+export function CookieSettingsLink(){
+ const {ready,t}=useShop();return ready?<a className="cookie-settings-link" href="#cookie-preferences" aria-controls="cookie-preferences" onClick={event=>{event.preventDefault();window.dispatchEvent(new Event('dm:cookie-settings'))}}>{t('Cookie settings','إعدادات ملفات تعريف الارتباط')}</a>:null;
 }
 
 export function ProductViewAnalytics({watch,variant}:{watch:Watch;variant:Variant}){
