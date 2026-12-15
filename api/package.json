@@ -29,7 +29,8 @@
     "jsonwebtoken": "9.0.3",
     "pg": "8.23.0",
     "sharp": "0.35.5",
-    "slugify": "1.6.9"
+    "slugify": "1.6.9",
+    "web-push": "4.0.0"
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.5.8",

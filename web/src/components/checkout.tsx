@@ -8,6 +8,7 @@ import type {CountryCode} from 'libphonenumber-js/min';
 import {CheckoutPhone,parseCheckoutPhone} from './checkout-phone';
 import {CheckoutPlace} from './checkout-place';
 import {brandLabel,productTitle,priceLabel,watchImage,subtotalLabel} from '@/lib/catalogue';
+import {pendingCheckoutKey,clearCheckoutKey} from '@/lib/checkout-request';
 
 export const checkoutFields=[
  ['fullName','Full name','الاسم الكامل','name',100,true],
@@ -39,6 +40,8 @@ export function Checkout(){
  const requestKey=useRef(''),messageBox=useRef<HTMLTextAreaElement>(null),formRef=useRef<HTMLFormElement>(null),startedEditing=useRef(false),submitting=useRef(false);
  const [saveDetails,setSaveDetails]=useState(true);
  const [phoneCountry,setPhoneCountry]=useState<CountryCode>('KW');
+ const [starting,setStarting]=useState(false);
+ useEffect(()=>{if(!busy)return;const timer=setTimeout(()=>setStarting(true),12000);return()=>clearTimeout(timer);},[busy]);
  useEffect(()=>{
   let active=true;
   async function fillProfile(){
@@ -81,14 +84,14 @@ export function Checkout(){
     if(phone)details.phone=phone.number;
     else issues.phone=t('Check the country code and phone number.','تحقّق من رمز الدولة ورقم الهاتف.');
     setErrors(issues);if(Object.keys(issues).length){form.querySelector<HTMLInputElement>('[name="'+Object.keys(issues)[0]+'"]')?.focus();return}
-    submitting.current=true;setBusy(true);try{
-     requestKey.current||=crypto.randomUUID();const response=await fetch('/api/storefront/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({details,items:cart,requestKey:requestKey.current,saveDetails,profileNotes})}),order=await response.json();
+    submitting.current=true;setStarting(false);setBusy(true);try{
+     requestKey.current||=pendingCheckoutKey();const response=await fetch('/api/storefront/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({details,items:cart,requestKey:requestKey.current,saveDetails,profileNotes}),signal:AbortSignal.timeout(120000)}),order=await response.json();
      if(!response.ok)throw new Error(typeof order.error==='string'?order.error:order.error?.message||t('Please try again.','يرجى المحاولة مجدداً.'));
      const text=[t('Diamond Milano · Order request','دايموند ميلانو · طلب شراء'),order.id,'',...order.items.flatMap((item:OrderItem)=>[item.quantity+' × '+item.name+' | '+item.sku+' | '+item.finish[arabic?1:0]+(item.price==null?t(' | Price to confirm',' | السعر للتأكيد'):' | KWD '+item.price),...(item.productPath?[t('Watch: ','الساعة: ')+new URL(item.productPath,window.location.origin).href]:[]),...(item.image?[t('Photo: ','الصورة: ')+new URL(item.image,window.location.origin).href]:[]),'']),'',...checkoutFields.map(([key,en,ar])=>details[key]?t(en,ar)+': '+details[key]:'').filter(Boolean),'',t('Free delivery across Kuwait','توصيل مجاني إلى جميع مناطق الكويت'),t('Please confirm availability, final total, delivery and payment. Payment is pending.','يرجى تأكيد التوافر والمبلغ النهائي والتوصيل وطريقة الدفع. الدفع قيد الانتظار.')].join('\n');
-     setMessage(text);setReference(order.id);setComplete(true);
+     clearCheckoutKey();setMessage(text);setReference(order.id);setComplete(true);
      const outgoing=encodeURIComponent(text).length<7500?text:[t('Diamond Milano · Order request','دايموند ميلانو · طلب شراء'),order.id,details.fullName,details.phone,t('The complete order, exact watch photos and delivery details are saved for the store here:','حُفظ الطلب الكامل وصور الساعات وبيانات التوصيل للمتجر هنا:'),window.location.origin+'/admin/diamond-milano?view=orders&order='+encodeURIComponent(order.id),t('Free delivery across Kuwait','توصيل مجاني إلى جميع مناطق الكويت'),t('Please confirm availability, the total and payment.','يرجى تأكيد التوافر والمبلغ والدفع.')].join('\n');
      window.location.assign(primaryWhatsApp+'?text='+encodeURIComponent(outgoing));
-    }catch(error){setErrors({form:error instanceof Error?error.message:'Please try again.'})}finally{submitting.current=false;setBusy(false)}
+    }catch(error){const uncertain=error instanceof TypeError||error instanceof DOMException||error instanceof SyntaxError;setErrors({form:uncertain?t('We could not confirm the result. Keep this page open and retry; the same request number is reused.','تعذّر تأكيد النتيجة. أبقِ هذه الصفحة مفتوحة وأعد المحاولة؛ يُستخدم رمز الطلب نفسه.'):error instanceof Error?error.message:t('Please try again.','يرجى المحاولة مجدداً.')})}finally{submitting.current=false;setBusy(false)}
    }}>
     <p className="small muted">{t('Fields marked * are required.','الحقول المميّزة بعلامة * مطلوبة.')}</p>
     {addressGroups.map(([section,fields])=><fieldset key={section} className="checkout-group">
@@ -109,7 +112,8 @@ export function Checkout(){
     </fieldset>)}
     <label className="checkout-gift-message" htmlFor="checkout-giftMessage">{t('Gift message (optional)','رسالة الهدية (اختياري)')}<textarea id="checkout-giftMessage" name="giftMessage" maxLength={200} aria-describedby="checkout-giftMessage-error"/><span className="field-error" id="checkout-giftMessage-error">{errors.giftMessage}</span></label>
     <label className="checkout-save-details"><input type="checkbox" checked={saveDetails} onChange={event=>setSaveDetails(event.target.checked)}/>{t("Save my details in my account for next time on this device.","احفظ بياناتي في حسابي للطلبات القادمة على هذا الجهاز.")}</label><p className="checkout-privacy">{t('Your details are saved securely with your order so our team can arrange payment and delivery.','تُحفظ بياناتك بأمان مع طلبك ليتمكّن فريقنا من ترتيب الدفع والتوصيل.')}</p><label className="checkout-consent"><input type="checkbox" name="consent" required aria-describedby="consent-error"/>{t('I agree to share my contact and delivery details with Diamond Milano to process my order and contact me on WhatsApp.','أوافق على مشاركة بيانات التواصل والتوصيل مع دايموند ميلانو لمعالجة طلبي والتواصل معي عبر واتساب.')}</label><p id="consent-error" className="field-error">{errors.consent}</p><p className="field-error" role="alert">{errors.form}</p>
-    <button className="button wide" disabled={busy} type="submit">{busy?t('Saving and opening WhatsApp…','جارٍ الحفظ وفتح واتساب…'):t('Order on WhatsApp','اطلب عبر واتساب')}<Icon name="arrow" size={18}/></button>
+    <p role="status" aria-live="polite">{busy?(starting?t('The store is starting up. Please keep this page open while your request is submitted.','المتجر قيد التشغيل. يرجى إبقاء الصفحة مفتوحة أثناء إرسال طلبك.'):t('Submitting your order request…','جارٍ إرسال طلبك…')):''}</p>
+    <button className="button wide" disabled={busy} type="submit">{busy?t('Submitting…','جارٍ الإرسال…'):t('Order on WhatsApp','اطلب عبر واتساب')}<Icon name="arrow" size={18}/></button>
    </form>
    <aside className="checkout-selection"><h2>{t("Order Summary","ملخص الطلب")}</h2>{lines.map(({line,watch})=>watch&&<div className="checkout-item" key={line.productId+':'+line.variant}><Image src={catalog.details[watch.variants[line.variant].images[0]]?.cardImage||watchImage(catalog,watch,line.variant)} width={58} height={72} alt="" unoptimized/><div><h3>{productTitle(watch,watch.variants[line.variant],arabic)}</h3><p>{brandLabel(watch.variants[line.variant],arabic)}</p><p>{watch.variants[line.variant].dial[arabic?1:0]}</p><p className="small"><bdi>{watch.variants[line.variant].sku}</bdi> · {t('Qty','الكمية')} {line.quantity}</p></div><strong><bdi>{priceLabel(watch.variants[line.variant],arabic)}</bdi></strong></div>)}<dl className="checkout-totals"><div><dt>{t('Items subtotal','مجموع القطع')}</dt><dd><bdi>{subtotal}</bdi></dd></div><div><dt>{t('Delivery across Kuwait','التوصيل داخل الكويت')}</dt><dd>{t('Free','مجاني')}</dd></div><div className="commerce-summary-total"><dt>{t('Order request total','مجموع طلب الشراء')}</dt><dd><bdi>{subtotal}</bdi></dd></div></dl><nav className="commerce-policy-links" aria-label={t('Order information','معلومات الطلب')}><Link href="/delivery">{t('Delivery','التوصيل')}</Link><Link href="/returns">{t('Returns','الإرجاع')}</Link></nav><p className="small muted">{t('Payment is arranged on WhatsApp. We confirm your final total and delivery before payment.','يُرتّب الدفع عبر واتساب. نؤكّد المبلغ النهائي والتوصيل قبل الدفع.')}</p><Link className="text-link" href="/cart">{t('Edit your bag','عدّل حقيبتك')}</Link></aside>
   </div>}

@@ -32,6 +32,7 @@ router.post('/orders',limit(30,3600000),auth.optionalCustomer,async(req,res)=>{
  const order=await require('../services/whatsapp-orders').create(req.body,req.customer?.id||null,token);
  if(token&&!req.customer){const user=(await db.query('SELECT c.* FROM customers c JOIN orders o ON o.customer_id=c.id WHERE o.order_number=$1 AND c.checkout_key=$2',[order.id,token])).rows[0];if(user)require('./auth').cookie(res,auth.issue(user,'customer'))}
  res.status(201).json(order);
+ void require('../services/order-push').kick();
 });
 router.post('/visits',limit(60,60000),async(req,res)=>{
  if((await require('../services/commerce-settings').getSettings('storefront_analytics')).enabled!==true)return res.sendStatus(204);

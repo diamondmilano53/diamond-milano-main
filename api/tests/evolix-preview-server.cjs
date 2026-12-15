@@ -10,7 +10,8 @@ if(process.env.NODE_ENV&&process.env.NODE_ENV!=='test')throw Error('This isolate
 if(process.env.DATABASE_URL&&process.env.DATABASE_URL!=='pglite:memory')throw Error('This isolated preview only accepts DATABASE_URL=pglite:memory.');
 const frontend=new URL(process.env.EVOLIX_PREVIEW_FRONTEND_URL||'http://127.0.0.1:54960');
 if(frontend.protocol!=='http:'||frontend.hostname!=='127.0.0.1'||frontend.username||frontend.password||frontend.pathname!=='/'||frontend.search||frontend.hash)throw Error('The preview frontend must be an HTTP loopback origin.');
-const port=5195,origin='http://127.0.0.1:'+port;
+const port=Number(process.env.EVOLIX_PREVIEW_PORT||5195),origin='http://127.0.0.1:'+port;
+if(!Number.isInteger(port)||port<1024||port>65535)throw Error('Choose an unprivileged preview port.');
 Object.assign(process.env,{
  NODE_ENV:'test',ECOMMERCE_CONFIG_ACK:'true',STOREFRONT_ENABLED:'true',DATABASE_URL:'pglite:memory',
  ADMIN_JWT_SECRET:crypto.randomBytes(48).toString('hex'),CUSTOMER_JWT_SECRET:crypto.randomBytes(48).toString('hex'),ORDER_TRACKING_SECRET:crypto.randomBytes(48).toString('hex'),
@@ -103,6 +104,10 @@ function loopback(req,res,next){
 async function main(){
  const counts=await fixtures();
  const express=require('express'),previewApp=express();previewApp.disable('x-powered-by');previewApp.use(loopback);
+ if(process.env.EVOLIX_PUSH_TEST_TRANSPORT==='true'){
+  const events=[];require('../src/services/push-transport').send=async(_subscription,payload)=>{events.push(JSON.parse(payload));return {statusCode:201};};
+  previewApp.get('/__preview/push-events',(_req,res)=>res.json({synthetic:true,realPushTransport:false,events}));
+ }
  previewApp.get('/__preview/admin',(req,res)=>{
   const user=users.get(req.query.role||'owner');if(!user)return res.status(400).send('Choose super, owner, catalogue or orders.');
   const signed=require('../src/services/storefront-session').signIn(res,user);
