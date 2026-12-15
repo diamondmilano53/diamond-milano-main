@@ -6,6 +6,7 @@
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "keep_vars": true,
+  "ai": {"binding":"AI"},
   "workers_dev": true,
   "preview_urls": false,
   "vars": {"RETAIL_API_ORIGIN": "https://diamond-milano-api.onrender.com"},

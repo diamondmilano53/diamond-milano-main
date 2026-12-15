@@ -1,3 +1,4 @@
+import {CommerceAnalytics} from '@/components/commerce-analytics';
 import {VisitCounter} from '@/components/visit-counter';import type {Metadata} from 'next';import {getCatalogue} from '@/lib/catalogue-server';import {ShopProvider} from '@/components/shop';import {Header} from '@/components/header';import {Footer} from '@/components/footer';import {CompareBar} from '@/components/product-card';import './globals.css';import './storefront.css';import './retail.css';import './gulf.css';import './motion.css';
 import {GulfWhatsApp} from '@/components/gulf-utilities';
 import {StorefrontMotion} from '@/components/storefront-motion';
@@ -7,4 +8,4 @@ import './refinement.css';
 import './dark-mode.css';
 import './motion-review.css';
 export const metadata:Metadata={metadataBase:siteOrigin,title:{default:'Diamond Milano | Watches in Kuwait',template:'%s · Diamond Milano'},description:'Shop men’s and women’s watches in Kuwait. Explore each finish, see prices in KWD and order with free delivery across Kuwait.',icons:{icon:'/brand.svg'}};
-export default async function RootLayout({children}:{children:React.ReactNode}){const catalog=await getCatalogue();return <ShopProvider catalog={catalog}><StorefrontMotion/><VisitCounter enabled={catalog.settings?.analyticsEnabled===true}/><Header/><div id="smooth-wrapper"><div id="smooth-content"><div className="smooth-header-space" aria-hidden="true"/><main id="main" tabIndex={-1}>{children}</main><Footer year={new Date().getFullYear()}/></div></div><CompareBar/><GulfWhatsApp/></ShopProvider>}
+export default async function RootLayout({children}:{children:React.ReactNode}){const catalog=await getCatalogue();return <ShopProvider catalog={catalog}><CommerceAnalytics ga4Id={process.env.GA4_MANUAL_COLLECTION_READY==='true'?process.env.GA4_MEASUREMENT_ID:undefined}/><StorefrontMotion/><VisitCounter enabled={catalog.settings?.analyticsEnabled===true}/><Header/><div id="smooth-wrapper"><div id="smooth-content"><div className="smooth-header-space" aria-hidden="true"/><main id="main" tabIndex={-1}>{children}</main><Footer year={new Date().getFullYear()}/></div></div><CompareBar/><GulfWhatsApp/></ShopProvider>}

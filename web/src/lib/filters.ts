@@ -1,6 +1,6 @@
 import {brandLabel,genderOf,matchesAudience,productTitle,modelSearchNames,specificationValue,type Watch,type Variant,type Finish} from './catalogue';
-export type Filters={q:string;gender:string;brand:string;collection:string;category:string;movement:string;colour:string;strap:string;material:string;size:string;min:string;max:string;edit:string;sort:string};
-export const emptyFilters:Filters={q:'',gender:'',brand:'',collection:'',category:'',movement:'',colour:'',strap:'',material:'',size:'',min:'',max:'',edit:'',sort:'featured'};
+export type Filters={q:string;gender:string;brand:string;collection:string;category:string;movement:string;colour:string;strap:string;material:string;size:string;availability:string;min:string;max:string;edit:string;sort:string};
+export const emptyFilters:Filters={q:'',gender:'',brand:'',collection:'',category:'',movement:'',colour:'',strap:'',material:'',size:'',availability:'',min:'',max:'',edit:'',sort:'featured'};
 // Model browsing follows canonical product identities, independent of edition,
 // audience or finish. All filtered variants remain selectable within that card.
 export function groupModels(rows:Finish[]):Finish[][] {
@@ -15,6 +15,7 @@ export function shoppingFilters(filters:Filters) {
   const result={...filters};
   for(const key of ['movement','material','size','strap'] as const)if(/^(unconfirmed|unknown|review|to confirm|confirm with store|material to confirm|size to confirm)$/i.test(result[key].trim()))result[key]='';
   if(result.gender==='review')result.gender='';
+  if(!['','in-stock','out-of-stock'].includes(result.availability))result.availability='';
   return result;
 }
 const colours=['Black','Blue','Green','Pink','Red','White','Ivory','Grey','Brown','Champagne','Purple','Gold','Silver','Yellow'];
@@ -60,7 +61,9 @@ export function filteredFinishes(products:Watch[], f:Filters, ignorePrice=false)
         ||(f.strap&&specs.bandStyle!==f.strap&&specificationValue(variant,'strapMaterial')!==f.strap)
         ||(f.material&&specificationValue(variant,'strapMaterial')!==f.material)
         ||(f.size&&specificationValue(variant,'caseDimensions')!==f.size))return;
-      if(variant.active===false || (audience&&!matchesAudience(watch,variant,audience)) || (additionalAudience&&!matchesAudience(watch,variant,additionalAudience)) || (brand&&variant.brand!==brand)
+      const outOfStock=variant.stock===0||watch.stockStatus==='OUT_OF_STOCK';
+      const inStock=!outOfStock&&(variant.stock!=null?variant.stock>0:watch.stockStatus==='IN_STOCK');
+      if(variant.active===false || (f.availability==='in-stock'&&!inStock) || (f.availability==='out-of-stock'&&!outOfStock) || (audience&&!matchesAudience(watch,variant,audience)) || (additionalAudience&&!matchesAudience(watch,variant,additionalAudience)) || (brand&&variant.brand!==brand)
         || (f.colour&&dialColour(watch,variant)!==f.colour)
         || (f.category==='Gold'&&!/gold/i.test(variant.dial[0]))
         || (usePrice&&(variant.price==null || (f.min&&Number(variant.price)<Number(f.min)) || (f.max&&Number(variant.price)>Number(f.max))))) return;

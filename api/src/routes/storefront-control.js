@@ -3,6 +3,7 @@ const {listingInventory,totals}=require('../services/storefront-inventory');
 const tabs=req=>require('../services/storefront-staff').account(req.admin).tabs;
 const access=tab=>(req,res,next)=>tabs(req).includes(tab)?next():next(Object.assign(Error('Permission denied.'),{status:403}));
 router.use(require('./admin-reporting'));
+router.use(require('./admin-translation'));
 router.use(require('./admin-operations'));
 router.use('/catalogue-workspace',require('./catalogue-workspace'));
 router.get('/overview',access('dashboard'),async(req,res)=>{

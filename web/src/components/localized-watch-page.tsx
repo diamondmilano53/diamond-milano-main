@@ -32,6 +32,7 @@ export async function watchMetadata(props: WatchPageProps, arabic: boolean): Pro
   return {
     title: { absolute: title }, description, alternates: { canonical: url, languages },
     openGraph: { title, description, url, locale: arabic ? 'ar_KW' : 'en_KW', alternateLocale: arabic ? 'en_KW' : 'ar_KW', images: images.slice(0, 1).map(image => ({ url: image, alt: name })) },
+    twitter: { card: 'summary_large_image', title, description, images: images.slice(0, 1).map(image => ({ url: image, alt: name })) },
   };
 }
 
@@ -53,5 +54,5 @@ export async function localizedWatchPage(props: WatchPageProps, arabic: boolean)
       shippingDetails: { '@type': 'OfferShippingDetails', shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'KW' }, shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'KWD' } },
     } } : {}),
   };
-  return <><StructuredData value={product}/><WatchDetail key={variant.sku} watch={watch} initialVariant={index}/></>;
+  return <><StructuredData value={product}/><WatchDetail key={watch.id} watch={watch} initialVariant={index}/></>;
 }

@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import ts from '../web/node_modules/typescript/lib/typescript.js';
+const module={exports:{}};
+const source=readFileSync(new URL('../web/src/lib/recently-viewed.ts',import.meta.url),'utf8');
+new Function('module','exports',ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText)(module,module.exports);
+const {rememberFinish,parseRecentHistory,recentHistoryLimit}=module.exports;
+const blue={productId:'juste',sku:'DM-002-01'},green={productId:'juste',sku:'DM-002-03'};
+assert.deepEqual(parseRecentHistory(null),[]);
+for(const invalid of ['{','null','{}','false','"test"',' '.repeat(8001)])assert.deepEqual(parseRecentHistory(invalid),[]);
+assert.deepEqual(parseRecentHistory(JSON.stringify([blue,blue,green,null,{sku:'DM-002-01'},{productId:'bad/id',sku:'DM-002-01'}])),[blue,green]);
+assert.deepEqual(rememberFinish([blue,green],green),[green,blue]);
+assert.deepEqual(rememberFinish([blue],{productId:'x',sku:'bad sku'}),[blue]);
+const rows=Array.from({length:20},(_,i)=>({productId:'juste',sku:'DM-002-'+String(i+1).padStart(2,'0')}));
+assert.equal(parseRecentHistory(JSON.stringify(rows)).length,recentHistoryLimit);
+assert.equal(rememberFinish(rows,blue).length,recentHistoryLimit);
+assert.deepEqual(parseRecentHistory(JSON.stringify([{...blue,name:'Old name',price:'0.001',image:'/wrong.webp'}])),[blue]);
+console.log('PASS recently viewed stores exact finishes only, preserves colour distinctions, deduplicates, caps history and tolerates invalid storage.');

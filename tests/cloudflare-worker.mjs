@@ -15,7 +15,9 @@ const next = {fetch: async () => new Response('storefront')};
 const aliases = {'/media/watch-one':'catalogue/watch-one.webp'};
 const source = await readFile(new URL('../web/worker.mjs', import.meta.url), 'utf8');
 const module = new SourceTextModule(source, {context});
-await module.link(specifier => specifier === 'node:crypto' ? new SyntheticModule(['timingSafeEqual'],function() {
+const translationModule=new SourceTextModule(await readFile(new URL('../web/translation-worker.mjs',import.meta.url),'utf8'),{context});
+await translationModule.link(()=>new SyntheticModule(['timingSafeEqual'],function(){this.setExport('timingSafeEqual',timingSafeEqual);},{context}));
+await module.link(specifier => specifier.endsWith('translation-worker.mjs') ? translationModule : specifier === 'node:crypto' ? new SyntheticModule(['timingSafeEqual'],function() {
   this.setExport('timingSafeEqual',timingSafeEqual);
 },{context}) : new SyntheticModule(['default'], function() {
   this.setExport('default', specifier.endsWith('worker.js') ? next : aliases);
@@ -93,3 +95,10 @@ assert.equal((await fetch(original,{method:'DELETE',headers:auth})).status,204);
 assert.equal((await fetch(original.replace('.png','.svg'),{method:'PUT',headers:auth,body:'svg'})).status,404);
 const beforePublicRead=requests.length;assert.equal(await(await fetch('/private/media-originals/'+'c'.repeat(64)+'.png')).text(),'storefront');assert.equal(requests.length,beforePublicRead);
 console.log('Cloudflare image routing, conditional requests, checkout proxy and secure-cookie checks passed.');
+assert.equal((await fetch('/__translate',{method:'POST',body:'{}'})).status,403);
+assert.equal((await fetch('/__translate',{method:'POST',headers:auth,body:JSON.stringify({texts:['Blue']})})).status,503);
+let inferenceCalls=0;
+const aiEnv={...env,AI:{run:async(model,body)=>{inferenceCalls++;assert.equal(model,'@cf/meta/llama-3.3-70b-instruct-fp8-fast');assert.equal(body.temperature,0);assert.equal(body.response_format.type,'json_object');return {response:JSON.stringify({arabic:'ساعة زرقاء'})};}}};
+const translated=await fetch('/__translate',{method:'POST',headers:auth,body:JSON.stringify({texts:['A blue watch']})},aiEnv);assert.equal(translated.status,200);assert.deepEqual((await translated.json()).translations,['ساعة زرقاء']);assert.match(translated.headers.get('Cache-Control'),/no-store/);
+assert.equal((await fetch('/__translate',{method:'POST',headers:auth,body:JSON.stringify({texts:['x'.repeat(1201)]})},aiEnv)).status,400);assert.equal(inferenceCalls,1);
+console.log('Authenticated Arabic translation gateway, validation and unavailable-provider checks passed.');

@@ -96,6 +96,7 @@
  }
  function addEditorNavigation(parent){
   const editor=parent.querySelector('#product-editor .editor');if(!editor)return;const nav=node('nav','dmcat-editor-nav');nav.setAttribute('aria-label','Product editor sections');
+  if(editor.classList.contains('dml-editor'))return;
   const targets=[['Basics','#product-name'],['Colours & stock','#variant-select'],['Media & A+','.gallery'],['Languages','.form-grid textarea'],['Visibility / preview','#product-published']];
   for(const [label,selector] of targets)nav.append(button(label,()=>editor.querySelector(selector)?.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})));
   const preview=node('a','button secondary','Preview exact finish ↗');preview.href='/watches/'+draft.slug+'?sku='+encodeURIComponent(draft.variants[selectedVariant]?.sku||'');preview.target='_blank';preview.rel='noopener';nav.append(preview);editor.prepend(nav);

@@ -60,7 +60,7 @@ export function Checkout(){
  },[]);
  const lines=cart.map(line=>({line,watch:catalog.products.find(p=>p.id===line.productId)}));
  const subtotal=subtotalLabel(lines.map(({line,watch})=>({price:watch?.variants[line.variant]?.price,quantity:line.quantity})),arabic);
- const usable=lines.length>0&&lines.every(({line,watch})=>{const finish=watch?.variants[line.variant];return finish&&finish.active!==false&&(finish.stock==null||finish.stock>=line.quantity)});
+ const usable=lines.length>0&&lines.every(({line,watch})=>{const finish=watch?.variants[line.variant];return watch?.published!==false&&watch?.stockStatus!=='OUT_OF_STOCK'&&finish&&finish.active!==false&&(finish.stock==null||finish.stock>=line.quantity)});
  return <div className="container checkout-page">
   <header className="page-heading"><h1>{complete?t('Order request saved','تم حفظ طلبك'):t('Checkout','إتمام الطلب')}</h1><p>{complete?t('Your order request is saved. Send the message below to arrange payment and delivery.','حُفظ طلبك. أرسل الرسالة أدناه لترتيب الدفع والتوصيل.'):t('Enter your contact and delivery details. Our team will confirm your selection and arrange payment on WhatsApp.','أدخل بيانات التواصل والتوصيل. يؤكّد فريقنا اختيارك ويرتّب الدفع عبر واتساب.')}</p></header>
   {complete?<section className="checkout-complete">

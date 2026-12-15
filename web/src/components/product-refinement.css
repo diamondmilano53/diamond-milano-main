@@ -29,9 +29,7 @@
 .product-page-refined .finish-options>button {width:50px;height:60px;background:white}
 .product-page-refined .purchase-row {margin-top:10px}
 .product-page-refined .primary-purchase {min-height:50px}
-.product-order-explanation {margin-block:18px 20px;padding:15px 16px;background:var(--soft);border:1px solid var(--line);border-radius:3px;font-size:13px;line-height:1.7;color:var(--muted)}
-.product-order-explanation p+p {margin-top:7px}
-.product-order-explanation .product-availability {color:var(--accent);font-weight:600}
+.product-stock-status {margin-top:12px;font-size:13px;font-weight:500;color:var(--accent)}
 .product-page-refined .product-secondary-actions {font-size:12px;flex-wrap:wrap}
 .product-page-refined .specifications {margin-top:22px}
 .product-page-refined .specifications summary {min-height:48px}
@@ -57,7 +55,6 @@
  .product-page-refined .product-main-photo img {padding:14px}
  .product-page-refined .product-editions {margin-bottom:20px}
  .product-page-refined .finish-options {margin-bottom:20px}
- .product-page-refined .product-order-explanation {font-size:13px}
  .product-page-refined .detail-studies {gap:18px}
  .product-page-refined .finish-aplus {padding-top:28px}
  .product-page-refined .specifications {margin-top:18px}

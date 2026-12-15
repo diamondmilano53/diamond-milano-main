@@ -227,10 +227,11 @@
     dialog.addEventListener('close', () => dialog.remove(), {once: true}); document.body.append(dialog); dialog.showModal();
     return {dialog, body, close: () => dialog.close()};
   }
-  function confirmAction({title, description, confirmLabel, onConfirm, destructive = false, returnFocus} = {}) {
+  function confirmAction({title, description, content, confirmLabel, onConfirm, destructive = false, returnFocus} = {}) {
     return new Promise(resolve => {
       const actions = make('div', 'dmux-dialog-actions');
       const result = drawer({title: title || text('Confirm action', 'تأكيد الإجراء'), description, content: actions, returnFocus, className: 'dmux-confirm'});
+      if(content instanceof Node)result.body.prepend(content);
       let confirmed = false;
       const cancel = button('button secondary', text('Cancel', 'إلغاء'), () => result.close());
       const submit = button('button' + (destructive ? ' danger' : ''), confirmLabel || text('Confirm', 'تأكيد'), async () => {

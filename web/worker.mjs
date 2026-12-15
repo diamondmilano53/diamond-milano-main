@@ -1,6 +1,7 @@
 import next from './.open-next/worker.js';
 import aliases from './.open-next/media-aliases.json';
 import {timingSafeEqual} from 'node:crypto';
+import {translationRequest} from './translation-worker.mjs';
 
 async function mediaService(request, env) {
   if (!env.R2_GATEWAY_SECRET) return new Response(null,{status:503});
@@ -63,6 +64,7 @@ async function imageResponse(request, bucket, key) {
 const worker = {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === '/__translate') return translationRequest(request,env);
     if (url.pathname.startsWith('/__media/')) return mediaService(request,env);
     const key = imageKey(url.pathname);
     if (key) return imageResponse(request, env.WATCH_IMAGES, key);
