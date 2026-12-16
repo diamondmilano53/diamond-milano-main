@@ -2,10 +2,11 @@
 import Link from 'next/link';
 import {useShop} from './shop';
 import {guideHref,type GuideSummary} from '@/lib/guide-links';
+import {guidePublicationDate} from '@/data/editorial-metadata';
 
 export function GuideCards({guides}:{guides:GuideSummary[]}){
  const{arabic}=useShop(),lang=Number(arabic);
- return <div className="buying-guide-cards">{guides.map(guide=><article key={guide.slug}><h3 id={'guide-'+guide.slug}><Link href={guideHref(guide.slug,arabic)}>{guide.title[lang]}</Link></h3><p>{guide.description[lang]}</p></article>)}</div>;
+ return <div className="buying-guide-cards">{guides.map(guide=><div className="buying-guide-card" key={guide.slug}><h3 id={'guide-'+guide.slug}><Link href={guideHref(guide.slug,arabic)}>{guide.title[lang]}</Link></h3><p>{guide.description[lang]}</p><p className="guide-card-meta"><span className="guide-card-author">{arabic?'إعداد ':'By '}<Link href="/our-story" rel="author">{arabic?'دايموند ميلانو':'Diamond Milano'}</Link></span>{' · '}<time dateTime={guidePublicationDate}>{new Intl.DateTimeFormat(arabic?'ar-KW':'en-GB',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(guidePublicationDate+'T12:00:00Z'))}</time></p></div>)}</div>;
 }
 export function HomeWatchGuides({guides}:{guides:GuideSummary[]}){
  const{t,arabic,catalog}=useShop();

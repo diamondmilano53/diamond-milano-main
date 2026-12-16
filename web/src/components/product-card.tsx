@@ -25,9 +25,9 @@ export function ProductCard({watch,onWrist=false,variantIndex,choices,headingIdP
   function choiceLabel(i:number){
     const finish=watch.variants[i];
     const edition=finish.edition?.[Number(arabic)];
-    return [productTitle(watch,finish,arabic),edition,finish.dial[Number(arabic)],finish.sku].filter(Boolean).join(' · ');
+    return [edition,finish.dial[Number(arabic)],finish.sku].filter(Boolean).join(' · ');
   }
-  return <article className="product-card" data-sku={variant.sku} data-model={watch.id}>
+  return <div className="product-card" data-sku={variant.sku} data-model={watch.id}>
     <div className="product-card-image">
       <Link href={link} prefetch={false} aria-label={t('View ','اعرض ')+name}>
         <Image className={wrist&&onWrist?'card-editorial-photo':'card-product-photo'} src={wrist&&onWrist?wrist:photo} alt={name} fill sizes={sizes} unoptimized/>
@@ -46,7 +46,7 @@ export function ProductCard({watch,onWrist=false,variantIndex,choices,headingIdP
     <Link className="card-view-link" href={link} prefetch={false} aria-label={t('View watch: ','اعرض الساعة: ')+name}>
       {t('View watch','اعرض الساعة')}<Icon name="arrow" size={15}/>
     </Link>
-  </article>;
+  </div>;
 }
 export function CompareBar() {
   const {catalog,compare,toggleCompare,t,arabic}=useShop();

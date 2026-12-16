@@ -1,7 +1,7 @@
 import type {Pair} from '@/lib/catalogue';
 
 export type BuyingGuide={slug:string;title:Pair;description:Pair;intro:Pair;models:string[];sections:{id:string;heading:Pair;paragraphs:Pair[];steps?:Pair[]}[];questions:{question:Pair;answer:Pair}[]};
-export const guidePublicationDate='2026-12-16';
+export {guidePublicationDate} from './editorial-metadata';
 export const buyingGuides:BuyingGuide[]=[
  {
   slug:'justdate-watches-kuwait',

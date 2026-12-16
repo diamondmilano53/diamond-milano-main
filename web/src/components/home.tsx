@@ -55,10 +55,10 @@ export function Home({guideLinks=[]}:{guideLinks?:GuideSummary[]}) {
     <SidewaysSignature/>
     <ScrollWatchStory/>
 
-    {features.length>0&&<section id="collection-features" className="container collection-features" data-motion-effect="stacking-cards" aria-label={t('Explore the collections','استكشف المجموعات')}>{features.map(feature=><article key={feature.collection} data-motion-track="zoom" data-motion-effect="3d-card-zoom" className={'collection-poster tone-'+feature.tone}>
+    {features.length>0&&<section id="collection-features" className="container collection-features" data-motion-effect="stacking-cards" aria-label={t('Explore the collections','استكشف المجموعات')}>{features.map(feature=><section aria-labelledby={'collection-'+feature.collection.toLowerCase().replaceAll(' ','-')} key={feature.collection} data-motion-track="zoom" data-motion-effect="3d-card-zoom" className={'collection-poster tone-'+feature.tone}>
       <div className="collection-poster-art"><Image src={feature.image} alt={productTitle(feature.row.watch,feature.row.variant,arabic)+' · '+feature.row.variant.dial[lang]} width={feature.width} height={feature.height} sizes="(max-width:700px) 94vw, 46vw" unoptimized/></div>
       <div className="collection-poster-copy"><p className="eyebrow">{collectionNames[feature.collection][lang]}</p><h2 id={'collection-'+feature.collection.toLowerCase().replaceAll(' ','-')}>{feature.title[lang]}</h2><Link className="text-link" href={feature.href}>{feature.cta[lang]}<Icon name="arrow" size={17}/></Link></div>
-    </article>)}</section>}
+    </section>)}</section>}
     <ArcWatchCarousel/>
 
     {bands.length>0&&<section className="container section price-band-section"><div className="section-heading"><h2 id="watch-price-ranges">{t('Find your price range','اختر نطاق السعر')}</h2></div><div className="price-band-grid">{bands.map(band=><Link className="price-band" href={'/collection?min='+band.min+'&max='+band.max} key={band.min}><bdi>KWD {band.min} – {band.max}</bdi><Icon name="arrow" size={18}/></Link>)}</div></section>}

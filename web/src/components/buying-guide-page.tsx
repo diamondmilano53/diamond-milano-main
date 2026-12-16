@@ -1,6 +1,7 @@
 import type {Metadata} from 'next';
 import Link from 'next/link';
 import {homePath} from '@/lib/homepage';
+import {guideModifiedDate} from '@/data/editorial-metadata';
 import Image from 'next/image';
 import {notFound} from 'next/navigation';
 import {buyingGuides,guidePublicationDate} from '@/data/buying-guides';
@@ -15,12 +16,12 @@ export type GuidePageProps={params:Promise<{slug:string}>};
 async function selection({params}:GuidePageProps){const{slug}=await params,guide=buyingGuides.find(g=>g.slug===slug);if(!guide)notFound();return guide;}
 export async function buyingGuideMetadata(props:GuidePageProps,arabic=false):Promise<Metadata>{
  const guide=await selection(props),lang=Number(arabic),en=absoluteUrl(guideHref(guide.slug)),ar=absoluteUrl(guideHref(guide.slug,true)),url=arabic?ar:en;
- return{title:guide.title[lang],description:guide.description[lang],alternates:{canonical:url,languages:{'en-KW':en,'ar-KW':ar,'x-default':en}},openGraph:{type:'article',title:guide.title[lang],description:guide.description[lang],url,locale:arabic?'ar_KW':'en_KW',publishedTime:guidePublicationDate}};
+ return{title:guide.title[lang],description:guide.description[lang],alternates:{canonical:url,languages:{'en-KW':en,'ar-KW':ar,'x-default':en}},openGraph:{type:'article',title:guide.title[lang],description:guide.description[lang],url,locale:arabic?'ar_KW':'en_KW',publishedTime:guidePublicationDate,modifiedTime:guideModifiedDate}};
 }
 export async function BuyingGuidePage(props:GuidePageProps,arabic=false){
  const[guide,catalog]=await Promise.all([selection(props),getCatalogue()]),lang=Number(arabic),t=(en:string,ar:string)=>arabic?ar:en;
  const watches=catalog.products.filter(p=>p.published!==false&&guide.models.includes(p.sku)&&p.variants.some(v=>v.active!==false)),hero=watches[0],image=hero?watchImage(catalog,hero):undefined,url=absoluteUrl(guideHref(guide.slug,arabic));
- const article={'@type':'BlogPosting','@id':url+'#article',url,mainEntityOfPage:url,headline:guide.title[lang],description:guide.description[lang],inLanguage:arabic?'ar-KW':'en-KW',datePublished:guidePublicationDate,author:{'@id':absoluteUrl('/contact#store')},publisher:{'@id':absoluteUrl('/contact#store')},...(image?{image:[absoluteUrl(image)]}:{})};
+ const article={'@type':'BlogPosting','@id':url+'#article',url,mainEntityOfPage:url,headline:guide.title[lang],description:guide.description[lang],inLanguage:arabic?'ar-KW':'en-KW',datePublished:guidePublicationDate,dateModified:guideModifiedDate,author:{'@id':absoluteUrl('/contact#store')},publisher:{'@id':absoluteUrl('/contact#store')},...(image?{image:[absoluteUrl(image)]}:{})};
  const crumbs={'@type':'BreadcrumbList',itemListElement:[{name:t('Home','الرئيسية'),item:absoluteUrl(homePath(arabic))},{name:t('Watch journal','مجلة الساعات'),item:absoluteUrl('/magazine')},{name:guide.title[lang],item:url}].map((item,index)=>({'@type':'ListItem',position:index+1,...item}))};
  return <article className="container buying-guide-page" lang={arabic?'ar':'en'} dir={arabic?'rtl':'ltr'}>
   <StructuredData value={{'@context':'https://schema.org','@graph':[storeSchema(),article,crumbs]}}/>
