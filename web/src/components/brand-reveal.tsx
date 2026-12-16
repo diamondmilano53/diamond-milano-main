@@ -1,5 +1,4 @@
 'use client';
-import Image from 'next/image';
 import {useEffect, useId, useRef} from 'react';
 import {motionDisabled} from '@/lib/motion-review';
 
@@ -9,7 +8,7 @@ export function BrandReveal({skipLabel}: {skipLabel: string}) {
   const root = useRef<HTMLDialogElement>(null);
   const aperture = useRef<SVGGElement>(null);
   const cover = useRef<SVGRectElement>(null);
-  const signature = useRef<HTMLImageElement>(null);
+  const signature = useRef<SVGSVGElement>(null);
   const dismiss = useRef<() => void>(() => {});
   const id = useId().replaceAll(':', '');
 
@@ -67,7 +66,9 @@ export function BrandReveal({skipLabel}: {skipLabel: string}) {
       </defs>
       <rect ref={cover} width="100%" height="100%" fill="#f7f4ee" fillOpacity=".82" mask={'url(#' + id + '-mask)'}/>
     </svg>
-    <Image ref={signature} className="brand-reveal-signature" src="/brand.svg" alt="" width={265} height={108} preload/>
+    <svg ref={signature} className="brand-reveal-signature" width="265" height="108" viewBox="0 0 265 108" aria-hidden="true">
+      <image href="/brand.svg" width="265" height="108"/>
+    </svg>
     <button type="button" className="brand-reveal-skip" onClick={() => dismiss.current()}>{skipLabel} ↗</button>
   </dialog>;
 }
