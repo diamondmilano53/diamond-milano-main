@@ -63,13 +63,13 @@ html[dir=rtl] .gulf-ticker-track{animation-name:gulf-ticker-rtl}
 .gulf-campaign{height:clamp(510px,41.667vw,680px)}
 .gulf-campaign .hero-copy{height:calc(100% - 46px)}
 .gulf-campaign .hero-copy h1{font-family:var(--editorial);font-size:clamp(56px,5.6vw,86px);font-weight:400;line-height:1.1;max-width:10.5ch;letter-spacing:-.025em}
-.gulf-campaign .hero-copy>p:not(.eyebrow){font-size:16px}
+.gulf-campaign .hero-copy>.hero-summary{font-size:16px}
 .gulf-campaign .hero-copy .hero-shop-button{border-radius:6px;font-size:13px}
 .gulf-campaign .hero-art img{object-position:74% center}
 .gulf-campaign.campaign-light{background:#fff;color:var(--ink)}
 .campaign-watch .hero-art{width:50%;left:auto;right:0}
 .campaign-watch .hero-art img{object-fit:contain;object-position:center}
-.campaign-light .hero-copy h1,.campaign-light .hero-copy .eyebrow,.campaign-light .hero-copy>p:not(.eyebrow){color:var(--ink)}
+.campaign-light .hero-copy h1,.campaign-light .hero-copy .eyebrow,.campaign-light .hero-copy>.hero-summary{color:var(--ink)}
 .campaign-light .hero-copy .hero-shop-button{background:var(--accent);color:#fff;border-color:var(--accent)}
 .campaign-navy{background:#08162b}
 .campaign-navy .hero-art{width:58%;left:auto;right:0}
@@ -150,14 +150,14 @@ html.gulf-mode[dir=rtl] .gulf-ticker-track span{letter-spacing:0;font-size:12px}
  .gulf-campaign .hero-art img{object-position:center}
  .gulf-campaign .hero-copy{padding:25px 24px 0;width:100%;height:auto}
  .gulf-campaign .hero-copy h1{font-size:43px;line-height:1.1;max-width:10.5ch;margin-top:9px}
- .gulf-campaign .hero-copy>p:not(.eyebrow){font-size:13px;margin-top:11px;line-height:1.65}
+ .gulf-campaign .hero-copy>.hero-summary{font-size:13px;margin-top:11px;line-height:1.65}
  .gulf-campaign .hero-copy .hero-shop-button{margin-top:16px;font-size:12px;min-height:44px}
  .campaign-watch .hero-art,.campaign-navy .hero-art{top:42%;height:calc(58% - 52px);width:100%;left:0;right:0}
  .campaign-watch .hero-art img{object-fit:contain}
  .campaign-navy .hero-art img{object-position:right center;object-fit:cover}
  html.gulf-mode[dir=rtl] .gulf-campaign .hero-copy{margin:0;padding:25px 24px 0}
  html.gulf-mode[dir=rtl] .gulf-campaign .hero-copy h1{font-size:34px;line-height:1.35;max-width:13ch}
- html.gulf-mode[dir=rtl] .gulf-campaign .hero-copy>p:not(.eyebrow){font-size:13px;line-height:1.7;max-width:32ch}
+ html.gulf-mode[dir=rtl] .gulf-campaign .hero-copy>.hero-summary{font-size:13px;line-height:1.7;max-width:32ch}
  html.gulf-mode[dir=rtl] .campaign-forest .hero-art img{object-position:center}
  .service-strip{margin-bottom:26px;padding-block:26px}
  .service-strip h3{font-size:13px}
@@ -282,7 +282,7 @@ html.gulf-mode[dir=rtl] .time-me-trio .time-me-copy h2{font-size:clamp(27px,4vw,
 .gulf-campaign.campaign-ivory .hero-copy{position:relative;z-index:2;width:47%;height:100%;padding:0 0 0 var(--gutter);background:transparent;justify-content:center;align-items:flex-start}
 .gulf-campaign.campaign-ivory .hero-copy .eyebrow{font-size:10px;letter-spacing:.16em;color:#4c6051;margin:0}
 .gulf-campaign.campaign-ivory .hero-copy h1{font-size:clamp(42px,5.6vw,90px);line-height:1.05;max-width:12ch;margin:18px 0 0;color:#17382a}
-.gulf-campaign.campaign-ivory .hero-copy>p:not(.eyebrow){font-size:14px;line-height:1.65;color:#4c6051;max-width:29ch;margin:20px 0 0}
+.gulf-campaign.campaign-ivory .hero-copy>.hero-summary{font-size:14px;line-height:1.65;color:#4c6051;max-width:29ch;margin:20px 0 0}
 .gulf-campaign.campaign-ivory .hero-shop-button{margin-top:26px;min-height:50px;border-radius:4px;background:#17382a;color:white;border-color:#17382a}
 html[dir=rtl] .gulf-campaign.campaign-ivory .hero-copy{padding:0 var(--gutter) 0 0}
 @media(max-width:700px){
@@ -290,7 +290,7 @@ html[dir=rtl] .gulf-campaign.campaign-ivory .hero-copy{padding:0 var(--gutter) 0
  .gulf-campaign.campaign-ivory .hero-copy,html[dir=rtl] .gulf-campaign.campaign-ivory .hero-copy{position:absolute;inset-block-start:20px;inset-inline:24px;padding:0;width:auto;height:auto;justify-content:flex-start}
  .gulf-campaign.campaign-ivory .hero-copy .eyebrow{font-size:9px}
  .gulf-campaign.campaign-ivory .hero-copy h1{font-size:44px;line-height:1.04;margin:10px 0 0;max-width:none}
- .gulf-campaign.campaign-ivory .hero-copy>p:not(.eyebrow){font-size:12px;line-height:1.5;max-width:28ch;margin:10px 0 0}
+ .gulf-campaign.campaign-ivory .hero-copy>.hero-summary{font-size:12px;line-height:1.5;max-width:28ch;margin:10px 0 0}
  .gulf-campaign.campaign-ivory .hero-shop-button{margin-top:14px;min-height:44px;padding:0 21px;font-size:11px}
  html[dir=rtl] .gulf-campaign.campaign-ivory .hero-copy h1{font-size:40px;line-height:1.2}
 }
@@ -334,7 +334,7 @@ html[dir=rtl]:has(.site-header[data-home-overlay=true]) .campaign-ivory .hero-ar
  html:has(.site-header[data-home-overlay=true]) .campaign-ivory .hero-copy h1{font-size:48px;line-height:1.05}
 }
 @media(max-width:700px) and (max-height:800px){
- html:has(.site-header[data-home-overlay=true]) .campaign-ivory .hero-copy .eyebrow,html:has(.site-header[data-home-overlay=true]) .campaign-ivory .hero-copy>p:not(.eyebrow){display:none}
+ html:has(.site-header[data-home-overlay=true]) .campaign-ivory .hero-copy .eyebrow,html:has(.site-header[data-home-overlay=true]) .campaign-ivory .hero-copy>.hero-summary{display:none}
  html:has(.site-header[data-home-overlay=true]) .campaign-ivory .hero-copy h1{font-size:32px;line-height:1.05;margin-top:0}
  html[dir=rtl]:has(.site-header[data-home-overlay=true]) .campaign-ivory .hero-copy h1{font-size:30px;line-height:1.2}
  html:has(.site-header[data-home-overlay=true]) .campaign-ivory .hero-shop-button{min-height:40px;margin-top:10px}

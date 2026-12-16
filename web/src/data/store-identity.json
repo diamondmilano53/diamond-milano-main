@@ -17,5 +17,10 @@
   "customerCare": {
     "name": "Murtaza",
     "whatsapp": "+96595536453"
-  }
+  },
+  "openingHours": {
+    "alwaysOpen": true,
+    "confirmedOn": "2026-12-16"
+  },
+  "websiteFirstPublished": "2026-12-11"
 }

@@ -7,14 +7,16 @@
     "build": "next build",
     "build:cloudflare": "opennextjs-cloudflare build && node scripts/cloudflare-assets.mjs",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "prebuild": "node scripts/image-media-keys.mjs"
   },
   "dependencies": {
     "gsap": "3.15.1",
     "libphonenumber-js": "1.13.18",
     "next": "16.5.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "use-webmcp-tool": "0.5.0"
   },
   "devDependencies": {
     "@opennextjs/cloudflare": "1.21.0",

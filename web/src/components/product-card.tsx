@@ -36,8 +36,8 @@ export function ProductCard({watch,onWrist=false,variantIndex,choices,headingIdP
       <button className={'icon-button card-wish '+(saved?'is-active':'')} aria-label={(saved?t('Remove from wishlist: ','أزل من المفضّلة: '):t('Save to wishlist: ','أضف للمفضّلة: '))+name} aria-pressed={saved} onClick={()=>toggleWishlist(key)}><Icon name="heart" size={18}/></button>
     </div>
     <Link className="product-card-copy" aria-label={t('View ','اعرض ')+name} href={link} prefetch={false}>
-      <p className="eyebrow card-brand" aria-hidden={brand?undefined:true}>{brand||'\u00a0'}</p>
-      <h3 id={headingIdPrefix+'-'+variant.sku}>{modelName}</h3><p className="card-edition" aria-hidden={edition?undefined:true}>{edition||'\u00a0'}</p><p className="product-card-finish">{finish}</p>
+      <span className="eyebrow card-brand" aria-hidden={brand?undefined:true}>{brand||'\u00a0'}</span>
+      <h3 id={headingIdPrefix+'-'+variant.sku}>{modelName}</h3><span className="card-edition" aria-hidden={edition?undefined:true}>{edition||'\u00a0'}</span><span className="product-card-finish">{finish}</span>
     </Link>
     <div className="card-pricing"><strong><bdi>{priceLabel(variant,arabic)}</bdi></strong><button className="compare-button" aria-label={t('Compare ','قارن ')+name} title={t('Compare','قارن')} aria-pressed={compared} onClick={()=>toggleCompare(key)}><Icon name="compare" size={17}/></button></div>
     {choices&&choices.length>1&&<div className="card-swatches">{choices.slice(0,2).map(i=><button key={watch.variants[i].sku} aria-label={watch.variants[i].dial[Number(arabic)]+' · '+watch.variants[i].sku} aria-pressed={index===i} onClick={()=>setChosen(i)}><Image src={catalog.details[watch.variants[i].images[0]]?.cardImage||watchImage(catalog,watch,i)} width={28} height={32} alt="" unoptimized/></button>)}<label className="card-finish-select"><span>{finishCount(choices.length,arabic)}</span><Icon name="chevron" size={12}/><select value={index} aria-label={t('Choose finish for ','اختر لون ')+title} onChange={e=>setChosen(Number(e.target.value))}>

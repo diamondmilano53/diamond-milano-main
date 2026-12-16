@@ -94,6 +94,6 @@ export function CampaignHero(){
    <source srcSet={'/editorial/'+desktop+'-1200.webp 1200w, /editorial/'+desktop+'.webp 2400w'} sizes="100vw"/>
    <img src={'/editorial/'+desktop+'.webp'} alt={alt} width="2400" height="1100" fetchPriority="high"/>
   </picture>:<Image src={override|| (active.id==='time-me'?'/editorial/time-me-dm00102-macro-v2.webp':catalog.images[active.key])} alt={alt} fill sizes={active.tone==='light'?'50vw':'100vw'} unoptimized/>}</div>
-  <div className="hero-copy"><p className="eyebrow">{active.eyebrow[lang]}</p><h1 id="watches-in-kuwait">{active.id==='datejust'?<>{content?.heroTitle?.[lang]||t('Watches in Kuwait.','ساعات في الكويت.')}<br/>{' '}{content?.heroAccent?.[lang]||t('Diamond Milano.','دايموند ميلانو.')}</>:title}</h1><p>{copy}</p><Link className="button hero-shop-button" href={active.href}>{active.cta[lang]}<Icon name="arrow" size={18}/></Link></div>
+  <div className="hero-copy"><span className="eyebrow">{active.eyebrow[lang]}</span><h1 id="watches-in-kuwait">{active.id==='datejust'?<>{content?.heroTitle?.[lang]||t('Watches in Kuwait.','ساعات في الكويت.')}<br/>{' '}{content?.heroAccent?.[lang]||t('Diamond Milano.','دايموند ميلانو.')}</>:title}</h1><span className="hero-summary">{copy}</span><Link className="button hero-shop-button" href={active.href}>{active.cta[lang]}<Icon name="arrow" size={18}/></Link></div>
  </section>;
 }

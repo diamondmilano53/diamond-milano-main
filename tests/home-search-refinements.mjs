@@ -17,7 +17,7 @@ try{
   assert.ok(html.includes('free-delivery-kuwait')&&html.includes('watch-payment-kuwait')&&html.includes('watch-cost-kuwait'));assert.ok(html.includes('<dl>'));
   assert.ok(!html.includes('No watches match.'));assert.ok(!html.includes('time-me-logo-v1.png'));
   const search=html.match(/<dialog\b[^>]*id="watch-search-dialog"[\s\S]*?<\/dialog>/)?.[0];assert.ok(search&&!search.includes('<form')&&!search.includes('<a '),'Closed search remains empty');
-  const store=data.find(s=>s['@type']==='Store');assert.equal(store.currenciesAccepted,'KWD');assert.equal(store.areaServed.name,'Kuwait');assert.ok(!('openingHours' in store));
+  const store=data.find(s=>[s['@type']].flat().includes('Store'));assert.equal(store.currenciesAccepted,'KWD');assert.equal(store.areaServed.name,'Kuwait');assert.equal(store.openingHours,'Mo-Su 00:00-23:59');assert.equal(store.openingHoursSpecification[0].dayOfWeek.length,7);assert.ok(!('geo' in store),'Coordinates remain unverified');
   const page=data.find(s=>s['@type']==='WebPage');assert.equal(page.inLanguage,ar?'ar-KW':'en-KW');assert.equal(page.url,origin+path);assert.ok(page.description);
   const site=data.find(s=>s['@type']==='WebSite');assert.equal(site.potentialAction.target.urlTemplate,'https://diamondmilano.com/collection?q={search_term_string}');
   for(const script of html.matchAll(/<script\b[^>]*src="[^"]+"[^>]*>/g))assert.ok(/\basync(?:=|\s|>)/.test(script[0])||/\bdefer(?:=|\s|>)/.test(script[0])||/noModule|type="module"/.test(script[0]),'No blocking executable script '+script[0]);

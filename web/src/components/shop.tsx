@@ -1,4 +1,5 @@
 'use client';
+import {modernCatalogueImages} from '@/lib/catalogue-images';
 import {approvedMotionAttributes} from '@/lib/motion-review';
 import { createContext, useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
@@ -27,7 +28,7 @@ export function useCatalogueRefresh(){
   if(!refresh)throw new Error('ShopProvider is required');
   return refresh;
 }
-export function ShopProvider({catalog,children}:{catalog:Catalog;children:ReactNode}) {
+export function ShopProvider({catalog,children,sitemapHref='https://diamondmilano.com/sitemap.xml'}:{catalog:Catalog;children:ReactNode;sitemapHref?:string}) {
   const state=useSyncExternalStore(subscribe,snapshot,()=>initial);
   const pathname=usePathname();
   const localizedPath=pathname==='/'||pathname==='/ar'||/^\/(?:ar\/)?(?:watches\/|magazine\/guides\/)/.test(pathname);
@@ -43,8 +44,9 @@ export function ShopProvider({catalog,children}:{catalog:Catalog;children:ReactN
     const version=++newest.current;
     const response=await fetch('/api/storefront/catalogue',{cache:'no-store',signal});
     if(!response.ok)throw new Error('Catalogue refresh failed');
-    const value=await response.json();
-    if(!Array.isArray(value?.products)||!value.images||!value.details)throw new Error('Invalid catalogue');
+    const raw=await response.json();
+    if(!Array.isArray(raw?.products)||!raw.images||!raw.details)throw new Error('Invalid catalogue');
+    const value=modernCatalogueImages(raw);
     if(signal.aborted||version<applied.current)return;
     applied.current=version;
     refreshed.current={seed:catalog,at:Date.now()};
@@ -68,7 +70,7 @@ export function ShopProvider({catalog,children}:{catalog:Catalog;children:ReactN
     return()=>{window.removeEventListener('focus',refresh);document.removeEventListener('visibilitychange',refresh);request.current?.abort();request.current=null};
   },[refreshCatalogue]);
   return <RefreshContext.Provider value={refreshCatalogue}><LocaleContext.Provider value={locale}><CatalogContext.Provider value={currentCatalog}>
-    <html lang={locale} dir={locale==='ar'?'rtl':'ltr'} className="gulf-mode" data-scroll-behavior="smooth" {...approvedMotionAttributes} suppressHydrationWarning><body>
+    <html lang={locale} dir={locale==='ar'?'rtl':'ltr'} className="gulf-mode" data-scroll-behavior="smooth" {...approvedMotionAttributes} suppressHydrationWarning><head><link rel="sitemap" type="application/xml" href={sitemapHref}/></head><body>
       <a href="#main" className="skip-link">{locale==='ar'?'انتقل إلى المحتوى':'Skip to content'}</a>
       {children}<div className="toast" role="status" aria-live="polite">{state.notice}</div>
     </body></html>

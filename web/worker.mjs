@@ -1,5 +1,6 @@
 import next from './.open-next/worker.js';
 import aliases from './.open-next/media-aliases.json';
+import {publicImageKey} from './media-routing.mjs';
 import {timingSafeEqual} from 'node:crypto';
 import {translationRequest} from './translation-worker.mjs';
 
@@ -40,12 +41,6 @@ async function mediaService(request, env) {
   return new Response(null,{status:204});
 }
 
-function imageKey(pathname) {
-  if (Object.hasOwn(aliases, pathname)) return 'store/' + aliases[pathname];
-  if (/^\/(?:catalogue|editorial)\/[a-zA-Z0-9_-]+\.webp$/.test(pathname) ||
-      ['/hero.jpg', '/hero-studio-v2.webp', '/brand.svg'].includes(pathname)) return 'store' + pathname;
-  if (/^\/media\/uploads\/[a-f0-9]{64}\.webp$/.test(pathname)) return pathname.slice(1);
-}
 
 async function imageResponse(request, bucket, key) {
   if (!['GET', 'HEAD'].includes(request.method)) return new Response(null, {status:405, headers:{Allow:'GET, HEAD'}});
@@ -66,7 +61,7 @@ const worker = {
     const url = new URL(request.url);
     if (url.pathname === '/__translate') return translationRequest(request,env);
     if (url.pathname.startsWith('/__media/')) return mediaService(request,env);
-    const key = imageKey(url.pathname);
+    const key = publicImageKey(url.pathname,aliases);
     if (key) return imageResponse(request, env.WATCH_IMAGES, key);
     if (/^\/(?:api|admin|media)(?:\/|$)/.test(url.pathname)) {
       if (!env.RETAIL_API_ORIGIN) return new Response('Store connection is being configured.', {status:503});

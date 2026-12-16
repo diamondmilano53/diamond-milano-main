@@ -53,6 +53,7 @@ export function Information({page}:{page:string}){
    {atShop&&<aside className="business-visit">
     <p className="eyebrow">{t('VISIT THE SHOP','زيارة المتجر')}</p><h2>{t('Shop No. 21','محل رقم ٢١')}</h2>
     <address>{storeIdentity.address[lang]}</address>
+    <div className="business-contact-row"><h3>{t('Shop opening hours','أوقات فتح المحل')}</h3><p>{t('Open 24 hours, every day. Delivery times are arranged with the team.','المحل مفتوح على مدار الساعة طوال أيام الأسبوع. تُرتّب مواعيد التوصيل مع الفريق.')}</p></div>
     <p lang="ar" dir="rtl" className="business-legal-name">{storeIdentity.shopNameAr}</p>
     <div className="business-contact-row"><h3>{t('Watch enquiries & orders','استفسارات الساعات والطلبات')}</h3><a href={primaryWhatsApp} target="_blank" rel="noreferrer"><span>WhatsApp</span> <bdi>+{primaryWhatsApp.split('/').at(-1)}</bdi><Icon name="arrow" size={15}/></a></div>
     {secondaryWhatsApp&&<div className="business-contact-row"><h3>{t('Alternative order line','رقم بديل للطلبات')}</h3><a href={secondaryWhatsApp} target="_blank" rel="noreferrer"><bdi>+{secondaryWhatsApp.split('/').at(-1)}</bdi><Icon name="arrow" size={15}/></a></div>}

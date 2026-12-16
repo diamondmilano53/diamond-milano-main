@@ -17,6 +17,7 @@ export async function GET(){
   '> Watch storefront serving Kuwait, with English and Arabic product pages and prices in Kuwaiti dinars (KWD).',
   '',
   text(store.address[0])+'.',
+  'The shop is open 24 hours a day, every day. Delivery timing is arranged with the team; this does not promise 24-hour delivery.',
   '',
   'Choose an exact finish by SKU. The store saves the order request before opening WhatsApp. The customer sends the message, and the store confirms availability, the final total, delivery and payment. Delivery is free across Kuwait.',
   '',

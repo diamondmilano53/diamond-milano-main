@@ -67,7 +67,7 @@ html.gulf-mode .home-hero.campaign-film .hero-copy h1 {
   max-width: none;
   color: inherit;
 }
-.home-hero.campaign-film .hero-copy p { color: #f2efe7 }
+.home-hero.campaign-film .hero-copy :is(.eyebrow,.hero-summary) { color: #f2efe7 }
 .home-hero.campaign-film .hero-copy .hero-shop-button {
   pointer-events: auto;
   border-radius: 4px;
@@ -95,11 +95,11 @@ html.gulf-mode:has(.campaign-film) .site-header.floating-header[data-home-overla
     font-size: clamp(35px,min(11vw,5.6svh),68px);
     margin-top: 10px;
   }
-  .home-hero.campaign-film .hero-copy p:not(.eyebrow) { display: none }
+  .home-hero.campaign-film .hero-copy .hero-summary { display: none }
   .home-hero.campaign-film .hero-copy .hero-shop-button { margin-top: 18px }
 }
 @media (max-height: 650px) {
-  .home-hero.campaign-film .hero-copy p { display: none }
+  .home-hero.campaign-film .hero-copy :is(.eyebrow,.hero-summary) { display: none }
   .home-hero.campaign-film .hero-copy .hero-shop-button { margin-top: 12px }
 }
 @media (max-height: 680px) and (orientation: portrait) {
@@ -111,5 +111,5 @@ html.gulf-mode:has(.campaign-film) .site-header.floating-header[data-home-overla
 }
 @media (orientation: landscape) and (max-width: 1000px) {
   html.gulf-mode .home-hero.campaign-film .hero-copy { padding-block: 60px }
-  .home-hero.campaign-film .hero-copy p:not(.eyebrow) { display: none }
+  .home-hero.campaign-film .hero-copy .hero-summary { display: none }
 }

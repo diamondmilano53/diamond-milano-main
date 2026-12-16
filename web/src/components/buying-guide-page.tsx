@@ -1,3 +1,4 @@
+import {guideWordCount} from '@/lib/editorial-word-count';
 import type {Metadata} from 'next';
 import Link from 'next/link';
 import {homePath} from '@/lib/homepage';
@@ -21,7 +22,7 @@ export async function buyingGuideMetadata(props:GuidePageProps,arabic=false):Pro
 export async function BuyingGuidePage(props:GuidePageProps,arabic=false){
  const[guide,catalog]=await Promise.all([selection(props),getCatalogue()]),lang=Number(arabic),t=(en:string,ar:string)=>arabic?ar:en;
  const watches=catalog.products.filter(p=>p.published!==false&&guide.models.includes(p.sku)&&p.variants.some(v=>v.active!==false)),hero=watches[0],image=hero?watchImage(catalog,hero):undefined,url=absoluteUrl(guideHref(guide.slug,arabic));
- const article={'@type':'BlogPosting','@id':url+'#article',url,mainEntityOfPage:url,headline:guide.title[lang],description:guide.description[lang],inLanguage:arabic?'ar-KW':'en-KW',datePublished:guidePublicationDate,dateModified:guideModifiedDate,author:{'@id':absoluteUrl('/contact#store')},publisher:{'@id':absoluteUrl('/contact#store')},...(image?{image:[absoluteUrl(image)]}:{})};
+ const article={'@type':'BlogPosting','@id':url+'#article',url,mainEntityOfPage:url,headline:guide.title[lang],description:guide.description[lang],inLanguage:arabic?'ar-KW':'en-KW',datePublished:guidePublicationDate,dateModified:guideModifiedDate,wordCount:guideWordCount(guide,lang),author:{'@id':absoluteUrl('/contact#store')},publisher:{'@id':absoluteUrl('/contact#store')},...(image?{image:[absoluteUrl(image)]}:{})};
  const crumbs={'@type':'BreadcrumbList',itemListElement:[{name:t('Home','الرئيسية'),item:absoluteUrl(homePath(arabic))},{name:t('Watch journal','مجلة الساعات'),item:absoluteUrl('/magazine')},{name:guide.title[lang],item:url}].map((item,index)=>({'@type':'ListItem',position:index+1,...item}))};
  return <article className="container buying-guide-page" lang={arabic?'ar':'en'} dir={arabic?'rtl':'ltr'}>
   <StructuredData value={{'@context':'https://schema.org','@graph':[storeSchema(),article,crumbs]}}/>

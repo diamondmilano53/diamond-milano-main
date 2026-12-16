@@ -24,7 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
   const paths = new Set(['/','/ar', '/our-story', '/contact', '/delivery', '/returns', '/warranty', '/privacy', '/terms', '/magazine', '/shopping-in-kuwait', '/gallery']);
   const homeLanguages={'en-KW':publicUrl('/'),'ar-KW':publicUrl('/ar'),'x-default':publicUrl('/')};
-  for(const url of [homeLanguages['en-KW'],homeLanguages['ar-KW']])entries.set(url,{url,alternates:{languages:homeLanguages}});
+  for(const url of [homeLanguages['en-KW'],homeLanguages['ar-KW']])entries.set(url,{url,alternates:{languages:homeLanguages},lastModified:'2026-12-16'});
   paths.delete('/');paths.delete('/ar');
   for (const landing of availableLandings(products)) paths.add(landingPath(landing));
   for (const watch of products) {
