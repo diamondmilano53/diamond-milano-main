@@ -23,6 +23,7 @@ export async function GET(){
   'Product names and photographs do not establish technical specifications, manufacturer affiliation or warranty coverage. Use verified details on the selected finish page, or ask the store when information is not listed.',
   '',
   '## Shopping',
+  '- [English storefront]('+publicUrl('/')+') · [متجر الساعات بالعربية]('+publicUrl('/ar')+')',
   ...availableLandings(products).map(landing=>'- ['+text(landing.title)+']('+publicUrl(landingPath(landing))+')'),
   '',
   '## Store and customer information',

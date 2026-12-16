@@ -1,4 +1,5 @@
 'use client';
+import {isHomePath} from '@/lib/homepage';
 import {useEffect} from 'react';
 
 function sectionSurface(element:Element){
@@ -23,7 +24,7 @@ export function useHeaderSurface(pathname:string){
       const section=content?.closest('section,footer')||content?.closest('aside')||document.body;
       const surface=sectionSurface(section);
       const hero=document.querySelector('.home-hero');
-      const heroVisible=pathname==='/'&&hero!==null&&scrollY<36&&hero.getBoundingClientRect().top>=-36;
+      const heroVisible=isHomePath(pathname)&&hero!==null&&scrollY<36&&hero.getBoundingClientRect().top>=-36;
       // The whole fixed header shares one opaque surface once scrolling starts.
       const color=heroVisible?'#091722':surface.color;
       const dark=heroVisible||surface.dark;

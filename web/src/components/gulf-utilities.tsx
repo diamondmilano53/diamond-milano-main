@@ -1,4 +1,5 @@
 'use client';
+import {isHomePath} from '@/lib/homepage';
 import {useShop} from './shop';
 import storeIdentity from '@/data/store-identity.json';
 import {useEffect,useRef,useState} from 'react';
@@ -9,14 +10,14 @@ function useHeroVisibility(){
  const pathname=usePathname();
  const [visible,setVisible]=useState(true);
  useEffect(()=>{
-  if(pathname!=='/')return;
+  if(!isHomePath(pathname))return;
   const hero=document.querySelector('.home-hero');
   if(!hero){const frame=requestAnimationFrame(()=>setVisible(false));return()=>cancelAnimationFrame(frame)}
   const observer=new IntersectionObserver(([entry])=>setVisible(entry.isIntersecting));
   observer.observe(hero);
   return()=>observer.disconnect();
  },[pathname]);
- return pathname==='/'&&visible;
+ return isHomePath(pathname)&&visible;
 }
 
 export function GulfTicker(){

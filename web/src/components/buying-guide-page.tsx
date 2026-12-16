@@ -1,5 +1,6 @@
 import type {Metadata} from 'next';
 import Link from 'next/link';
+import {homePath} from '@/lib/homepage';
 import Image from 'next/image';
 import {notFound} from 'next/navigation';
 import {buyingGuides,guidePublicationDate} from '@/data/buying-guides';
@@ -20,10 +21,10 @@ export async function BuyingGuidePage(props:GuidePageProps,arabic=false){
  const[guide,catalog]=await Promise.all([selection(props),getCatalogue()]),lang=Number(arabic),t=(en:string,ar:string)=>arabic?ar:en;
  const watches=catalog.products.filter(p=>p.published!==false&&guide.models.includes(p.sku)&&p.variants.some(v=>v.active!==false)),hero=watches[0],image=hero?watchImage(catalog,hero):undefined,url=absoluteUrl(guideHref(guide.slug,arabic));
  const article={'@type':'BlogPosting','@id':url+'#article',url,mainEntityOfPage:url,headline:guide.title[lang],description:guide.description[lang],inLanguage:arabic?'ar-KW':'en-KW',datePublished:guidePublicationDate,author:{'@id':absoluteUrl('/contact#store')},publisher:{'@id':absoluteUrl('/contact#store')},...(image?{image:[absoluteUrl(image)]}:{})};
- const crumbs={'@type':'BreadcrumbList',itemListElement:[{name:t('Home','الرئيسية'),item:absoluteUrl('/')},{name:t('Watch journal','مجلة الساعات'),item:absoluteUrl('/magazine')},{name:guide.title[lang],item:url}].map((item,index)=>({'@type':'ListItem',position:index+1,...item}))};
+ const crumbs={'@type':'BreadcrumbList',itemListElement:[{name:t('Home','الرئيسية'),item:absoluteUrl(homePath(arabic))},{name:t('Watch journal','مجلة الساعات'),item:absoluteUrl('/magazine')},{name:guide.title[lang],item:url}].map((item,index)=>({'@type':'ListItem',position:index+1,...item}))};
  return <article className="container buying-guide-page" lang={arabic?'ar':'en'} dir={arabic?'rtl':'ltr'}>
   <StructuredData value={{'@context':'https://schema.org','@graph':[storeSchema(),article,crumbs]}}/>
-  <nav className="breadcrumbs" aria-label={t('Breadcrumb','مسار التنقل')}><Link href="/">{t('Home','الرئيسية')}</Link><span>/</span><Link href="/magazine">{t('Watch journal','مجلة الساعات')}</Link></nav>
+  <nav className="breadcrumbs" aria-label={t('Breadcrumb','مسار التنقل')}><Link href={homePath(arabic)}>{t('Home','الرئيسية')}</Link><span>/</span><Link href="/magazine">{t('Watch journal','مجلة الساعات')}</Link></nav>
   <header className="page-heading"><p className="eyebrow">{t('DIAMOND MILANO · BUYING GUIDE','دايموند ميلانو · دليل الشراء')}</p><h1>{guide.title[lang]}</h1><p className="guide-byline">{t('By Diamond Milano','إعداد دايموند ميلانو')} · <time dateTime={guidePublicationDate}>{new Intl.DateTimeFormat(arabic?'ar-KW':'en-GB',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'}).format(new Date(guidePublicationDate+'T12:00:00Z'))}</time></p><p className="guide-lead">{guide.intro[lang]}</p></header>
   {hero&&image&&<figure className="guide-photo"><Image src={image} alt={productTitle(hero,hero.variants[firstFinish(hero)],arabic)+' · '+hero.variants[firstFinish(hero)].dial[lang]} width={1000} height={700} sizes="(max-width:700px) 94vw, 65vw" unoptimized/><figcaption><Link href={finishHref(hero,firstFinish(hero),arabic)}>{t('View this selected watch','اعرض هذه الساعة المختارة')}</Link></figcaption></figure>}
   <nav className="guide-contents" aria-label={t('In this guide','في هذا الدليل')}><h2 id="guide-contents">{t('In this guide','في هذا الدليل')}</h2><ul>{guide.sections.map(section=><li key={section.id}><a href={'#'+section.id}>{section.heading[lang]}</a></li>)}<li><a href="#compare-finishes">{t('Compare selected finishes and prices','قارن الألوان المختارة والأسعار')}</a></li><li><a href="#questions">{t('Questions before you order','أسئلة قبل الطلب')}</a></li></ul></nav>

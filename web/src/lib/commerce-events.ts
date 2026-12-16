@@ -27,7 +27,7 @@ export function saveMarketingConsent(value:Exclude<Consent,null>){
  window.dispatchEvent(new Event('dm:analytics-consent'));
 }
 export function cleanAnalyticsPath(pathname:string){
- return /^\/(?:|collection|cart|checkout|wishlist|compare|gallery|our-story|contact|delivery|returns|warranty|privacy|terms|shopping-in-kuwait|magazine(?:\/[a-z0-9-]+)?|(?:ar\/)?watches\/[a-z0-9-]+)$/.test(pathname)?pathname:'';
+ return /^\/(?:|ar|collection|cart|checkout|wishlist|compare|gallery|our-story|contact|delivery|returns|warranty|privacy|terms|shopping-in-kuwait|magazine(?:\/[a-z0-9-]+)?|(?:ar\/)?watches\/[a-z0-9-]+)$/.test(pathname)?pathname:'';
 }
 export function cleanAnalyticsUrl(){return location.origin+cleanAnalyticsPath(location.pathname)}
 export function selection(watch:Watch,variant:Variant,quantity=1):CommerceSelection|undefined{

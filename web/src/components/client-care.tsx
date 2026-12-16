@@ -13,9 +13,9 @@ const services = [
 export function ClientCare({ compact = false }: { compact?: boolean }) {
   const { arabic, t } = useShop();
   return <nav className={compact ? 'purchase-care' : 'service-strip container'} aria-label={t('Client care', 'خدمة العملاء')}>
-    {services.map(({ url, icon, title, copy }) => <Link key={url} href={url}>
+    {services.map(({ url, icon, title, copy }) => <Link key={url} href={url} aria-label={title[Number(arabic)]}>
       <Icon name={icon as IconName} size={compact ? 15 : 22} />
-      {compact ? <span>{title[Number(arabic)]}</span> : <><h3>{title[Number(arabic)]}</h3><p>{copy[Number(arabic)]}</p></>}
+      {compact ? <span>{title[Number(arabic)]}</span> : <><h3 id={'service-'+url.slice(1)}>{title[Number(arabic)]}</h3><p>{copy[Number(arabic)]}</p></>}
     </Link>)}
   </nav>;
 }

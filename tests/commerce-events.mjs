@@ -14,6 +14,7 @@ const context=createContext({exports:{},URLSearchParams,Event,CustomEvent,crypto
 runInContext(source,context);const api=context.exports;
 const variant={sku:'DM-002-01',active:true,price:'10.000'},watch={published:true,variants:[variant]},catalog={products:[watch]};
 assert.equal(api.measurementId(' g-abcd12345 '),'G-ABCD12345');assert.equal(api.measurementId('https://collector.invalid'),'');assert.equal(api.measurementId(),'');
+assert.equal(api.cleanAnalyticsPath('/ar'),'/ar');assert.equal(api.cleanAnalyticsPath('/ar/account'),'');
 assert.equal(api.cleanAnalyticsPath('/shopping-in-kuwait'),'/shopping-in-kuwait');assert.equal(api.cleanAnalyticsPath('/account'),'');assert.equal(api.cleanAnalyticsPath('/admin/evolix'),'');
 const detail={id:'unique-test',name:'add_to_cart',items:[{sku:'DM-002-01',quantity:2,price:0.001,email:'private@example.invalid'}],email:'private@example.invalid'};
 const payload=api.commercePayload(detail,catalog);assert.equal(payload.params.currency,'KWD');assert.equal(payload.params.value,20);assert.equal(payload.params.items[0].item_id,'DM-002-01');assert.ok(!JSON.stringify(payload).includes('private'));

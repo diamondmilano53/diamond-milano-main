@@ -22,7 +22,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const languages={'en-KW':publicUrl(guideHref(guide.slug)),'ar-KW':publicUrl(guideHref(guide.slug,true)),'x-default':publicUrl(guideHref(guide.slug))};
     for(const url of [languages['en-KW'],languages['ar-KW']])entries.set(url,{url,alternates:{languages},lastModified:guidePublicationDate});
   }
-  const paths = new Set(['/', '/our-story', '/contact', '/delivery', '/returns', '/warranty', '/privacy', '/terms', '/magazine', '/shopping-in-kuwait', '/gallery']);
+  const paths = new Set(['/','/ar', '/our-story', '/contact', '/delivery', '/returns', '/warranty', '/privacy', '/terms', '/magazine', '/shopping-in-kuwait', '/gallery']);
+  const homeLanguages={'en-KW':publicUrl('/'),'ar-KW':publicUrl('/ar'),'x-default':publicUrl('/')};
+  for(const url of [homeLanguages['en-KW'],homeLanguages['ar-KW']])entries.set(url,{url,alternates:{languages:homeLanguages}});
+  paths.delete('/');paths.delete('/ar');
   for (const landing of availableLandings(products)) paths.add(landingPath(landing));
   for (const watch of products) {
     if (watch.published === false) continue;

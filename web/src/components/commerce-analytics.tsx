@@ -1,4 +1,5 @@
 'use client';
+import {isHomePath} from '@/lib/homepage';
 import {useEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
 import {usePathname} from 'next/navigation';
@@ -33,7 +34,7 @@ function ConfiguredAnalytics({id}:{id:string}){
   return()=>{window.removeEventListener('dm:analytics-consent',sync);window.removeEventListener('storage',sync);window.removeEventListener('focus',sync);window.removeEventListener(commerceEventName,receive);window.removeEventListener('dm:product-share',share)};
  },[id,catalog,pathname]);
  useEffect(()=>{
-  const defaultMount=()=>document.getElementById(pathname==='/'?'cookie-preferences-home':'cookie-preferences-default');
+  const defaultMount=()=>document.getElementById(isHomePath(pathname)?'cookie-preferences-home':'cookie-preferences-default');
   const sync=()=>{setMount(defaultMount());setSettings(false)};sync();
   const reopen=()=>{setMount(document.getElementById('cookie-preferences-footer')||defaultMount());setSettings(true)};
   window.addEventListener('dm:cookie-settings',reopen);return()=>window.removeEventListener('dm:cookie-settings',reopen);
@@ -61,7 +62,7 @@ function ConfiguredAnalytics({id}:{id:string}){
  useEffect(()=>{const frame=requestAnimationFrame(()=>{window.dispatchEvent(new Event('resize'));if(open&&settings){notice.current?.scrollIntoView({block:'center'});notice.current?.focus({preventScroll:true})}});return()=>cancelAnimationFrame(frame)},[open,settings,mount]);
  return open&&mount?createPortal(<aside className="commerce-privacy" aria-label={t('Cookie preferences','تفضيلات ملفات تعريف الارتباط')}>
   <section id="cookie-preferences" ref={notice} tabIndex={-1} className="commerce-consent" role="region" aria-label={t('Cookie preferences','تفضيلات ملفات تعريف الارتباط')}>
-   <div className="commerce-consent-copy"><h2>{t('Cookie preferences','تفضيلات ملفات تعريف الارتباط')}</h2><p>{blocked?t('Your browser privacy preference keeps optional analytics cookies off.','تُبقي تفضيلات الخصوصية في متصفحك ملفات تعريف الارتباط للإحصاءات الاختيارية معطّلة.'):t('Optional analytics cookies help us understand shopping activity. You can accept or reject them and keep shopping.','تساعدنا ملفات تعريف الارتباط الاختيارية للإحصاءات على فهم نشاط التسوق. يمكنك قبولها أو رفضها ومتابعة التسوق.')}</p></div>
+   <div className="commerce-consent-copy"><h2 id="cookie-preferences-title">{t('Cookie preferences','تفضيلات ملفات تعريف الارتباط')}</h2><p>{blocked?t('Your browser privacy preference keeps optional analytics cookies off.','تُبقي تفضيلات الخصوصية في متصفحك ملفات تعريف الارتباط للإحصاءات الاختيارية معطّلة.'):t('Optional analytics cookies help us understand shopping activity. You can accept or reject them and keep shopping.','تساعدنا ملفات تعريف الارتباط الاختيارية للإحصاءات على فهم نشاط التسوق. يمكنك قبولها أو رفضها ومتابعة التسوق.')}</p></div>
    <div className="commerce-consent-actions"><button type="button" className="button button-outline" disabled={blocked} onClick={()=>choose('granted')}>{t('Accept analytics','قبول الإحصاءات')}</button><button type="button" className="button button-outline" onClick={()=>choose('denied')}>{t('Reject optional cookies','رفض الملفات الاختيارية')}</button><Link className="text-link" href="/privacy">{t('Privacy notice','إشعار الخصوصية')}</Link></div>
   </section>
  </aside>,mount):null;
