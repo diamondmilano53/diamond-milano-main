@@ -30,7 +30,8 @@ export function useCatalogueRefresh(){
 export function ShopProvider({catalog,children}:{catalog:Catalog;children:ReactNode}) {
   const state=useSyncExternalStore(subscribe,snapshot,()=>initial);
   const pathname=usePathname();
-  const productLocale=pathname.startsWith('/ar/watches/')?'ar':pathname.startsWith('/watches/')?'en':null;
+  const localizedPath=/^\/(?:ar\/)?(?:watches\/|magazine\/guides\/)/.test(pathname);
+  const productLocale=localizedPath?(pathname.startsWith('/ar/')?'ar':'en'):null;
   const locale=productLocale??state.locale;
   const [latest,setLatest]=useState<{seed:Catalog;value:Catalog}|null>(null);
   const request=useRef<AbortController|null>(null);

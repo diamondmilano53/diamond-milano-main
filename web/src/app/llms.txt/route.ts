@@ -2,6 +2,8 @@ import {getCatalogue} from '@/lib/catalogue-server';
 import {finishHref,productTitle} from '@/lib/catalogue';
 import {availableLandings,landingPath} from '@/lib/search-metadata';
 import store from '@/data/store-identity.json';
+import {buyingGuides} from '@/data/buying-guides';
+import {guideHref} from '@/lib/guide-links';
 
 export const dynamic='force-dynamic';
 const publicUrl=(path:string)=>new URL(path,'https://diamondmilano.com').href;
@@ -41,6 +43,8 @@ export async function GET(){
   '',
   'Each SKU below identifies one selected finish. Its English and Arabic links open the same watch and finish. Use those pages for current prices and availability.',
  ];
+ const modelHeading=lines.indexOf('## Models and exact finishes');
+ lines.splice(modelHeading,0,'## Watch buying guides',...buyingGuides.map(guide=>'- ['+text(guide.title[0])+']('+publicUrl(guideHref(guide.slug))+') · ['+text(guide.title[1])+']('+publicUrl(guideHref(guide.slug,true))+')'),'');
  for(const watch of products){
   if(watch.published===false)continue;
   const variants=watch.variants.map((variant,index)=>({variant,index})).filter(({variant})=>variant.active!==false);

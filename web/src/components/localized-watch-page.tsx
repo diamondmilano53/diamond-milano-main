@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { WatchDetail } from './watch-detail';
 import { StructuredData } from './structured-data';
 import { getCatalogue } from '@/lib/catalogue-server';
-import { brandLabel, editorialText, productTitle, publicSlug, resolveFinish } from '@/lib/catalogue';
+import { attributeLabel, brandLabel, collectionNames, editorialText, genderOf, productTitle, publicSlug, resolveFinish } from '@/lib/catalogue';
 import { absoluteUrl, finishLanguages } from '@/lib/search-metadata';
 
 export type WatchPageProps = { params: Promise<{ slug: string }>; searchParams: Promise<{ sku?: string; variant?: string }> };
@@ -26,9 +26,11 @@ async function selectedFinish({ params, searchParams }: WatchPageProps, arabic: 
 }
 
 export async function watchMetadata(props: WatchPageProps, arabic: boolean): Promise<Metadata> {
-  const { languages, url, brand, name, description, images } = await selectedFinish(props, arabic);
+  const { watch, variant, languages, url, brand, name, description, images } = await selectedFinish(props, arabic);
   const storeName = arabic ? 'دايموند ميلانو' : 'Diamond Milano';
-  const title = [name, brand && brand !== storeName ? brand : '', storeName].filter(Boolean).join(' · ');
+  const modelName=productTitle(watch,variant,arabic)+(watch.sku==='DM-002'&&!arabic?' (JustDate)':'');
+  const localName=arabic?'ساعة '+modelName+' في الكويت':modelName+' watch in Kuwait';
+  const title = [localName,variant.dial[Number(arabic)], brand && brand !== storeName ? brand : '', storeName].filter(Boolean).join(' · ');
   return {
     title: { absolute: title }, description, alternates: { canonical: url, languages },
     openGraph: { title, description, url, locale: arabic ? 'ar_KW' : 'en_KW', alternateLocale: arabic ? 'en_KW' : 'ar_KW', images: images.slice(0, 1).map(image => ({ url: image, alt: name })) },
@@ -54,5 +56,6 @@ export async function localizedWatchPage(props: WatchPageProps, arabic: boolean)
       shippingDetails: { '@type': 'OfferShippingDetails', shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'KW' }, shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'KWD' } },
     } } : {}),
   };
-  return <><StructuredData value={product}/><WatchDetail key={watch.id} watch={watch} initialVariant={index}/></>;
+  const audience=genderOf(watch,variant),crumbs=[{name:arabic?'كل الساعات':'All watches',item:absoluteUrl('/collection')},...(audience!=='review'?[{name:attributeLabel(audience,arabic),item:absoluteUrl('/collection?gender='+audience)}]:[]),{name:collectionNames[watch.collection]?.[Number(arabic)]||watch.collection,item:absoluteUrl('/collection?collection='+encodeURIComponent(watch.collection))}];
+  return <><StructuredData value={product}/><StructuredData value={{'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:crumbs.map((item,index)=>({'@type':'ListItem',position:index+1,...item}))}}/><WatchDetail key={watch.id} watch={watch} initialVariant={index}/></>;
 }

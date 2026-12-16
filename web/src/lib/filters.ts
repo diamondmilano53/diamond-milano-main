@@ -20,13 +20,14 @@ export function shoppingFilters(filters:Filters) {
 }
 const colours=['Black','Blue','Green','Pink','Red','White','Ivory','Grey','Brown','Champagne','Purple','Gold','Silver','Yellow'];
 const audienceWords:Record<string,string>={men:'men',mens:'men',"men's":'men',man:'men',male:'men',women:'women',womens:'women',"women's":'women',woman:'women',female:'women',ladies:'women',unisex:'unisex',رجال:'men',رجالي:'men',رجالية:'men',للرجال:'men',نساء:'women',نسائي:'women',نسائية:'women',للنساء:'women',للجنسين:'unisex',للجميع:'unisex'};
+const shoppingWords=new Set(['watch','watches','in','kuwait','ساعة','ساعه','ساعات','في','الكويت']);
 export function searchAudience(query:string, selected='') {
   const tokens=query.normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/[\u064b-\u065f\u0670\u0640]/g,'').split(/[^\p{L}\p{N}'-]+/u).filter(Boolean);
   const audiences=[...new Set(tokens.map(word=>audienceWords[word]).filter(Boolean))];
   const requested=[...new Set([...audiences,selected].filter(Boolean))];
   const audience=audiences[0]||selected;
   const combined=requested.length===2&&requested.includes('unisex')&&(requested.includes('men')||requested.includes('women'));
-  return {audience,additionalAudience:combined?requested.find(value=>value!==audience):undefined,terms:tokens.filter(word=>!audienceWords[word]),conflict:requested.length>1&&!combined};
+  return {audience,additionalAudience:combined?requested.find(value=>value!==audience):undefined,terms:tokens.filter(word=>!audienceWords[word]&&!shoppingWords.has(word)),conflict:requested.length>1&&!combined};
 }
 export function hasPricedResults(products:Watch[], f:Filters) {
   return filteredFinishes(products,{...f,min:'',max:'',sort:'featured'},true).some(row=>row.variant.price!=null);

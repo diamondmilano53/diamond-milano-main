@@ -2,6 +2,8 @@ import type { MetadataRoute } from 'next';
 import { getCatalogue } from '@/lib/catalogue-server';
 import { availableLandings, landingPath } from '@/lib/search-metadata';
 import { finishHref } from '@/lib/catalogue';
+import {buyingGuides,guidePublicationDate} from '@/data/buying-guides';
+import {guideHref} from '@/lib/guide-links';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,6 +18,10 @@ function modificationDate(value:unknown):string|undefined {
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { products } = await getCatalogue();
   const entries=new Map<string,MetadataRoute.Sitemap[number]>();
+  for(const guide of buyingGuides){
+    const languages={'en-KW':publicUrl(guideHref(guide.slug)),'ar-KW':publicUrl(guideHref(guide.slug,true)),'x-default':publicUrl(guideHref(guide.slug))};
+    for(const url of [languages['en-KW'],languages['ar-KW']])entries.set(url,{url,alternates:{languages},lastModified:guidePublicationDate});
+  }
   const paths = new Set(['/', '/our-story', '/contact', '/delivery', '/returns', '/warranty', '/privacy', '/terms', '/magazine', '/shopping-in-kuwait', '/gallery']);
   for (const landing of availableLandings(products)) paths.add(landingPath(landing));
   for (const watch of products) {

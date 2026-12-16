@@ -12,7 +12,10 @@ import {HomeMotion,MotionLines,SidewaysSignature,ScrollWatchStory,ArcWatchCarous
 import {productTitle,watchImage,collectionNames,sameEdition,type Pair} from '@/lib/catalogue';
 import {shoppingShortcuts,featuredFinishes,collectionFeatures,actualPriceBands} from '@/lib/home-merchandising';
 
-export function Home() {
+import {HomeWatchGuides} from './watch-guides';
+import type {GuideSummary} from '@/lib/guide-links';
+
+export function Home({guideLinks=[]}:{guideLinks?:GuideSummary[]}) {
   const {catalog,t,arabic}=useShop(),lang=Number(arabic),content=catalog.settings?.content;
   const copy=(override:Pair|undefined,en:string,ar:string)=>override?.[lang]||t(en,ar);
   const shortcuts=shoppingShortcuts(catalog),featured=featuredFinishes(catalog.products),features=collectionFeatures(catalog),bands=actualPriceBands(catalog.products);
@@ -67,5 +70,6 @@ export function Home() {
 
     <BrandDiscovery/>
     <TimeMeCampaign/>
+    <HomeWatchGuides guides={guideLinks}/>
   </HomeMotion>;
 }
