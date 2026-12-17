@@ -3,7 +3,7 @@
 - Removed the announcement pause button, React pause state and unused control CSS. The shared strip keeps its existing continuous loop through normal navigation and hover. Existing operating-system reduced-motion behavior remains respected.
 - Moved the single official Evolix Studio credit into the middle footer position, replacing the Kuwait/language text. A three-column grid keeps it centered on desktop and a centered stack keeps the same order on phones. Legal links have clearance above the fixed mobile navigation.
 - Reduced the inline cookie panel to approximately 68px on desktop and 135px on narrow mobile, using shorter bilingual copy and an inline privacy link. Both consent choices keep equal treatment and 44px touch targets. The existing footer settings link remains available.
-- Fixed a first-click issue revealed by the compact panel: native wrapper scrolling could be reset by ScrollSmoother between pointer-down and click. Cookie controls and their footer settings link now transfer that offset into the smoother before its focus handler runs. Already visible cookie controls remain still; offscreen focus retains the usual scroll behavior. The scoped listener is cleaned up on route or motion-mode changes.
+- Fixed a first-click issue revealed by the compact panel: focusing a pointer target could trigger scrolling between pointer-down and click. Pointer actions on consent controls and their footer settings link avoid that focus change until activation. Keyboard focus retains its normal behavior. The scroll engine retains its original implementation.
 
 ## Validation
 

@@ -60,7 +60,10 @@ function ConfiguredAnalytics({id}:{id:string}){
  const choose=(choice:'granted'|'denied')=>{saveMarketingConsent(choice);consentRef.current=privacyBlocked()?'denied':choice;setConsent(consentRef.current);setSettings(false)};
  const open=preferencesReady&&(consent===null||settings);
  useEffect(()=>{const frame=requestAnimationFrame(()=>{window.dispatchEvent(new Event('resize'));if(open&&settings){notice.current?.scrollIntoView({block:'center'});notice.current?.focus({preventScroll:true})}});return()=>cancelAnimationFrame(frame)},[open,settings,mount]);
- return open&&mount?createPortal(<aside className="commerce-privacy" aria-label={t('Cookie preferences','تفضيلات ملفات تعريف الارتباط')}>
+ return open&&mount?createPortal(<aside className="commerce-privacy" aria-label={t('Cookie preferences','تفضيلات ملفات تعريف الارتباط')} onPointerDownCapture={event=>{
+  // Let keyboard focus scroll normally; keep pointer targets still until click.
+  if(event.button===0&&event.target instanceof Element&&event.target.closest('button,a'))event.preventDefault();
+ }}>
   <section id="cookie-preferences" ref={notice} tabIndex={-1} className="commerce-consent" role="region" aria-label={t('Cookie preferences','تفضيلات ملفات تعريف الارتباط')}>
    <div className="commerce-consent-copy"><h2 id="cookie-preferences-title">{t('Cookie preferences','تفضيلات ملفات تعريف الارتباط')}</h2><p>{blocked?t('Your browser keeps optional analytics cookies off.','تُبقي تفضيلات متصفحك الإحصاءات الاختيارية معطّلة.'):t('Optional analytics cookies help us improve the store.','تساعدنا ملفات الإحصاءات الاختيارية على تحسين المتجر.')}{' '}<Link href="/privacy">{t('Privacy notice','إشعار الخصوصية')}</Link></p></div>
    <div className="commerce-consent-actions"><button type="button" className="button button-outline" disabled={blocked} onClick={()=>choose('granted')}>{t('Accept analytics','قبول الإحصاءات')}</button><button type="button" className="button button-outline" onClick={()=>choose('denied')}>{t('Reject optional cookies','رفض الملفات الاختيارية')}</button></div>
@@ -69,7 +72,7 @@ function ConfiguredAnalytics({id}:{id:string}){
 }
 
 export function CookieSettingsLink(){
- const {ready,t}=useShop();return ready?<a className="cookie-settings-link" href="#cookie-preferences" aria-controls="cookie-preferences" onClick={event=>{event.preventDefault();window.dispatchEvent(new Event('dm:cookie-settings'))}}>{t('Cookie settings','إعدادات ملفات تعريف الارتباط')}</a>:null;
+ const {ready,t}=useShop();return ready?<a className="cookie-settings-link" href="#cookie-preferences" aria-controls="cookie-preferences" onPointerDown={event=>{if(event.button===0)event.preventDefault()}} onClick={event=>{event.preventDefault();window.dispatchEvent(new Event('dm:cookie-settings'))}}>{t('Cookie settings','إعدادات ملفات تعريف الارتباط')}</a>:null;
 }
 
 export function ProductViewAnalytics({watch,variant}:{watch:Watch;variant:Variant}){
