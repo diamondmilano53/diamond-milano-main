@@ -13,6 +13,7 @@ import {productTitle,watchImage,collectionNames,sameEdition,type Pair} from '@/l
 import {shoppingShortcuts,featuredFinishes,collectionFeatures,actualPriceBands} from '@/lib/home-merchandising';
 
 import {HomeWatchGuides} from './watch-guides';
+import {arabicHomeLead} from '@/lib/homepage';
 import type {GuideSummary} from '@/lib/guide-links';
 
 export function Home({guideLinks=[]}:{guideLinks?:GuideSummary[]}) {
@@ -31,6 +32,7 @@ export function Home({guideLinks=[]}:{guideLinks?:GuideSummary[]}) {
   return <HomeMotion>
     <CampaignHero/>
     <div id="cookie-preferences-home"/>
+    {arabic&&<p className="container home-shopping-lead">{arabicHomeLead}</p>}
     <div className="container home-section-navigation"><nav className="breadcrumbs" aria-label={t('Breadcrumb','مسار التنقل')}><ol><li aria-current="page">{t('Home','الرئيسية')}</li></ol></nav><nav aria-label={t('On this page','في هذه الصفحة')}><a href="#featured-heading">{t('Featured styles','تصاميم مختارة')}</a><a href="#signature-in-motion">{t('Explore finishes','استكشف الألوان')}</a><a href="#watch-shopping-kuwait">{t('Buying guides','أدلة الشراء')}</a></nav></div>
     <section className="container shopping-section" id="categories" aria-labelledby="shortcuts-heading">
       <div className="section-heading"><h2 id="shortcuts-heading">{t('Find your next watch','اعثر على ساعتك القادمة')}</h2><Link className="text-link" href="/collection">{t('All watches','كل الساعات')}<Icon name="arrow" size={17}/></Link></div>
