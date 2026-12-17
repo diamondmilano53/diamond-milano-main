@@ -11,7 +11,7 @@ import {guideModifiedDate} from '@/data/editorial-metadata';
 export function storeSchema(){return {
  '@type':['Store','Organization'],'@id':absoluteUrl('/contact#store'),name:store.brand,url:absoluteUrl('/'),logo:absoluteUrl('/brand.svg'),
  openingHours:'Mo-Su 00:00-23:59',openingHoursSpecification:[{'@type':'OpeningHoursSpecification',dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],opens:'00:00',closes:'23:59'}],contactPoint:{'@type':'ContactPoint',telephone:store.shopPhones[0],contactType:'sales',areaServed:'KW',availableLanguage:['English','Arabic']},
- telephone:store.shopPhones[0],sameAs:[store.social.instagram,store.social.tiktok],
+ telephone:store.shopPhones[0],hasMap:store.mapsUrl,sameAs:[store.social.instagram,store.social.tiktok],
  description:'Watch shop in Souk Al-Mubarakiya, Kuwait City, offering online watch orders and free delivery across Kuwait.',currenciesAccepted:'KWD',areaServed:{'@type':'Country',name:'Kuwait'},
  address:{'@type':'PostalAddress',streetAddress:'Shop No. '+store.shopNumber+', Souk Al-Mubarakiya',addressLocality:'Kuwait City',addressCountry:'KW'}
 };}

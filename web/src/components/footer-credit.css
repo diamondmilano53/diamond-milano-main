@@ -1,6 +1,7 @@
 .footer-bottom .footer-credit{display:inline-flex;align-items:center;gap:6px;min-height:32px;max-width:100%;font-size:12px;line-height:1.4;color:inherit;white-space:nowrap}
 .footer-credit>img{width:18px;height:18px;object-fit:contain;flex:none;border-radius:2px}
 .footer-credit:hover{text-decoration:underline;text-underline-offset:3px}
+.footer-contact>a.footer-map{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:12px;text-decoration:underline;text-underline-offset:3px}.footer-map svg{flex:none}
 html.gulf-mode .site-footer .footer-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px 20px}
 html.gulf-mode .footer-bottom .footer-credit{justify-self:center}
 html.gulf-mode .footer-bottom .footer-legal{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px 16px}
