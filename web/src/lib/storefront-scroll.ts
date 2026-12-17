@@ -17,8 +17,26 @@ export function attachStorefrontScroll(){
   html.dataset.scrollEngine='gsap';
   const formRoute=['/checkout','/account'].includes(location.pathname);
   const smoother=ScrollSmoother.create({wrapper:'#smooth-wrapper',content,smooth:formRoute||motionDisabled('smooth')?0:.8,smoothTouch:0,effects:false,
+   onFocusIn:(_self,event)=>{
+    const target=event.target;
+    if(!(target instanceof HTMLElement)||!target.closest('.commerce-consent,.cookie-settings-link'))return;
+    const box=target.getBoundingClientRect(),top=document.querySelector('.site-header')?.getBoundingClientRect().bottom||0;
+    const bottom=Math.min(innerHeight,document.querySelector('.mobile-store-dock')?.getBoundingClientRect().top??innerHeight);
+    // Keep an already visible consent button still between pointer-down and click.
+    if(box.top>=top&&box.bottom<=bottom)return false;
+   },
    onUpdate:()=>window.dispatchEvent(new Event('dm:scroll'))});
   html.dataset.scrollSmoothing=String(smoother.smooth()>0);
+  const keepConsentFocusStill=(event:FocusEvent)=>{
+   if(!(event.target instanceof HTMLElement)||!event.target.closest('.commerce-consent,.cookie-settings-link'))return;
+   const wrapper=document.getElementById('smooth-wrapper'),offset=wrapper?.scrollTop||0;
+   if(wrapper&&offset){
+    // Transfer native focus scrolling before ScrollSmoother resets the wrapper.
+    wrapper.scrollTop=0;
+    smoother.scrollTop(smoother.scrollTop()+offset);
+   }
+  };
+  window.addEventListener('focusin',keepConsentFocusStill,true);
   let cleanSticky=()=>{};
   const rebuild=()=>{
    frame=0;if(disposed)return;
@@ -64,6 +82,7 @@ export function attachStorefrontScroll(){
   return()=>{
    disposed=true;window.dispatchEvent(new Event('dm:scroll-teardown'));cancelAnimationFrame(frame);
    resize.disconnect();changes.disconnect();dialogs.disconnect();window.removeEventListener('resize',schedule);content.removeEventListener('load',schedule,true);
+   window.removeEventListener('focusin',keepConsentFocusStill,true);
    cleanSticky();smoother.kill();delete html.dataset.scrollEngine;delete html.dataset.scrollSmoothing;
   };
  });

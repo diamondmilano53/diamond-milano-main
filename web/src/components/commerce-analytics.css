@@ -1,7 +1,6 @@
 .commerce-privacy{position:static;background:var(--paper,#fbfaf7);color:var(--ink,#17382a);border-block:1px solid var(--line)}
-.commerce-consent{display:flex;align-items:center;justify-content:space-between;gap:18px 30px;max-width:1600px;margin:auto;padding:18px 4vw}
-.commerce-consent-copy{max-width:650px}.commerce-consent h2{font:600 16px/1.4 var(--font-ui),sans-serif;margin:0 0 6px}.commerce-consent p{font-size:13px;line-height:1.6;margin:0}
-.commerce-consent-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;flex-shrink:0}.commerce-consent .button{font-size:12px;min-height:44px;padding:10px 15px;white-space:normal}.commerce-consent .text-link{font-size:12px}
+.commerce-consent{display:flex;align-items:center;justify-content:space-between;gap:10px 20px;max-width:1440px;margin:auto;padding:12px clamp(18px,4vw,40px)}
+.commerce-consent-copy{flex:1;min-width:0}.commerce-consent h2{font:600 13px/1.4 var(--font-ui),sans-serif;margin:0 0 3px}.commerce-consent p{font-size:12px;line-height:1.5;margin:0}.commerce-consent-copy a{text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.commerce-consent-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}.commerce-privacy .commerce-consent .button{font-size:12px;line-height:1.3;min-height:44px;padding:8px 12px;white-space:normal}
 .cookie-settings-link{font:inherit;text-decoration:underline;text-underline-offset:3px}
-@media(max-width:1050px){.commerce-consent{flex-wrap:wrap}.commerce-consent-actions{flex-shrink:1}}
-@media(max-width:700px){.commerce-consent{padding:16px 18px;padding-inline-end:88px;gap:12px}.commerce-consent h2{font-size:15px}.commerce-consent p{font-size:12px}.commerce-consent-actions{width:100%;gap:8px}.commerce-consent .button{flex:1;min-width:105px}.commerce-consent .text-link{width:100%;min-height:32px;display:inline-flex;align-items:center}}
+@media(max-width:850px){.commerce-consent{flex-wrap:wrap}.commerce-consent-copy{flex-basis:100%}.commerce-consent-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.commerce-privacy .commerce-consent .button{min-width:0;padding-inline:8px}}

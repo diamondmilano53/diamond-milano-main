@@ -1,4 +1,9 @@
 .footer-bottom .footer-credit{display:inline-flex;align-items:center;gap:6px;min-height:32px;max-width:100%;font-size:12px;line-height:1.4;color:inherit;white-space:nowrap}
 .footer-credit>img{width:18px;height:18px;object-fit:contain;flex:none;border-radius:2px}
 .footer-credit:hover{text-decoration:underline;text-underline-offset:3px}
+html.gulf-mode .site-footer .footer-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px 20px}
+html.gulf-mode .footer-bottom .footer-credit{justify-self:center}
+html.gulf-mode .footer-bottom .footer-legal{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px 16px}
+@media(max-width:850px){html.gulf-mode .site-footer .footer-bottom{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}html.gulf-mode .footer-bottom .footer-legal{justify-content:center}}
+@media(max-width:1000px){html.gulf-mode .site-footer .footer-bottom{padding-bottom:calc(82px + env(safe-area-inset-bottom))}}
 .footer-socials{display:flex;flex-direction:column;align-items:flex-start;margin-top:14px;gap:4px}.footer-social-link{display:inline-flex;align-items:center;gap:10px;min-height:44px;max-width:100%;font-size:13px;overflow-wrap:anywhere}.footer-social-link svg{flex:none}.footer-social-link:hover{text-decoration:underline;text-underline-offset:4px}
