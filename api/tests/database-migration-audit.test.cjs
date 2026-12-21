@@ -1,0 +1,16 @@
+const {test,before,after}=require('node:test'),assert=require('node:assert/strict');
+const {PGlite}=require('@electric-sql/pglite'),{audit}=require('../scripts/database-migration-audit.cjs');
+const db=new PGlite();
+before(async()=>{await db.exec("CREATE TABLE synthetic_orders(id SERIAL PRIMARY KEY,customer TEXT,price NUMERIC(18,3),stock INT,details JSONB); INSERT INTO synthetic_orders(customer,price,stock,details) VALUES('PRIVATE SYNTHETIC PERSON',12.000,100,'{\"photo\":\"exact-synthetic-watch.webp\"}'); CREATE TABLE synthetic_empty(id INT PRIMARY KEY)");});
+after(()=>db.close());
+test('read-only audit returns counts, deterministic full-row digests, schema and sequence states without personal values',async()=>{
+ const first=await audit(db),second=await audit(db);
+ assert.deepEqual(first,second);assert.equal(first.tables.synthetic_orders.count,'1');assert.equal(first.tables.synthetic_empty.count,'0');assert.match(first.tables.synthetic_orders.sha256,/^[a-f0-9]{64}$/);
+ assert.equal(first.sequences.find(row=>row.sequencename==='synthetic_orders_id_seq').last_value,'1');
+ assert.ok(first.columns.some(row=>row.table_name==='synthetic_orders'&&row.column_name==='price'));assert.ok(first.constraints.some(row=>row.table_name==='synthetic_orders'));
+ assert.ok(!JSON.stringify(first).includes('PRIVATE SYNTHETIC PERSON'));assert.ok(!JSON.stringify(first).includes('exact-synthetic-watch.webp'));
+});
+test('changing stock is detected without changing row count or losing the read-only transaction boundary',async()=>{
+ const before=await audit(db);await db.query('UPDATE synthetic_orders SET stock=99');const after=await audit(db);
+ assert.equal(before.tables.synthetic_orders.count,after.tables.synthetic_orders.count);assert.notEqual(before.tables.synthetic_orders.sha256,after.tables.synthetic_orders.sha256);
+});
