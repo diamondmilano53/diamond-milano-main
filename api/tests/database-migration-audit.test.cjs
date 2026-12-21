@@ -19,3 +19,9 @@ test('regional server timezone differences do not change restored-row digests',a
  await db.query("SET TIME ZONE 'Asia/Singapore'");const singapore=await audit(db);
  assert.deepEqual(kuwait.tables,singapore.tables);
 });
+test('archive session search path does not change schema definitions',async()=>{
+ await db.query('SET search_path=public');const normal=await audit(db);
+ await db.query("SELECT pg_catalog.set_config('search_path','',false)");const restored=await audit(db);
+ assert.deepEqual(normal.columns,restored.columns);assert.deepEqual(normal.constraints,restored.constraints);
+ await db.query('SET search_path=public');
+});
