@@ -7,6 +7,8 @@ async function audit(client){
  await client.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
  try{
   await client.query("SET LOCAL statement_timeout='60s'");
+  await client.query("SET LOCAL TIME ZONE 'UTC'");
+  await client.query("SET LOCAL DateStyle='ISO, YMD'");
   const version=(await client.query("SELECT current_setting('server_version') version")).rows[0].version;
   const names=(await client.query("SELECT tablename FROM pg_tables WHERE schemaname='public' ORDER BY tablename")).rows.map(row=>row.tablename),tables={};
   for(const name of names){
