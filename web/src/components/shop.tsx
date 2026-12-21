@@ -39,6 +39,7 @@ export function ShopProvider({catalog,children,sitemapHref='https://diamondmilan
   const newest=useRef(0);
   const applied=useRef(0);
   const refreshed=useRef<{seed:Catalog;at:number}|null>(null);
+  useEffect(()=>{refreshed.current={seed:catalog,at:Date.now()};},[catalog]);
   const refreshCatalogue=useCallback(async(signal:AbortSignal,reuseRecent=false)=>{
     if(reuseRecent && refreshed.current?.seed===catalog && Date.now()-refreshed.current.at<60000)return;
     const version=++newest.current;
@@ -61,7 +62,7 @@ export function ShopProvider({catalog,children,sitemapHref='https://diamondmilan
       if(document.visibilityState!=='visible'||request.current)return;
       const controller=new AbortController();request.current=controller;
       try{
-        await refreshCatalogue(controller.signal);
+        await refreshCatalogue(controller.signal,true);
       }catch{/* Keep browsing with the last loaded catalogue if reconnecting fails. */}
       finally{if(request.current===controller)request.current=null}
     }

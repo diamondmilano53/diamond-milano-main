@@ -1,5 +1,6 @@
 require('./config/env').validate();const express=require('express'),app=express(),db=require('./db'),auth=require('./middleware/auth'),{fail}=require('./utils/http');
 app.disable('x-powered-by');app.set('trust proxy',Number(process.env.TRUST_PROXY||0));app.use(require('./middleware/requestId'),require('helmet')(),require('compression')());const cors=require('./config/cors');app.use(cors.cors,cors.guard,require('./middleware/rate-limit')(300,60000));app.use(express.json({limit:'6mb',verify:(req,res,b)=>{req.rawBody=b}}));
+app.use(require('./middleware/catalogue-cache-invalidation'));
 app.use('/api',(req,res,next)=>{if(req.body!==undefined&&(typeof req.body!=='object'||Array.isArray(req.body)||req.body===null))return next(Object.assign(Error('JSON object required'),{status:400}));req.body=req.body||{};if(!['GET','HEAD'].includes(req.method))res.set('Cache-Control','no-store');next()});
 if(process.env.STOREFRONT_ENABLED==='true'){app.use('/api/storefront',require('./routes/storefront').router);app.use(require('./routes/storefront-static'));}
 app.get('/api/health',async(req,res)=>{await db.query('SELECT 1');res.json({ok:true,service:'ecommerce-backend',database:'connected'})});
