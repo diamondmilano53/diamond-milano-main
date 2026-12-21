@@ -8,11 +8,18 @@ recreate current customer/order/staff records or later catalogue edits.
 
 - Aiven PostgreSQL service connection details and its project CA certificate.
   Store these in a private local file outside Git. No paid plan is authorized.
-- Read access to the current Neon database for a fresh export. Error 53000 still
-  blocks connections and pg_dump. Older local backups are not a current export.
+- Read access to the current Neon database for a fresh export. Error 53000
+  previously blocked exports; access was restored before the verified backup.
+  Older local backups must not substitute for a fresh export at cutover.
 - Existing Render environment values retained, especially staff/customer JWT,
   order-tracking and push keys, R2 gateway settings, origins and contact settings.
   Changing those is not part of the migration.
+
+The selected service is PostgreSQL 18 on Aiven's `free-1-1gb` plan: 1 CPU,
+1 GB RAM and 1 GB storage, with a 20-connection limit. Free allows an Asia
+Pacific location but not a specific region; Aiven assigned DigitalOcean `blr`.
+Render remains in Singapore. The Free plan has no SLA and may be powered off
+after inactivity; no paid upgrade or payment method is part of this migration.
 
 Private connection-file format (replace placeholders locally, not in chat):
 
@@ -36,7 +43,10 @@ The existing admin pg_dump flow uses the same CA with verify-full.
    original source and its settings for rollback.
 3. Take a fresh custom-format pg_dump with --no-owner --no-acl. Pass passwords
    through the child environment, never shell arguments or committed files.
-   Use PostgreSQL client tools compatible with the source server version.
+   Use PostgreSQL client tools compatible with the source server version. The
+   source is PostgreSQL 18.7; use the verified official 18.7 client tools. The
+   laptop's older 18.4 pg_dump exports internal column metadata that prevents
+   restore to an older server. Preserve the original archive unchanged.
 4. Record a read-only audit of the frozen source. The audit hashes complete rows
    inside PostgreSQL, returning only counts and digests; it does not dump personal
    data into console output. Output files must be private and must not be committed.
