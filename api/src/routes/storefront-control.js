@@ -8,6 +8,11 @@ router.use(require('./admin-order-push'));
 router.use(require('./storefront-editor'));
 router.use(require('./admin-operations'));
 router.use('/catalogue-workspace',require('./catalogue-workspace'));
+router.post('/publication',require('../middleware/rate-limit')(5,60000),async(req,res)=>{
+ if(!tabs(req).some(tab=>['products','content','orders'].includes(tab)))fail('Permission denied.',403);
+ const result=await require('../services/storefront-publication').publish();
+ await settings.audit(req.admin.id,'storefront.publication.retry','store',{revision:result.revision});res.json(result);
+});
 router.get('/overview',access('dashboard'),async(req,res)=>{
  const products=totals(await listingInventory());
  const orders=(await db.query("SELECT COUNT(*)::int total,COUNT(*) FILTER(WHERE whatsapp_status IN ('awaiting-whatsapp','awaiting-payment'))::int pending,COALESCE(SUM(COALESCE(quoted_total,CASE WHEN NOT pricing_pending THEN total_amount END)) FILTER(WHERE status<>'CANCELLED'),0) value FROM orders WHERE customer_details_deleted_at IS NULL")).rows[0];

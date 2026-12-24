@@ -9,7 +9,7 @@ html.gulf-mode .home-hero.campaign-film{height:calc(100svh - var(--announcement-
 html.gulf-mode :is([id],input){scroll-margin-top:calc(var(--header) + var(--announcement-height) + 20px)}
 html.gulf-mode .arc-watch-section[data-scroll-driven=true]{--arc-stage-height:calc(100svh - var(--header) - var(--announcement-height) - 36px)}
 @media(min-width:901px) and (min-height:701px){
- html.gulf-mode[data-cinematic-motion=full] .scroll-watch-stage{height:calc(100svh - var(--header) - var(--announcement-height) - 36px);min-height:min(540px,calc(100svh - var(--header) - var(--announcement-height) - 36px))}
+ html.gulf-mode[data-cinematic-motion=full] .scroll-watch-stage{height:auto;min-height:calc(100svh - var(--header) - var(--announcement-height) - 36px);background:inherit}
  html.gulf-mode[data-cinematic-motion=full] .motion-focus-frame{max-height:calc(100svh - var(--header) - var(--announcement-height) - 248px)}
  html.gulf-mode[data-cinematic-motion=full] .collection-poster{height:min(620px,calc(100svh - var(--header) - var(--announcement-height) - 66px))}
 }

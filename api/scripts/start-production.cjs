@@ -21,6 +21,10 @@ async function start() {
     try { await lock.query('SELECT pg_advisory_unlock(5091003)'); }
     finally { lock.release(); }
   }
+  if(require('../src/services/storefront-publication').enabled()){
+    try{await require('../src/services/storefront-publication').publish();console.log('Public storefront catalogue published.');}
+    catch{console.error('Public storefront update pending; retaining the last published catalogue.');}
+  }
   require('../src/server');
 }
 

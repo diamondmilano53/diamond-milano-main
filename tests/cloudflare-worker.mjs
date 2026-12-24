@@ -6,7 +6,7 @@ import {publicImageKey} from '../web/media-routing.mjs';
 
 const forwarded = [];
 const context = createContext({
-  Request, Response, Headers, URL, TextEncoder,crypto:globalThis.crypto,
+  Request, Response, Headers, URL, TextEncoder,TextDecoder,crypto:globalThis.crypto,
   fetch: async (request, options) => {
     forwarded.push({request, options});
     return new Response('backend', {headers:{'Set-Cookie':'session=test; Secure; HttpOnly'}});
@@ -18,9 +18,11 @@ const source = await readFile(new URL('../web/worker.mjs', import.meta.url), 'ut
 const module = new SourceTextModule(source, {context});
 const translationModule=new SourceTextModule(await readFile(new URL('../web/translation-worker.mjs',import.meta.url),'utf8'),{context});
 const recoveryModule=new SourceTextModule(await readFile(new URL('../web/storefront-recovery.mjs',import.meta.url),'utf8'),{context});
+const snapshotModule=new SourceTextModule(await readFile(new URL('../web/catalogue-snapshot.mjs',import.meta.url),'utf8'),{context});
+await snapshotModule.link(()=>new SyntheticModule(['timingSafeEqual'],function(){this.setExport('timingSafeEqual',timingSafeEqual);},{context}));
 await recoveryModule.link(()=>{throw Error('Recovery must have no remote dependencies')});
 await translationModule.link(()=>new SyntheticModule(['timingSafeEqual'],function(){this.setExport('timingSafeEqual',timingSafeEqual);},{context}));
-await module.link(specifier => specifier.endsWith('storefront-recovery.mjs')?recoveryModule:specifier.endsWith('media-routing.mjs') ? new SyntheticModule(['publicImageKey'],function(){this.setExport('publicImageKey',publicImageKey);},{context}) : specifier.endsWith('translation-worker.mjs') ? translationModule : specifier === 'node:crypto' ? new SyntheticModule(['timingSafeEqual'],function() {
+await module.link(specifier => specifier.endsWith('catalogue-snapshot.mjs')?snapshotModule:specifier.endsWith('storefront-recovery.mjs')?recoveryModule:specifier.endsWith('media-routing.mjs') ? new SyntheticModule(['publicImageKey'],function(){this.setExport('publicImageKey',publicImageKey);},{context}) : specifier.endsWith('translation-worker.mjs') ? translationModule : specifier === 'node:crypto' ? new SyntheticModule(['timingSafeEqual'],function() {
   this.setExport('timingSafeEqual',timingSafeEqual);
 },{context}) : new SyntheticModule(['default'], function() {
   this.setExport('default', specifier.endsWith('worker.js') ? next : aliases);
@@ -33,7 +35,7 @@ const bucket = {
   async put(key,bytes,options) {requests.push({method:'PUT',key,bytes,options});},
   async delete(key) {requests.push({method:'DELETE',key});},
   async head(key) {requests.push({method:'HEAD',key});return object(false);},
-  async get(key) {requests.push({method:'GET',key});return key.endsWith('missing.webp') ? null : object(true);},
+  async get(key) {requests.push({method:'GET',key});return key.endsWith('missing.webp')||key==='private/storefront/catalogue-v1.json' ? null : object(true);},
 };
 function object(body) {
   return {size:3,httpEtag:'"abc"',body:body?'img':undefined,

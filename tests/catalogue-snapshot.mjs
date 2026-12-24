@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {publicProjection,publishCatalogueResponse,publishedCatalogueResponse,catalogueSnapshotKey} from '../web/catalogue-snapshot.mjs';
+import {memoryBucket} from './helpers/memory-bucket.mjs';
+const catalogue={products:[{id:'watch',slug:'watch',published:true,sku:'MODEL',name:'Example',variants:[{sku:'EX-01',active:true,images:['exact'],price:'10.000',stock:100,nativeId:17,inventoryQuantity:999},{sku:'HIDDEN-02',active:false,images:['secret'],dial:['Hidden','مخفي']}],privateCost:12},{id:'hidden-model',slug:'hidden-model',published:false,variants:[{sku:'SECRET-01',images:['secret']}]}],images:{exact:'/catalogue/exact.webp',secret:'/media/private.webp'},details:{exact:{width:960,height:1200,sourcePath:'private-original.jpeg'},secret:{width:4,height:4}},settings:{brand:'Diamond Milano',content:{heroTitle:['Title','عنوان']},privateToken:'secret'},orders:[{phone:'private'}]};
+const clean=publicProjection(catalogue),json=JSON.stringify(clean);
+for(const forbidden of ['HIDDEN-02','SECRET-01','hidden-model','privateCost','inventoryQuantity','private-original','privateToken','orders'])assert.ok(!json.includes(forbidden));
+assert.equal(clean.products[0].variants.length,2);assert.equal(clean.products[0].variants[0].nativeId,17);assert.equal(clean.products[0].variants[0].stock,100);
+const bucket=memoryBucket(),env={WATCH_IMAGES:bucket,R2_GATEWAY_SECRET:'synthetic-private-publication-secret'};
+const request=(revision,authorized=true,body=catalogue)=>new Request('https://example.invalid/__catalogue/publish',{method:'PUT',headers:authorized?{Authorization:'Bearer '+env.R2_GATEWAY_SECRET}:{},body:JSON.stringify({version:1,revision,publishedAt:'2026-12-24T10:00:00Z',catalogue:body})});
+assert.equal((await publishCatalogueResponse(request(1,false),env)).status,403);assert.equal(bucket.objects.size,0);
+assert.equal((await publishCatalogueResponse(request(1),env)).status,200);assert.equal((await publishCatalogueResponse(request(1),env)).status,200);
+const updated=structuredClone(catalogue);updated.products[0].variants[0].price='13.000';assert.equal((await publishCatalogueResponse(request(2,true,updated),env)).status,200);
+assert.equal((await publishCatalogueResponse(request(1),env)).status,409);assert.equal((await publishCatalogueResponse(request(2),env)).status,409);
+const response=await publishedCatalogueResponse(new Request('https://example.invalid/api/storefront/catalogue',{headers:{Cookie:'staff=synthetic'}}),bucket);assert.equal(response.status,200);assert.equal(response.headers.get('X-Catalogue-Source'),'published');assert.equal(response.headers.get('Cache-Control'),'no-store');assert.equal((await response.json()).products[0].variants[0].price,'13.000');
+assert.equal((await(await bucket.get(catalogueSnapshotKey)).json()).revision,2);
+console.log('Published catalogue privacy, stable finish indexes, exact prices, authenticated writes, safe replay and revision ordering passed.');

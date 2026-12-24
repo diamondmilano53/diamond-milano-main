@@ -4,6 +4,7 @@ import {publicImageKey} from './media-routing.mjs';
 import {timingSafeEqual} from 'node:crypto';
 import {translationRequest} from './translation-worker.mjs';
 import {isStorefrontDocument,storefrontRecoveryResponse} from './storefront-recovery.mjs';
+import {publishedCatalogueResponse,publishCatalogueResponse} from './catalogue-snapshot.mjs';
 
 async function mediaService(request, env) {
   if (!env.R2_GATEWAY_SECRET) return new Response(null,{status:503});
@@ -62,10 +63,15 @@ async function imageResponse(request, bucket, key) {
 const worker = {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if(url.pathname==='/__catalogue/publish')return publishCatalogueResponse(request,env);
     if (url.pathname === '/__translate') return translationRequest(request,env);
     if (url.pathname.startsWith('/__media/')) return mediaService(request,env);
     const key = publicImageKey(url.pathname,aliases);
     if (key) return imageResponse(request, env.WATCH_IMAGES, key);
+    if(['/api/storefront/catalogue','/api/storefront/catalogue.js'].includes(url.pathname)&&['GET','HEAD'].includes(request.method)){
+      const published=await publishedCatalogueResponse(request,env.WATCH_IMAGES);
+      if(published)return published;
+    }
     if (/^\/(?:api|admin|media)(?:\/|$)/.test(url.pathname)) {
       if (!env.RETAIL_API_ORIGIN) return new Response('Store connection is being configured.', {status:503});
       const origin = new URL(env.RETAIL_API_ORIGIN);
