@@ -7,7 +7,9 @@ async function publishOnce(){
   await client.query('SELECT pg_advisory_lock(5091041)');locked=true;
   await client.query('BEGIN ISOLATION LEVEL REPEATABLE READ');transaction=true;
   const {rows}=await client.query("INSERT INTO store_settings(key,value) VALUES($1,'{\"revision\":1,\"pending\":true}'::jsonb) ON CONFLICT(key) DO UPDATE SET value=store_settings.value||jsonb_build_object('revision',COALESCE((store_settings.value->>'revision')::bigint,0)+1,'pending',true),updated_at=NOW() RETURNING value",[KEY]);
-  const revision=Number(rows[0].value.revision),catalogue=await publicCatalogue.load(client);
+  let reads=Promise.resolve();
+  const serialized={query:(...args)=>{const result=reads.then(()=>client.query(...args));reads=result;return result}};
+  const revision=Number(rows[0].value.revision),catalogue=await publicCatalogue.load(serialized);
   await client.query('COMMIT');transaction=false;
   const origin=new URL(process.env.FRONTEND_URL);if(origin.protocol!=='https:'||origin.origin!==process.env.FRONTEND_URL)throw Error('Configure the HTTPS storefront origin.');
   const response=await fetch(origin.origin+'/__catalogue/publish',{method:'PUT',redirect:'error',headers:{Authorization:'Bearer '+process.env.R2_GATEWAY_SECRET,'Content-Type':'application/json'},body:JSON.stringify({version:1,revision,publishedAt:new Date().toISOString(),catalogue}),signal:AbortSignal.timeout(12000)});
