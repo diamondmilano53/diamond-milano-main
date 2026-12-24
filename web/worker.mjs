@@ -49,7 +49,9 @@ async function imageResponse(request, bucket, key) {
   const headers = new Headers();
   object.writeHttpMetadata(headers);
   headers.set('ETag', object.httpEtag);
-  headers.set('Cache-Control', 'public, max-age=300, must-revalidate');
+  headers.set('Cache-Control', /^store\/catalogue\/view-[a-f0-9]{16}-\d+\.webp$/.test(key)
+    ? 'public, max-age=31536000, immutable'
+    : 'public, max-age=300, must-revalidate');
   headers.set('X-Content-Type-Options', 'nosniff');
   if (request.headers.get('If-None-Match') === object.httpEtag) return new Response(null, {status:304, headers});
   headers.set('Content-Length', String(object.size));

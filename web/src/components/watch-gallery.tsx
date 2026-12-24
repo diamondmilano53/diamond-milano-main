@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useMemo, useRef, useState } from 'react';
 import { useShop } from './shop';
 import { Icon } from './icon';
+import {ResponsivePhoto} from './responsive-photo';
 import { emptyFilters, filteredFinishes } from '@/lib/filters';
 import { finishHref, priceLabel, productTitle, watchImage, type Finish } from '@/lib/catalogue';
 import './watch-gallery.css';
@@ -32,7 +33,7 @@ export function WatchGallery() {
       const frame=['portrait','detail','portrait','square','detail','portrait'][photoIndex%6];
       return <figure className="watch-gallery-tile" key={variant.sku} data-sku={variant.sku} data-frame={frame}>
         <button type="button" aria-label={t('Enlarge ', 'كبّر ')+caption} onClick={event => open(row, event.currentTarget)}>
-          <Image src={watchImage(catalog, watch, index)} alt={caption} width={meta?.width || 900} height={meta?.height || 1100} sizes="(max-width:460px) 94vw, (max-width:700px) 46vw, (max-width:1000px) 30vw, 23vw" unoptimized/>
+          <ResponsivePhoto src={watchImage(catalog, watch, index)} alt={caption} width={meta?.width || 900} height={meta?.height || 1100} sizes="(max-width:460px) 100vw, (max-width:700px) 50vw, (max-width:1000px) 33vw, 25vw" priority={photoIndex===0}/>
         </button>
       </figure>;
     })}</div>

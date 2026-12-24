@@ -5,6 +5,7 @@ import {useEffect,useLayoutEffect,useRef,useState,type ReactNode} from 'react';
 import {useShop} from './shop';
 import {Icon} from './icon';
 import {ProductCard} from './product-card';
+import {ResponsivePhoto} from './responsive-photo';
 import {attachHomeMotion} from '@/lib/home-motion';
 import {motionDisabled} from '@/lib/motion-review';
 import {gsap,ScrollTrigger} from '@/lib/storefront-scroll';
@@ -60,7 +61,7 @@ export function ScrollWatchStory(){
    <div className="scroll-watch-copy"><p className="eyebrow">{t('The signature edit','مختارات البصمة')}</p><h2 id="signature-motion-heading"><MotionLines lines={[t('Your signature.','بصمتك.'),t('In every shade.','بكل لون.')]} /></h2><p>{t('Explore the finishes. Find the one that feels like you.','استكشف الألوان. واعثر على ما يشبهك.')}</p><BrandEmblem/><p className="motion-scroll-cue">{t('Scroll to explore · or choose a finish','مرّر للاستكشاف · أو اختر لوناً')} <span aria-hidden="true">↓</span></p></div>
    <div className="scroll-watch-gallery">
     <div className="motion-focus-frame" data-motion-effect="3d-card-zoom"><span className="focus-corner corner-start" aria-hidden="true"/><span className="focus-corner corner-end" aria-hidden="true"/>
-     <div className="motion-photo-stack">{rows.map((item,i)=><div key={item.variant.sku} className="motion-photo" data-active={i===current} aria-hidden={i!==current}><picture style={{display:'contents'}}>{catalog.details[item.variant.images[0]]?.cardImage&&<source media="(max-width:700px)" srcSet={catalog.details[item.variant.images[0]].cardImage}/>}<Image src={watchImage(catalog,item.watch,item.index)} alt={productTitle(item.watch,item.variant,arabic)+' · '+item.variant.dial[lang]+' · '+item.variant.sku} width={1122} height={1402} unoptimized loading={warmScenes?'eager':'lazy'}/></picture></div>)}</div>
+     <div className="motion-photo-stack">{rows.map((item,i)=><div key={item.variant.sku} className="motion-photo" data-active={i===current} aria-hidden={i!==current}><picture style={{display:'contents'}}>{catalog.details[item.variant.images[0]]?.cardImage&&<source media="(max-width:700px)" srcSet={catalog.details[item.variant.images[0]].cardImage}/>}<ResponsivePhoto src={watchImage(catalog,item.watch,item.index)} alt={productTitle(item.watch,item.variant,arabic)+' · '+item.variant.dial[lang]+' · '+item.variant.sku} width={1122} height={1402} sizes="(max-width:700px) 90vw, 52vw" loading={warmScenes?'eager':'lazy'}/></picture></div>)}</div>
      <span className="motion-scene-count" aria-hidden="true"><bdi>{String(current+1).padStart(2,'0')} / {String(rows.length).padStart(2,'0')}</bdi></span>
     </div>
     <div className="motion-watch-info" aria-live="off"><div><p className="eyebrow">{brandLabel(row.variant,arabic)}</p><h3 id="signature-selected-watch">{productTitle(row.watch,row.variant,arabic)}</h3><p>{row.variant.dial[lang]}</p><bdi className="motion-watch-price">{priceLabel(row.variant,arabic)}</bdi></div><Link className="text-link motion-watch-link" href={finishHref(row.watch,row.index,arabic)} data-sku={row.variant.sku}>{t('Explore this watch','استكشف هذه الساعة')}<Icon name="arrow" size={18}/></Link></div>

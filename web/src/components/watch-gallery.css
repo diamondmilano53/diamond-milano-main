@@ -1,6 +1,6 @@
 html:has(.watch-gallery-page) { --paper: #0c1411; --ink: #f4f1e8; --muted: #b0bbb3; --line: #ffffff24; --soft: #16221b; color-scheme: dark; }
 html:has(.watch-gallery-page) body { background: #0c1411; }
-html.gulf-mode:has(.watch-gallery-page) .site-header.floating-header { background: #0c1411; color: #f4f1e8; }
+html.gulf-mode:has(.watch-gallery-page) .site-header.floating-header { background: #0c1411; color: #f4f1e8; --header-ink:#f4f1e8; }
 html.gulf-mode:has(.watch-gallery-page) .floating-header :is(.header-search-launch,.primary-nav,.header-tools,.language-button,.header-inner>.mobile-only) { background: transparent; box-shadow: none; }
 html.gulf-mode:has(.watch-gallery-page) .floating-header .header-search-launch :is(span,svg) { color: inherit; }
 html:has(.watch-gallery-page) .floating-header :is(.header-search-launch,.primary-nav>a,.primary-nav>button,.header-tools>.icon-button,.language-button,.header-inner>.mobile-only) { color: #f4f1e8; }

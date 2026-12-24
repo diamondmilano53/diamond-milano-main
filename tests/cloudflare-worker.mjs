@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createContext, SourceTextModule, SyntheticModule} from 'node:vm';
 import {timingSafeEqual} from 'node:crypto';
+import {publicImageKey} from '../web/media-routing.mjs';
 
 const forwarded = [];
 const context = createContext({
@@ -17,7 +18,7 @@ const source = await readFile(new URL('../web/worker.mjs', import.meta.url), 'ut
 const module = new SourceTextModule(source, {context});
 const translationModule=new SourceTextModule(await readFile(new URL('../web/translation-worker.mjs',import.meta.url),'utf8'),{context});
 await translationModule.link(()=>new SyntheticModule(['timingSafeEqual'],function(){this.setExport('timingSafeEqual',timingSafeEqual);},{context}));
-await module.link(specifier => specifier.endsWith('translation-worker.mjs') ? translationModule : specifier === 'node:crypto' ? new SyntheticModule(['timingSafeEqual'],function() {
+await module.link(specifier => specifier.endsWith('media-routing.mjs') ? new SyntheticModule(['publicImageKey'],function(){this.setExport('publicImageKey',publicImageKey);},{context}) : specifier.endsWith('translation-worker.mjs') ? translationModule : specifier === 'node:crypto' ? new SyntheticModule(['timingSafeEqual'],function() {
   this.setExport('timingSafeEqual',timingSafeEqual);
 },{context}) : new SyntheticModule(['default'], function() {
   this.setExport('default', specifier.endsWith('worker.js') ? next : aliases);
@@ -42,6 +43,8 @@ const fetch = (path, init, bindings=env) => worker.fetch(new Request('https://st
 assert.equal(await (await fetch('/')).text(),'storefront');
 assert.equal(await (await fetch('/media/watch-one')).text(),'img');
 assert.equal(requests.at(-1).key,'store/catalogue/watch-one.webp');
+assert.equal((await fetch('/catalogue/view-'+'a'.repeat(16)+'-480.webp')).headers.get('Cache-Control'),'public, max-age=31536000, immutable');
+assert.equal((await fetch('/media/watch-one')).headers.get('Cache-Control'),'public, max-age=300, must-revalidate');
 assert.equal((await fetch('/catalogue/missing.webp')).status,404);
 assert.equal((await fetch('/catalogue/watch-one.webp',{method:'POST'})).status,405);
 assert.equal((await fetch('/media/watch-one',{headers:{'If-None-Match':'"abc"'}})).status,304);

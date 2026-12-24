@@ -31,6 +31,9 @@ html.gulf-mode .site-header.floating-header {
 html.gulf-mode .site-header.floating-header[data-home-overlay=true][data-hero-visible=true] {
  background:linear-gradient(#091722d9,#091722b3);border-color:transparent;
 }
+html.gulf-mode .site-header.floating-header[data-home-overlay=true]:not([data-hero-visible=false]){
+ --header-ink:#f4f1e8;--header-logo-filter:brightness(0) invert(1);
+}
 html.gulf-mode .site-header.floating-header:not([data-hero-visible=true]){
  box-shadow:0 3px 14px #122d2110;
 }
@@ -56,6 +59,11 @@ html.gulf-mode .site-header.floating-header .primary-nav {
 html.gulf-mode .site-header.floating-header .primary-nav>:is(a,button){min-height:44px;height:47px;font-size:13px;padding-inline:12px;color:inherit}
 html.gulf-mode .site-header.floating-header :is(.header-tools>.icon-button,.language-button,.header-inner>.mobile-only,.primary-nav>a,.primary-nav>button){color:var(--header-ink,var(--dm-green));mix-blend-mode:normal}
 html.gulf-mode .site-header.floating-header .primary-nav :is(.is-current,[aria-expanded=true])::after{background:var(--dm-gold)}
+/* Hover/open states follow the measured header tone, including over the film. */
+html.gulf-mode .site-header.floating-header .primary-nav>:is(a,button):is(:hover,:focus-visible,[aria-expanded=true]){
+ background:color-mix(in srgb,var(--header-ink,var(--dm-green)) 10%,transparent);
+ color:var(--header-ink,var(--dm-green));
+}
 html.gulf-mode .site-header.floating-header .header-inner>.mobile-only{display:none}
 html.gulf-mode .site-header .mega-menu{top:100%;background:var(--dm-cream);box-shadow:0 12px 20px #122d2115;max-height:calc(100dvh - var(--header) - max(0px,calc(36px - var(--page-scroll,0px))));overflow-y:auto}
 html.gulf-mode .smooth-header-space{display:block;height:var(--header)}

@@ -5,9 +5,16 @@ import './product-refinement.css';
 import {ProductShare} from './product-share';
 import {RecentlyViewed} from './recently-viewed';
 import {guideHref} from '@/lib/guide-links';
+import {displayPhoto} from '@/lib/display-photos';
 import {ProductViewAnalytics} from './commerce-analytics';
 import {brandLabel,productTitle,finishHref,firstFinish,finishKey,genderOf,sameEdition,priceLabel,watchImage,type Crop,type Watch} from '@/lib/catalogue';import {Icon} from './icon';import {useShop} from './shop';import {ProductCard} from './product-card';import {PhotoViewer} from './photo-viewer';import {ClientCare} from './client-care';import {attributeLabel,collectionNames,editorialText,modelSearchNames,missingSpecifications,specificationLabel,specificationRows} from '@/lib/catalogue';
-export function DetailPhoto({imageKey,crop,label,markers=false}:{imageKey:string;crop?:Crop;label:string;markers?:boolean}){const {catalog}=useShop(),meta=catalog.details[imageKey]||{width:1000,height:1300},w=meta.width||1000,h=meta.height||1300,size=Math.min(w,h)/(crop?.[2]||1),x=Math.max(0,Math.min(w-size,(crop?.[0]??.5)*w-size/2)),y=Math.max(0,Math.min(h-size,(crop?.[1]??.5)*h-size/2));return <svg className="detail-photo" role="img" aria-label={label} viewBox={crop?[x,y,size,size].join(' '):[0,0,w,h].join(' ')}><image href={catalog.images[imageKey]} width={w} height={h}/>{markers&&[meta.dialCrop||[.5,.5,1],meta.braceletCrop||[.5,.3,1]].map((point,i)=><g key={i}><circle cx={point[0]*w} cy={point[1]*h} r={Math.min(w,h)*.035} fill="#203c2c" stroke="white" strokeWidth="2"/><text x={point[0]*w} y={point[1]*h} fontSize={Math.min(w,h)*.035} fill="white" textAnchor="middle" dominantBaseline="central">{i+1}</text></g>)}</svg>}
+export function DetailPhoto({imageKey,crop,label,markers=false}:{imageKey:string;crop?:Crop;label:string;markers?:boolean}){
+ const {catalog}=useShop(),frame=useRef<SVGSVGElement>(null),[near,setNear]=useState(false);
+ const meta=catalog.details[imageKey]||{width:1000,height:1300},w=meta.width||1000,h=meta.height||1300,size=Math.min(w,h)/(crop?.[2]||1),x=Math.max(0,Math.min(w-size,(crop?.[0]??.5)*w-size/2)),y=Math.max(0,Math.min(h-size,(crop?.[1]??.5)*h-size/2));
+ const original=catalog.images[imageKey],photo=original?displayPhoto(original,1440).src:undefined;
+ useEffect(()=>{const element=frame.current;if(!element)return;const observer=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){setNear(true);observer.disconnect()}},{rootMargin:'700px 0px'});observer.observe(element);return()=>observer.disconnect()},[]);
+ return <svg ref={frame} className="detail-photo" role="img" aria-label={label} viewBox={crop?[x,y,size,size].join(' '):[0,0,w,h].join(' ')}><image href={near?photo:undefined} width={w} height={h} onError={event=>{const image=event.currentTarget;if(original&&!image.dataset.fallback){image.dataset.fallback='true';image.setAttribute('href',original)}}}/>{markers&&[meta.dialCrop||[.5,.5,1],meta.braceletCrop||[.5,.3,1]].map((point,i)=><g key={i}><circle cx={point[0]*w} cy={point[1]*h} r={Math.min(w,h)*.035} fill="#203c2c" stroke="white" strokeWidth="2"/><text x={point[0]*w} y={point[1]*h} fontSize={Math.min(w,h)*.035} fill="white" textAnchor="middle" dominantBaseline="central">{i+1}</text></g>)}</svg>;
+}
 
 export function WatchDetail({watch:initialWatch, initialVariant}:{watch:Watch; initialVariant?:number}) {
   const {catalog,arabic,t,addCart,toggleWishlist,wishlist,compare,toggleCompare,notify,primaryWhatsApp}=useShop();

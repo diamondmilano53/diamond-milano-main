@@ -6,11 +6,26 @@ function text(value,max=500,required=false){if(typeof value!=='string')fail('Tex
 function price(value){if(value==null||value==='')return null;const result=money.format(value);if(Number(result)>1000000)fail('Price is too large.');return result}
 const presentationKeys=['finish','tone','caseDescription','bandDescription','modelImage','collection','styleCategories','specs','featured','isNew'];
 const presentation=value=>Object.fromEntries(presentationKeys.filter(k=>value[k]!==undefined).map(k=>[k,value[k]]));
-async function library(connection=db,publicOnly=false){const metadata=publicOnly?"jsonb_build_object('detail',metadata->'detail','width',metadata->'width','height',metadata->'height') AS metadata":'metadata';const rows=(await connection.query('SELECT key,url,'+metadata+' FROM storefront_media ORDER BY key')).rows;const result=Object.fromEntries(rows.map(r=>[r.key,{...require('./media').publicMetadata(r.metadata),url:r.url}]));for(const asset of (await connection.query('SELECT id,url,width,height,purpose FROM media_assets')).rows)if(!Object.values(result).some(v=>v.url===asset.url))result['asset-'+asset.id]={url:asset.url,sourceName:'Uploaded '+asset.purpose,width:asset.width,height:asset.height};for(const row of (await connection.query('SELECT id,cloudinary_url url,width,height FROM product_images')).rows)if(!Object.values(result).some(v=>v.url===row.url))result['native-'+row.id]={url:row.url,width:row.width,height:row.height,sourceName:'Product photograph'};for(const row of (await connection.query('SELECT id,image_url url FROM product_variants WHERE image_url IS NOT NULL')).rows)if(!Object.values(result).some(v=>v.url===row.url))result['variant-'+row.id]={url:row.url,sourceName:'Colour photograph'};return result}
+async function library(connection=db,publicOnly=false){
+ const metadata=publicOnly?"jsonb_build_object('detail',metadata->'detail','width',metadata->'width','height',metadata->'height') AS metadata":'metadata';
+ const [media,assets,photos,variants]=await Promise.all([
+  connection.query('SELECT key,url,'+metadata+' FROM storefront_media ORDER BY key'),
+  connection.query('SELECT id,url,width,height,purpose FROM media_assets'),
+  connection.query('SELECT id,cloudinary_url url,width,height FROM product_images'),
+  connection.query('SELECT id,image_url url FROM product_variants WHERE image_url IS NOT NULL')
+ ]);
+ const result=Object.fromEntries(media.rows.map(r=>[r.key,{...require('./media').publicMetadata(r.metadata),url:r.url}]));
+ for(const asset of assets.rows)if(!Object.values(result).some(v=>v.url===asset.url))result['asset-'+asset.id]={url:asset.url,sourceName:'Uploaded '+asset.purpose,width:asset.width,height:asset.height};
+ for(const row of photos.rows)if(!Object.values(result).some(v=>v.url===row.url))result['native-'+row.id]={url:row.url,width:row.width,height:row.height,sourceName:'Product photograph'};
+ for(const row of variants.rows)if(!Object.values(result).some(v=>v.url===row.url))result['variant-'+row.id]={url:row.url,sourceName:'Colour photograph'};
+ return result;
+}
 async function load(admin=false,connection=db){
- const images=await library(connection,!admin),rows=(await connection.query("SELECT p.id,p.sku,p.slug,p.name_en,p.name_ar,p.short_description_en,p.short_description_ar,p.selling_price,p.price_on_request,p.status,p.stock_status,p.inventory_quantity,s.store_key,s.presentation,c.slug category_slug FROM products p LEFT JOIN storefront_products s ON s.product_id=p.id JOIN categories c ON c.id=p.category_id WHERE p.deleted_at IS NULL "+(admin?'':"AND p.status='ACTIVE' AND c.status='ACTIVE'")+" ORDER BY p.id")).rows;
- const variants=(await connection.query('SELECT id,product_id,storefront_index,name_en,name_ar,sku,image_url,presentation,status,price_on_request,selling_price,stock_status,inventory_quantity FROM product_variants WHERE product_id=ANY($1::int[]) ORDER BY product_id,storefront_index NULLS LAST,id',[rows.map(p=>p.id)])).rows;
- const photos=(await connection.query('SELECT id,product_id,cloudinary_url,image_order,source_filename,width,height FROM product_images WHERE product_id=ANY($1::int[]) ORDER BY product_id,image_order,id',[rows.map(p=>p.id)])).rows;
+ const [images,productRows]=await Promise.all([library(connection,!admin),connection.query("SELECT p.id,p.sku,p.slug,p.name_en,p.name_ar,p.short_description_en,p.short_description_ar,p.selling_price,p.price_on_request,p.status,p.stock_status,p.inventory_quantity,s.store_key,s.presentation,c.slug category_slug FROM products p LEFT JOIN storefront_products s ON s.product_id=p.id JOIN categories c ON c.id=p.category_id WHERE p.deleted_at IS NULL "+(admin?'':"AND p.status='ACTIVE' AND c.status='ACTIVE'")+" ORDER BY p.id")]);
+ const rows=productRows.rows;
+ const variantsPromise=connection.query('SELECT id,product_id,storefront_index,name_en,name_ar,sku,image_url,presentation,status,price_on_request,selling_price,stock_status,inventory_quantity FROM product_variants WHERE product_id=ANY($1::int[]) ORDER BY product_id,storefront_index NULLS LAST,id',[rows.map(p=>p.id)]);
+ const [variantRows,photoRows]=await Promise.all([variantsPromise,connection.query('SELECT id,product_id,cloudinary_url,image_order,source_filename,width,height FROM product_images WHERE product_id=ANY($1::int[]) ORDER BY product_id,image_order,id',[rows.map(p=>p.id)])]);
+ const variants=variantRows.rows,photos=photoRows.rows;
  for(const v of variants)if(v.image_url&&!Object.values(images).some(i=>i.url===v.image_url))images['variant-'+v.id]={url:v.image_url,sourceName:'Colour photograph'};
  for(const image of photos){if(!Object.values(images).some(i=>i.url===image.cloudinary_url))images['native-'+image.id]={url:image.cloudinary_url,sourceName:image.source_filename||'Product photograph',width:image.width,height:image.height}}
  const keyFor=url=>Object.keys(images).find(key=>images[key].url===url);
