@@ -3,6 +3,7 @@ import aliases from './.open-next/media-aliases.json';
 import {publicImageKey} from './media-routing.mjs';
 import {timingSafeEqual} from 'node:crypto';
 import {translationRequest} from './translation-worker.mjs';
+import {isStorefrontDocument,storefrontRecoveryResponse} from './storefront-recovery.mjs';
 
 async function mediaService(request, env) {
   if (!env.R2_GATEWAY_SECRET) return new Response(null,{status:503});
@@ -74,7 +75,13 @@ const worker = {
       upstream.headers.delete('host');
       return fetch(upstream, {redirect:'manual', cache:'no-store'});
     }
-    return next.fetch(request, env, ctx);
+    try {
+      const response=await next.fetch(request, env, ctx);
+      return response.status>=500&&isStorefrontDocument(request)?storefrontRecoveryResponse(request):response;
+    } catch(error) {
+      if(isStorefrontDocument(request))return storefrontRecoveryResponse(request);
+      throw error;
+    }
   },
 };
 

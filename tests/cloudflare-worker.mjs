@@ -6,7 +6,7 @@ import {publicImageKey} from '../web/media-routing.mjs';
 
 const forwarded = [];
 const context = createContext({
-  Request, Response, Headers, URL, TextEncoder,
+  Request, Response, Headers, URL, TextEncoder,crypto:globalThis.crypto,
   fetch: async (request, options) => {
     forwarded.push({request, options});
     return new Response('backend', {headers:{'Set-Cookie':'session=test; Secure; HttpOnly'}});
@@ -17,8 +17,10 @@ const aliases = {'/media/watch-one':'catalogue/watch-one.webp'};
 const source = await readFile(new URL('../web/worker.mjs', import.meta.url), 'utf8');
 const module = new SourceTextModule(source, {context});
 const translationModule=new SourceTextModule(await readFile(new URL('../web/translation-worker.mjs',import.meta.url),'utf8'),{context});
+const recoveryModule=new SourceTextModule(await readFile(new URL('../web/storefront-recovery.mjs',import.meta.url),'utf8'),{context});
+await recoveryModule.link(()=>{throw Error('Recovery must have no remote dependencies')});
 await translationModule.link(()=>new SyntheticModule(['timingSafeEqual'],function(){this.setExport('timingSafeEqual',timingSafeEqual);},{context}));
-await module.link(specifier => specifier.endsWith('media-routing.mjs') ? new SyntheticModule(['publicImageKey'],function(){this.setExport('publicImageKey',publicImageKey);},{context}) : specifier.endsWith('translation-worker.mjs') ? translationModule : specifier === 'node:crypto' ? new SyntheticModule(['timingSafeEqual'],function() {
+await module.link(specifier => specifier.endsWith('storefront-recovery.mjs')?recoveryModule:specifier.endsWith('media-routing.mjs') ? new SyntheticModule(['publicImageKey'],function(){this.setExport('publicImageKey',publicImageKey);},{context}) : specifier.endsWith('translation-worker.mjs') ? translationModule : specifier === 'node:crypto' ? new SyntheticModule(['timingSafeEqual'],function() {
   this.setExport('timingSafeEqual',timingSafeEqual);
 },{context}) : new SyntheticModule(['default'], function() {
   this.setExport('default', specifier.endsWith('worker.js') ? next : aliases);
@@ -41,6 +43,19 @@ const env = {WATCH_IMAGES:bucket,RETAIL_API_ORIGIN:'https://backend.example.inva
 const fetch = (path, init, bindings=env) => worker.fetch(new Request('https://store.example.invalid'+path,init),bindings,{});
 
 assert.equal(await (await fetch('/')).text(),'storefront');
+const normalNext=next.fetch;
+next.fetch=async()=>new Response('upstream render failure',{status:500});
+const connecting=await fetch('/watches/justdate?sku=DM-002-01');
+assert.equal(connecting.status,503);assert.equal(connecting.headers.get('Retry-After'),'5');assert.match(connecting.headers.get('Cache-Control'),/no-store/);
+assert.match(connecting.headers.get('Content-Security-Policy'),/frame-ancestors 'none'/);assert.match(await connecting.text(),/Opening the collection/);
+assert.match(await(await fetch('/ar/watches/justdate?sku=DM-002-04')).text(),/dir="rtl"/);
+assert.equal(await(await fetch('/watches/justdate',{headers:{RSC:'1'}})).text(),'upstream render failure');
+assert.equal(await(await fetch('/_next/static/script.js')).text(),'upstream render failure');
+assert.equal(await(await fetch('/watches/justdate',{method:'POST',body:'unchanged'})).text(),'upstream render failure');
+assert.equal((await fetch('/api/health')).status,200);
+next.fetch=async()=>{throw Error('Origin unreachable')};assert.equal((await fetch('/')).status,503);
+next.fetch=normalNext;
+console.log('Uncached public document recovery, Arabic RTL, RSC/static bypass and API/write preservation passed.');
 assert.equal(await (await fetch('/media/watch-one')).text(),'img');
 assert.equal(requests.at(-1).key,'store/catalogue/watch-one.webp');
 assert.equal((await fetch('/catalogue/view-'+'a'.repeat(16)+'-480.webp')).headers.get('Cache-Control'),'public, max-age=31536000, immutable');

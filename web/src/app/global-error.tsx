@@ -1,2 +1,8 @@
 'use client';
-export default function GlobalError({reset}:{reset:()=>void}){return <html lang="en"><body style={{margin:0,padding:'15vh 8vw',background:'#fbfaf6',color:'#203c2c',fontFamily:'Arial,sans-serif'}}><p style={{fontSize:12,letterSpacing:3}}>DIAMOND MILANO</p><h1 style={{font:'48px Georgia,serif',marginTop:30}}>A moment, please.</h1><p style={{fontSize:14,lineHeight:1.9,maxWidth:500}}>The collection is temporarily unavailable. Please try again, or contact our team for personal assistance.</p><button onClick={reset} style={{background:'#203c2c',color:'white',border:0,padding:'16px 28px',marginTop:25,cursor:'pointer'}}>Try again</button><p style={{marginTop:30}}><a href="https://wa.me/96567795741" style={{color:'inherit'}}>Speak with us on WhatsApp ↗</a></p></body></html>}
+import {useEffect} from 'react';
+import {reconnectCopy,reconnectStyles,startStoreReconnect} from '../../storefront-recovery.mjs';
+export default function GlobalError(){
+ useEffect(()=>startStoreReconnect(),[]);
+ const copy=reconnectCopy.en;
+ return <html lang="en"><head><style>{reconnectStyles}</style></head><body><main className="dm-connect"><img className="dm-connect-logo" src="/brand.svg" width="160" height="65" alt="Diamond Milano"/><div className="dm-connect-progress" aria-hidden="true"><span/></div><h1 data-reconnect="title">{copy.title}</h1><p id="dm-reconnect-status" role="status" aria-live="polite">{copy.waiting}</p><div className="dm-connect-actions"><button id="dm-reconnect-retry" data-reconnect="retry" type="button">{copy.retry}</button><a data-reconnect="contact" href="https://wa.me/96567795741">{copy.contact}</a></div></main></body></html>;
+}
