@@ -1,0 +1,9 @@
+.checkout-payment-options{display:grid;gap:12px;margin-block:18px}
+.checkout-payment-option{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;align-items:start;padding:15px;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:var(--ink);cursor:pointer}
+.checkout-payment-option:has(input:checked){border-color:var(--ink);background:var(--soft)}
+.checkout-payment-option input[type=radio]{width:18px;height:18px;margin:3px 0;accent-color:var(--ink)}
+.checkout-payment-option span{display:grid;gap:5px;min-width:0}
+.checkout-payment-option strong{font-size:14px;font-weight:600;color:var(--ink)}
+.checkout-payment-option small{font-size:12px;line-height:1.65;color:var(--ink)}
+.checkout-payment-option:focus-within{outline:2px solid var(--ink);outline-offset:3px}
+.checkout-payment-notice{font-size:12px;line-height:1.7;color:var(--ink)}

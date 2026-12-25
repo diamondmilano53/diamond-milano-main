@@ -1,0 +1,34 @@
+{
+  "default": "STAFF_KNET_LINK",
+  "options": [
+    {
+      "code": "STAFF_KNET_LINK",
+      "label": [
+        "KNET payment link on WhatsApp",
+        "رابط دفع KNET عبر واتساب"
+      ],
+      "description": [
+        "Our staff review your order, then manually send a KNET payment link exclusively through WhatsApp.",
+        "يراجع فريقنا طلبك، ثم يرسل رابط دفع KNET يدوياً عبر واتساب فقط."
+      ],
+      "message": [
+        "Please review this order and send the KNET payment link to me on WhatsApp.",
+        "يرجى مراجعة هذا الطلب وإرسال رابط دفع KNET إليّ عبر واتساب."
+      ]
+    }
+  ],
+  "notice": [
+    "No payment is taken on this website. Choosing a method does not confirm payment. Cash is not accepted.",
+    "لا يتم تحصيل أي مبلغ عبر هذا الموقع. اختيار الطريقة لا يعني تأكيد الدفع. لا يُقبل الدفع النقدي."
+  ],
+  "errors": {
+    "invalid": [
+      "Choose a KNET link sent by our staff on WhatsApp. Cash and card on delivery are not available.",
+      "اختر رابط KNET يرسله فريقنا عبر واتساب. لا يتوفر الدفع النقدي أو بالبطاقة عند التوصيل."
+    ],
+    "saved": [
+      "The saved payment preference stays with this request. Contact the store to change it.",
+      "تبقى طريقة الدفع المحفوظة مرتبطة بهذا الطلب. تواصل مع المتجر لتغييرها."
+    ]
+  }
+}
