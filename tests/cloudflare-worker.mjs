@@ -9,7 +9,7 @@ const context = createContext({
   Request, Response, Headers, URL, TextEncoder,TextDecoder,crypto:globalThis.crypto,
   fetch: async (request, options) => {
     forwarded.push({request, options});
-    return new Response('backend', {headers:{'Set-Cookie':'session=test; Secure; HttpOnly'}});
+    return Response.json({ok:true}, {headers:{'Set-Cookie':'session=test; Secure; HttpOnly'}});
   },
 });
 const next = {fetch: async () => new Response('storefront')};
@@ -19,10 +19,12 @@ const module = new SourceTextModule(source, {context});
 const translationModule=new SourceTextModule(await readFile(new URL('../web/translation-worker.mjs',import.meta.url),'utf8'),{context});
 const recoveryModule=new SourceTextModule(await readFile(new URL('../web/storefront-recovery.mjs',import.meta.url),'utf8'),{context});
 const snapshotModule=new SourceTextModule(await readFile(new URL('../web/catalogue-snapshot.mjs',import.meta.url),'utf8'),{context});
+const connectionModule=new SourceTextModule(await readFile(new URL('../web/api-connection.mjs',import.meta.url),'utf8'),{context});
+await connectionModule.link(()=>{throw Error('API proxy must have no remote dependencies')});
 await snapshotModule.link(()=>new SyntheticModule(['timingSafeEqual'],function(){this.setExport('timingSafeEqual',timingSafeEqual);},{context}));
 await recoveryModule.link(()=>{throw Error('Recovery must have no remote dependencies')});
 await translationModule.link(()=>new SyntheticModule(['timingSafeEqual'],function(){this.setExport('timingSafeEqual',timingSafeEqual);},{context}));
-await module.link(specifier => specifier.endsWith('catalogue-snapshot.mjs')?snapshotModule:specifier.endsWith('storefront-recovery.mjs')?recoveryModule:specifier.endsWith('media-routing.mjs') ? new SyntheticModule(['publicImageKey'],function(){this.setExport('publicImageKey',publicImageKey);},{context}) : specifier.endsWith('translation-worker.mjs') ? translationModule : specifier === 'node:crypto' ? new SyntheticModule(['timingSafeEqual'],function() {
+await module.link(specifier => specifier.endsWith('api-connection.mjs')?connectionModule:specifier.endsWith('catalogue-snapshot.mjs')?snapshotModule:specifier.endsWith('storefront-recovery.mjs')?recoveryModule:specifier.endsWith('media-routing.mjs') ? new SyntheticModule(['publicImageKey'],function(){this.setExport('publicImageKey',publicImageKey);},{context}) : specifier.endsWith('translation-worker.mjs') ? translationModule : specifier === 'node:crypto' ? new SyntheticModule(['timingSafeEqual'],function() {
   this.setExport('timingSafeEqual',timingSafeEqual);
 },{context}) : new SyntheticModule(['default'], function() {
   this.setExport('default', specifier.endsWith('worker.js') ? next : aliases);

@@ -5,6 +5,7 @@ import {timingSafeEqual} from 'node:crypto';
 import {translationRequest} from './translation-worker.mjs';
 import {isStorefrontDocument,storefrontRecoveryResponse} from './storefront-recovery.mjs';
 import {publishedCatalogueResponse,publishCatalogueResponse} from './catalogue-snapshot.mjs';
+import {proxyStoreRequest} from './api-connection.mjs';
 
 async function mediaService(request, env) {
   if (!env.R2_GATEWAY_SECRET) return new Response(null,{status:503});
@@ -73,13 +74,8 @@ const worker = {
       if(published)return published;
     }
     if (/^\/(?:api|admin|media)(?:\/|$)/.test(url.pathname)) {
-      if (!env.RETAIL_API_ORIGIN) return new Response('Store connection is being configured.', {status:503});
-      const origin = new URL(env.RETAIL_API_ORIGIN);
-      origin.pathname = url.pathname;
-      origin.search = url.search;
-      const upstream = new Request(origin, request);
-      upstream.headers.delete('host');
-      return fetch(upstream, {redirect:'manual', cache:'no-store'});
+      if (!env.RETAIL_API_ORIGIN) return Response.json({error:{code:'STORE_UNAVAILABLE',message:'The store connection is temporarily unavailable. Please try again in a moment.'}},{status:503,headers:{'Cache-Control':'private,no-store','Retry-After':'5'}});
+      return proxyStoreRequest(request,env.RETAIL_API_ORIGIN);
     }
     try {
       const response=await next.fetch(request, env, ctx);
